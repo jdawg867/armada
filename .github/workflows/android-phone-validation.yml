@@ -46,6 +46,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-phone-preservation-source-gate-847-test.py
 
+      - name: Step 851 cross-check modem first-start and daily-driver evidence boundaries
+        shell: bash
+        run: python3 tests/pixel5a-modem-first-start-phone-evidence-851-test.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
