@@ -3,6 +3,8 @@ name: Android phone port validation
 on:
   pull_request:
     branches: [development]
+  push:
+    branches: [feature/pixel5a-phone-function-gates]
   workflow_dispatch:
 
 permissions:
