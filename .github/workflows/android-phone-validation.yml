@@ -50,6 +50,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-modem-first-start-phone-evidence-851-test.py
 
+      - name: Step 852 validate source-grounded first-start phone-function blocker matrix
+        shell: bash
+        run: python3 tests/pixel5a-first-start-blocker-matrix-852-test.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
