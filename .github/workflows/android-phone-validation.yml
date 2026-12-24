@@ -90,6 +90,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-mdmdetect-arm64-local-target-863.py
 
+      - name: Step 864 resolve pinned mdmdetect ARM64 call at 0x2188 through PLT
+        shell: bash
+        run: python3 tests/pixel5a-mdmdetect-arm64-call-target-864.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
