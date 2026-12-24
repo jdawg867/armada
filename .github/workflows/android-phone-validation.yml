@@ -70,6 +70,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-peripheral-libraries-offline-elf-858.py
 
+      - name: Step 859 enforce mdmdetect subsystem path static-evidence boundary
+        shell: bash
+        run: python3 tests/pixel5a-mdmdetect-subsys-path-evidence-859-test.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
