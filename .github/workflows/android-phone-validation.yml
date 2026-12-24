@@ -78,6 +78,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-mdmdetect-arm64-static-xref-860.py
 
+      - name: Step 861 decode bounded mdmdetect AArch64 function and branch windows
+        shell: bash
+        run: python3 tests/pixel5a-mdmdetect-arm64-branch-window-861.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
