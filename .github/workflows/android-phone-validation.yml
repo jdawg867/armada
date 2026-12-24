@@ -54,6 +54,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-first-start-blocker-matrix-852-test.py
 
+      - name: Step 854 guard pinned conditional peripheral-manager modem-start chain
+        shell: bash
+        run: python3 tests/pixel5a-per-mgr-subsys-open-conditional-chain-854-test.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
