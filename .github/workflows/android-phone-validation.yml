@@ -74,6 +74,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-mdmdetect-subsys-path-evidence-859-test.py
 
+      - name: Step 860 inspect pinned AArch64 mdmdetect subsystem path ADRP ADD references
+        shell: bash
+        run: python3 tests/pixel5a-mdmdetect-arm64-static-xref-860.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
