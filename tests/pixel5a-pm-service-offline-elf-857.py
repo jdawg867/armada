@@ -45,10 +45,10 @@ def main():
                 body = response.read(1_000_000)
             if len(body) != meta["size_bytes"]:
                 raise AssertionError(f"{key}: unexpected size {len(body)}")
-            oid = hashlib.sha1(b"blob " + str(len(body)).encode() + b"\\0" + body).hexdigest()
+            oid = hashlib.sha1(b"blob " + str(len(body)).encode() + b"\0" + body).hexdigest()
             if oid != meta["git_blob"]:
                 raise AssertionError(f"{key}: Git blob mismatch {oid}")
-            if not body.startswith(b"\\x7fELF"):
+            if not body.startswith(b"\x7fELF"):
                 raise AssertionError(f"{key}: not an ELF binary")
             file = Path(tmp) / key
             file.write_bytes(body)
@@ -58,10 +58,10 @@ def main():
             strings = run_command(["strings", "-a", str(file)])
             header_lines = [x.strip() for x in header.splitlines() if
                             any(tag in x for tag in ("Class:", "Data:", "Machine:", "Type:"))]
-            needed = sorted(set(re.findall(r"Shared library: \\[(.*?)\\]", dyn)))
+            needed = sorted(set(re.findall(r"Shared library: \[(.*?)\]", dyn)))
             symbols_of_interest = sorted(set(
                 x.strip().split()[-1] for x in symbols.splitlines()
-                if re.search(r"\\bUND\\b", x) and
+                if re.search(r"\bUND\b", x) and
                 any(term in x.lower() for term in
                     ("open", "read", "write", "ioctl", "property", "socket", "connect", "dlopen"))))
             hits = sorted(set(x.strip() for x in strings.splitlines()
