@@ -58,6 +58,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-per-mgr-subsys-open-conditional-chain-854-test.py
 
+      - name: Step 856 guard public barbet vendor blob provenance and runtime uncertainty
+        shell: bash
+        run: python3 tests/pixel5a-pm-service-public-vendor-provenance-856-test.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
