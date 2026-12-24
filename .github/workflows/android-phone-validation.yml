@@ -86,6 +86,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-mdmdetect-arm64-plt-resolution-862.py
 
+      - name: Step 863 inspect pinned mdmdetect AArch64 local target 0x2108 and callers
+        shell: bash
+        run: python3 tests/pixel5a-mdmdetect-arm64-local-target-863.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
