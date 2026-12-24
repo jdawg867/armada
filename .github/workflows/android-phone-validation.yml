@@ -66,6 +66,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-pm-service-offline-elf-857.py
 
+      - name: Step 858 read-only pinned ARM64 peripheral client and modem detection libraries
+        shell: bash
+        run: python3 tests/pixel5a-peripheral-libraries-offline-elf-858.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
