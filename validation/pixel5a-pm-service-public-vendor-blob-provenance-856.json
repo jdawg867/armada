@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "step": 856,
+  "scope": "offline_public_barbet_vendor_binary_provenance_not_runtime_callgraph",
+  "status": "REVIEW_REQUIRED",
+  "device": "Google Pixel 5a",
+  "codename": "barbet",
+  "public_vendor_source": {
+    "repository": "TheMuppets/proprietary_vendor_google_barbet",
+    "branch": "lineage-24.0",
+    "commit": "908d0c8a70a2e882ad8d30156daf5a633f32ac60",
+    "manifest_path": "barbet-vendor.mk",
+    "manifest_lists_pm_service": true,
+    "manifest_lists_pm_proxy": true,
+    "pm_service": {
+      "path": "proprietary/vendor/bin/pm-service",
+      "git_blob": "2bef07a3ab80a58b55156c9d6b419f62a92defc8",
+      "size_bytes": 58560,
+      "mode": "100755"
+    },
+    "pm_proxy": {
+      "path": "proprietary/vendor/bin/pm-proxy",
+      "git_blob": "54a8e57f12d4f901d306126e4f17bf3d1d438829",
+      "size_bytes": 15848,
+      "mode": "100755"
+    },
+    "provenance_method": "Pinned public GitHub branch plus Git tree path and blob metadata; binary bytes were not downloaded or disassembled."
+  },
+  "existing_pinned_android": {
+    "repository": "LineageOS/android_device_google_redbull",
+    "commit": "9fdf5ccfc9dd1ca22ca4ea657e414cb35e95b770",
+    "init_path": "init.hardware.rc",
+    "pm_service": "/vendor/bin/pm-service",
+    "pm_proxy": "/vendor/bin/pm-proxy"
+  },
+  "findings": {
+    "public_barbet_pm_service_blob_located": true,
+    "public_barbet_pm_proxy_blob_located": true,
+    "matching_vendor_build_proven": false,
+    "pm_service_machine_code_inspected": false,
+    "pm_service_opens_subsys_modem_proven": false,
+    "pm_proxy_call_path_inspected": false,
+    "first_modem_start_requester_identified": false,
+    "SMEM_134_publication_before_first_start_proven": false,
+    "phone_telephony_verified": false
+  },
+  "required_before_callpath_claim": [
+    "Pin an Android 12L/barbet vendor build corresponding to the previously studied LineageOS redbull init and device tree.",
+    "Compare legally available binary SHA-256, build identifiers, ABI and dependencies rather than treating a later Lineage vendor image as identical.",
+    "If license and tool access permit, carry out read-only offline ELF imports, strings and disassembly; never execute vendor daemons on the host or phone.",
+    "Distinguish binary static indications from an actual runtime first-open trace; consider all other modem subsystem requesters."
+  ],
+  "baseline_audits": [
+    "validation/pixel5a-per-mgr-subsys-open-conditional-chain-854.json",
+    "validation/pixel5a-peripheral-manager-public-interface-audit.json",
+    "validation/pixel5a-modem-subsys-char-device-first-start-audit.json"
+  ],
+  "safety": {
+    "adb": false,
+    "phone_access": false,
+    "device_open": false,
+    "modem_start": false,
+    "smem_read": false,
+    "smem_write": false,
+    "flash": false,
+    "merge": false
+  },
+  "hardware_tested": false
+}
