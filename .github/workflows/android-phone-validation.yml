@@ -82,6 +82,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-mdmdetect-arm64-branch-window-861.py
 
+      - name: Step 862 resolve pinned mdmdetect ARM64 PLT relocation branch targets
+        shell: bash
+        run: python3 tests/pixel5a-mdmdetect-arm64-plt-resolution-862.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
