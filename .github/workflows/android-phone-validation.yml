@@ -94,6 +94,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-mdmdetect-arm64-call-target-864.py
 
+      - name: Step 865 inventory pinned mdmdetect ARM64 open-like PLT callsites
+        shell: bash
+        run: python3 tests/pixel5a-mdmdetect-arm64-open-callsite-inventory-865.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
