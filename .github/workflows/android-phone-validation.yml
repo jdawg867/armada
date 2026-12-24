@@ -62,6 +62,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-pm-service-public-vendor-provenance-856-test.py
 
+      - name: Step 857 read-only pinned public vendor ELF header imports and embedded paths
+        shell: bash
+        run: python3 tests/pixel5a-pm-service-offline-elf-857.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
