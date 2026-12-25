@@ -102,6 +102,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-mdmdetect-arm64-formatter-open-arguments-866.py
 
+      - name: Step 867 inventory pinned ARM64 helper direct callers and x0 setup windows
+        shell: bash
+        run: python3 tests/pixel5a-mdmdetect-arm64-helper-callers-867.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
