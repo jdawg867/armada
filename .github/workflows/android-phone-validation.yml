@@ -110,6 +110,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-mdmdetect-arm64-path-buffer-context-868.py
 
+      - name: Step 869 inspect pinned ARM64 subsys buffer consumers after formatter
+        shell: bash
+        run: python3 tests/pixel5a-mdmdetect-arm64-subsys-consumers-869.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
