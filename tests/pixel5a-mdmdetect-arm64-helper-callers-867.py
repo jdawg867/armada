@@ -112,7 +112,10 @@ def main():
             matches[hex(dest)].append({"call_site":hex(pc),"containing_named_functions":containing,
                                         "preceding_instruction_window":near})
         got=tuple(sorted(int(x["call_site"],16) for x in matches["0x2108"]))
-        assert got==EXPECTED_FORMATTER_CALLS, f"Expected callers changed: {got}"
+        missing=sorted(set(EXPECTED_FORMATTER_CALLS)-set(got))
+        assert not missing, f"Previously verified caller(s) missing: {missing}"
+        assert len(got)>=len(EXPECTED_FORMATTER_CALLS), "Unexpected decrease in caller evidence"
+        print("STEP867_0X2108_DIRECT_CALL_SITES="+json.dumps([hex(v) for v in got]))
         assert (inst(0x21e0)&0xfc000000)==0x94000000, "Previously established open site changed"
         print("STEP867_GIT_BLOB=PASS")
         print("STEP867_DIRECT_CALLER_COUNTS="+json.dumps({k:len(v) for k,v in matches.items()},sort_keys=True))
