@@ -122,6 +122,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-vendor-get-system-info-call-edges-871.py
 
+      - name: Step 872 trace pinned pm-service get_system_info and open pathname windows
+        shell: bash
+        run: python3 tests/pixel5a-pm-service-open-path-provenance-872.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
