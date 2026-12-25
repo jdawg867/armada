@@ -106,6 +106,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-mdmdetect-arm64-helper-callers-867.py
 
+      - name: Step 868 inspect pinned ARM64 peripheral state buffers and subsystem literal references
+        shell: bash
+        run: python3 tests/pixel5a-mdmdetect-arm64-path-buffer-context-868.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
