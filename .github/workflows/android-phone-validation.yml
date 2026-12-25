@@ -114,6 +114,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-mdmdetect-arm64-subsys-consumers-869.py
 
+      - name: Step 870 audit pinned mdmdetect exports and public vendor consumers
+        shell: bash
+        run: python3 tests/pixel5a-mdmdetect-vendor-consumer-boundary-870.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
