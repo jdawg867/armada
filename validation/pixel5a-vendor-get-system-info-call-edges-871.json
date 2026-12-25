@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "step": 871,
+  "status": "REVIEW_REQUIRED",
+  "device": "Google Pixel 5a",
+  "codename": "barbet",
+  "scope": "pinned public AArch64 direct BL call edges between get_system_info provider, consumer bins, and open-like imports; not runtime proof",
+  "source": {
+    "repository": "TheMuppets/proprietary_vendor_google_barbet",
+    "revision": "908d0c8a70a2e882ad8d30156daf5a633f32ac60",
+    "binaries": [
+      {
+        "name": "libmdmdetect.so",
+        "path": "proprietary/vendor/lib64/libmdmdetect.so",
+        "blob_sha1": "177f26d5f27dfdc214056e9b26809657dbef7286"
+      },
+      {
+        "name": "libperipheral_client.so",
+        "path": "proprietary/vendor/lib64/libperipheral_client.so",
+        "blob_sha1": "f7f89cfca6fc660150ff403bde3531885635b2d4"
+      },
+      {
+        "name": "pm-service",
+        "path": "proprietary/vendor/bin/pm-service",
+        "blob_sha1": "2bef07a3ab80a58b55156c9d6b419f62a92defc8"
+      }
+    ]
+  },
+  "ci": {
+    "workflow_run_id": 51813106571,
+    "job_id": 160182476627,
+    "conclusion": "success",
+    "successful_steps": 90,
+    "script": "tests/pixel5a-vendor-get-system-info-call-edges-871.py",
+    "workflow_commit": "0764f400c425796cfa6bb7bd33b04d8ce56341bd"
+  },
+  "static_call_edges": {
+    "pm_service": [
+      {
+        "site": "0x7f44",
+        "import": "get_system_info",
+        "plt_target": "0xb700"
+      },
+      {
+        "site": "0xab1c",
+        "import": "__open_2@LIBC",
+        "plt_target": "0xb8c0"
+      }
+    ],
+    "peripheral_client": [
+      {
+        "site": "0x93d8",
+        "import": "get_system_info",
+        "plt_target": "0xf1f0"
+      }
+    ],
+    "mdmdetect": [
+      {
+        "site": "0x3058",
+        "owner": "get_peripheral_state",
+        "import": "get_system_info",
+        "plt_target": "0x33e0"
+      },
+      {
+        "site": "0x2d50",
+        "owner": "get_system_info",
+        "import": "get_esoc_details",
+        "plt_target": "0x33c0"
+      },
+      {
+        "site": "0x2e48",
+        "owner": "get_system_info",
+        "import": "get_subsystem_info",
+        "plt_target": "0x33d0"
+      },
+      {
+        "site": "0x2e7c",
+        "owner": "get_system_info",
+        "import": "get_subsystem_info",
+        "plt_target": "0x33d0"
+      }
+    ]
+  },
+  "unverified": {
+    "pm_service_get_system_info_call_occurs_at_boot": true,
+    "pm_service_open_call_uses_subsys_modem_path": true,
+    "subsys_path_output_used_as_open_argument": true,
+    "first_modem_start_requester": true,
+    "smem_item134_published_before_start": true,
+    "matching_android12l_vendor_revision": true,
+    "live_voice_sms_mobile_data": true
+  },
+  "next_step": "Step 872 inspect read-only pm-service __open_2 call at 0xab1c and get_system_info call at 0x7f44 with their enclosing function boundaries and pathname register x0 provenance. Do not assume proximity means shared dataflow; keep modem startup and SMEM unknown.",
+  "safety": {
+    "phone_operations": 0,
+    "adb": false,
+    "flash": false,
+    "vendor_executable_run": false,
+    "smem_read": false,
+    "smem_write": false,
+    "modem_start": false,
+    "merge": false,
+    "upstream_submission": false
+  }
+}
