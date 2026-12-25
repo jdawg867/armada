@@ -98,6 +98,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-mdmdetect-arm64-open-callsite-inventory-865.py
 
+      - name: Step 866 inspect pinned mdmdetect ARM64 formatter to open argument setup
+        shell: bash
+        run: python3 tests/pixel5a-mdmdetect-arm64-formatter-open-arguments-866.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
