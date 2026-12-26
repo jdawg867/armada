@@ -1,0 +1,862 @@
+{
+  "schema_version": 1,
+  "step": 879,
+  "status": "REVIEW_REQUIRED",
+  "checkpoint_ci_status": "PASS",
+  "scope": "Pinned public pm-service ARM64 bounded x8 provenance and possible x0 reaching-definition audit; static bytes only, no device access.",
+  "source": {
+    "repository": "TheMuppets/proprietary_vendor_google_barbet",
+    "revision": "908d0c8a70a2e882ad8d30156daf5a633f32ac60",
+    "path": "proprietary/vendor/bin/pm-service",
+    "git_blob_sha1": "2bef07a3ab80a58b55156c9d6b419f62a92defc8",
+    "bytes": 58560
+  },
+  "ci": {
+    "test_commit": "2f6c9118adb561d6d2d935ae32a505f009bcf6df",
+    "workflow_commit": "8e6d41caf28c1a6f5d16f7ebe5a3693fdbe92133",
+    "workflow_run": 51976616774,
+    "successful_job_id": 160703355707,
+    "conclusion": "success",
+    "passed_steps": 98,
+    "total_steps": 98,
+    "script": "tests/pixel5a-pm-service-caller-x8-provenance-879.py"
+  },
+  "verified": {
+    "anchors": [
+      {
+        "base": 8,
+        "offset": 16,
+        "op": "LDR",
+        "pc": "0x6bd4",
+        "register": 0,
+        "width": 8,
+        "word": "0xf9400900",
+        "writes": [
+          0
+        ]
+      },
+      {
+        "base": 0,
+        "offset": 72,
+        "op": "LDR",
+        "pc": "0x6bd8",
+        "register": 10,
+        "width": 8,
+        "word": "0xf940240a",
+        "writes": [
+          10
+        ]
+      },
+      {
+        "op": "BL",
+        "pc": "0x6c08",
+        "target": "0xa5c8",
+        "word": "0x94000e70",
+        "writes": []
+      },
+      {
+        "dest": 20,
+        "op": "MOV_X",
+        "pc": "0xa5f0",
+        "source": 0,
+        "word": "0xaa0003f4",
+        "writes": [
+          20
+        ]
+      },
+      {
+        "base": 20,
+        "offset": 16,
+        "op": "LDR",
+        "pc": "0xab14",
+        "register": 0,
+        "width": 8,
+        "word": "0xf9400a80",
+        "writes": [
+          0
+        ]
+      },
+      {
+        "op": "BL",
+        "pc": "0xab1c",
+        "target": "0xb8c0",
+        "word": "0x94000369",
+        "writes": []
+      }
+    ],
+    "blob_sha1": "2bef07a3ab80a58b55156c9d6b419f62a92defc8",
+    "blob_verified": true,
+    "bytes": 58560,
+    "complete_cfg_proven": false,
+    "dev_subsys_modem_pathname_proven": false,
+    "direct_incoming_entries": {
+      "0x6a50": [
+        {
+          "op": "CBZ_CBNZ",
+          "pc": "0x69d0",
+          "target": "0x6a50"
+        }
+      ],
+      "0x6a5c": [
+        {
+          "op": "CBZ_CBNZ",
+          "pc": "0x69c8",
+          "target": "0x6a5c"
+        }
+      ],
+      "0x6aa0": [
+        {
+          "op": "B.cond",
+          "pc": "0x6994",
+          "target": "0x6aa0"
+        }
+      ]
+    },
+    "first_modem_start_proven": false,
+    "local_branch_inventory": [
+      {
+        "op": "BL",
+        "pc": "0x6a48",
+        "target": "0xb400",
+        "word": "0x9400126e",
+        "writes": []
+      },
+      {
+        "op": "B",
+        "pc": "0x6a4c",
+        "target": "0x6a5c",
+        "word": "0x14000004",
+        "writes": []
+      },
+      {
+        "op": "BL",
+        "pc": "0x6a58",
+        "target": "0xaba8",
+        "word": "0x94001054",
+        "writes": []
+      },
+      {
+        "op": "BL",
+        "pc": "0x6a78",
+        "target": "0xb400",
+        "word": "0x94001262",
+        "writes": []
+      },
+      {
+        "op": "B.cond",
+        "pc": "0x6a88",
+        "target": "0x6a98",
+        "word": "0x5400008d",
+        "writes": []
+      },
+      {
+        "op": "B",
+        "pc": "0x6a94",
+        "target": "0x6980",
+        "word": "0x17ffffbb",
+        "writes": []
+      },
+      {
+        "op": "B",
+        "pc": "0x6a9c",
+        "target": "0x6980",
+        "word": "0x17ffffb9",
+        "writes": []
+      },
+      {
+        "op": "BL",
+        "pc": "0x6aa0",
+        "target": "0xb4b0",
+        "word": "0x94001284",
+        "writes": []
+      },
+      {
+        "op": "B.cond",
+        "pc": "0x6ac4",
+        "target": "0x6b04",
+        "word": "0x54000201",
+        "writes": []
+      },
+      {
+        "op": "BL",
+        "pc": "0x6ae0",
+        "target": "0xb400",
+        "word": "0x94001248",
+        "writes": []
+      },
+      {
+        "op": "RET",
+        "pc": "0x6af4",
+        "word": "0xd65f03c0",
+        "writes": []
+      },
+      {
+        "op": "B.cond",
+        "pc": "0x6b00",
+        "target": "0x6ac8",
+        "word": "0x54fffe40",
+        "writes": []
+      },
+      {
+        "op": "B.cond",
+        "pc": "0x6b14",
+        "target": "0x6af8",
+        "word": "0x54ffff20",
+        "writes": []
+      },
+      {
+        "op": "B.cond",
+        "pc": "0x6b20",
+        "target": "0x6b34",
+        "word": "0x540000a0",
+        "writes": []
+      },
+      {
+        "op": "B.cond",
+        "pc": "0x6b2c",
+        "target": "0x6b18",
+        "word": "0x54ffff61",
+        "writes": []
+      },
+      {
+        "op": "B",
+        "pc": "0x6b30",
+        "target": "0x6af8",
+        "word": "0x17fffff2",
+        "writes": []
+      },
+      {
+        "op": "BL",
+        "pc": "0x6b40",
+        "target": "0xb3b0",
+        "word": "0x9400121c",
+        "writes": []
+      },
+      {
+        "op": "BL",
+        "pc": "0x6b48",
+        "target": "0xb3c0",
+        "word": "0x9400121e",
+        "writes": []
+      },
+      {
+        "op": "BL",
+        "pc": "0x6b68",
+        "target": "0xb400",
+        "word": "0x94001226",
+        "writes": []
+      },
+      {
+        "op": "B",
+        "pc": "0x6b84",
+        "target": "0xb19c",
+        "word": "0x14001186",
+        "writes": []
+      },
+      {
+        "op": "B.cond",
+        "pc": "0x6ba0",
+        "target": "0x6bd4",
+        "word": "0x540001a1",
+        "writes": []
+      },
+      {
+        "op": "BL",
+        "pc": "0x6bb8",
+        "target": "0xb400",
+        "word": "0x94001212",
+        "writes": []
+      },
+      {
+        "op": "RET",
+        "pc": "0x6bc4",
+        "word": "0xd65f03c0",
+        "writes": []
+      },
+      {
+        "op": "B.cond",
+        "pc": "0x6bd0",
+        "target": "0x6ba4",
+        "word": "0x54fffea0",
+        "writes": []
+      },
+      {
+        "op": "B.cond",
+        "pc": "0x6be4",
+        "target": "0x6bc8",
+        "word": "0x54ffff20",
+        "writes": []
+      },
+      {
+        "op": "B.cond",
+        "pc": "0x6bf0",
+        "target": "0x6c04",
+        "word": "0x540000a0",
+        "writes": []
+      },
+      {
+        "op": "B.cond",
+        "pc": "0x6bfc",
+        "target": "0x6be8",
+        "word": "0x54ffff61",
+        "writes": []
+      },
+      {
+        "op": "B",
+        "pc": "0x6c00",
+        "target": "0x6bc8",
+        "word": "0x17fffff2",
+        "writes": []
+      },
+      {
+        "op": "BL",
+        "pc": "0x6c08",
+        "target": "0xa5c8",
+        "word": "0x94000e70",
+        "writes": []
+      },
+      {
+        "op": "RET",
+        "pc": "0x6c14",
+        "word": "0xd65f03c0",
+        "writes": []
+      }
+    ],
+    "path_field_initialization_proven": false,
+    "phone_operations": 0,
+    "smem_item134_order_proven": false,
+    "step": 879,
+    "vendor_execution": false,
+    "window_half_open": [
+      "0x6a40",
+      "0x6c18"
+    ],
+    "x0_at_opening_routine_call": {
+      "call_clobber_boundaries": [],
+      "complete_reaching_definitions_proven": false,
+      "possible_external_entries": [],
+      "recognized_candidate_writes": [
+        {
+          "base": 8,
+          "offset": 16,
+          "op": "LDR",
+          "pc": "0x6bd4",
+          "register": 0,
+          "width": 8,
+          "word": "0xf9400900",
+          "writes": [
+            0
+          ]
+        }
+      ],
+      "register": 0,
+      "unrecognized_instructions_crossed": [],
+      "use": "0x6c08",
+      "visited_count": 13
+    },
+    "x8_at_object_load": {
+      "call_clobber_boundaries": [],
+      "complete_reaching_definitions_proven": false,
+      "possible_external_entries": [],
+      "recognized_candidate_writes": [
+        {
+          "base": 0,
+          "offset": 40,
+          "op": "LDR",
+          "pc": "0x6b90",
+          "register": 8,
+          "width": 8,
+          "word": "0xf9401408",
+          "writes": [
+            8
+          ]
+        },
+        {
+          "base": 8,
+          "offset": 8,
+          "op": "LDR",
+          "pc": "0x6bc8",
+          "register": 8,
+          "width": 8,
+          "word": "0xf9400508",
+          "writes": [
+            8
+          ]
+        }
+      ],
+      "register": 8,
+      "unrecognized_instructions_crossed": [],
+      "use": "0x6bd4",
+      "visited_count": 9
+    },
+    "x8_object_identity_proven": false,
+    "x8_window_writes": [
+      {
+        "base": 20,
+        "offset": 92,
+        "op": "LDR",
+        "pc": "0x6a7c",
+        "register": 8,
+        "width": 4,
+        "word": "0xb9405e88",
+        "writes": [
+          8
+        ]
+      },
+      {
+        "base": 0,
+        "offset": 40,
+        "op": "LDR",
+        "pc": "0x6ab4",
+        "register": 8,
+        "width": 8,
+        "word": "0xf9401408",
+        "writes": [
+          8
+        ]
+      },
+      {
+        "base": 8,
+        "offset": 8,
+        "op": "LDR",
+        "pc": "0x6af8",
+        "register": 8,
+        "width": 8,
+        "word": "0xf9400508",
+        "writes": [
+          8
+        ]
+      },
+      {
+        "base": 0,
+        "offset": 40,
+        "op": "LDR",
+        "pc": "0x6b90",
+        "register": 8,
+        "width": 8,
+        "word": "0xf9401408",
+        "writes": [
+          8
+        ]
+      },
+      {
+        "base": 8,
+        "offset": 8,
+        "op": "LDR",
+        "pc": "0x6bc8",
+        "register": 8,
+        "width": 8,
+        "word": "0xf9400508",
+        "writes": [
+          8
+        ]
+      }
+    ]
+  },
+  "candidate_entry_instruction_window": [
+    {
+      "op": "B",
+      "pc": "0x6b84",
+      "target": "0xb19c",
+      "word": "0x14001186",
+      "writes": []
+    },
+    {
+      "base": 31,
+      "mode": "pre-index",
+      "offset": -16,
+      "op": "STP",
+      "pc": "0x6b88",
+      "registers": [
+        29,
+        30
+      ],
+      "width": 8,
+      "word": "0xa9bf7bfd",
+      "writes": []
+    },
+    {
+      "base": 31,
+      "dest": 29,
+      "imm": 0,
+      "op": "ADD",
+      "pc": "0x6b8c",
+      "word": "0x910003fd",
+      "writes": [
+        29
+      ]
+    },
+    {
+      "base": 0,
+      "offset": 40,
+      "op": "LDR",
+      "pc": "0x6b90",
+      "register": 8,
+      "width": 8,
+      "word": "0xf9401408",
+      "writes": [
+        8
+      ]
+    },
+    {
+      "base": 0,
+      "dest": 9,
+      "imm": 32,
+      "op": "ADD",
+      "pc": "0x6b94",
+      "word": "0x91008009",
+      "writes": [
+        9
+      ]
+    },
+    {
+      "dest": 3,
+      "op": "MOV_X",
+      "pc": "0x6b98",
+      "source": 1,
+      "word": "0xaa0103e3",
+      "writes": [
+        3
+      ]
+    },
+    {
+      "base": 9,
+      "dest": 31,
+      "op": "ADD_SUB_REG",
+      "pc": "0x6b9c",
+      "source": 8,
+      "word": "0xeb08013f",
+      "writes": []
+    },
+    {
+      "op": "B.cond",
+      "pc": "0x6ba0",
+      "target": "0x6bd4",
+      "word": "0x540001a1",
+      "writes": []
+    },
+    {
+      "dest": 1,
+      "op": "ADRP",
+      "page": "0x4000",
+      "pc": "0x6ba4",
+      "word": "0xd0ffffe1",
+      "writes": [
+        1
+      ]
+    },
+    {
+      "dest": 2,
+      "op": "ADRP",
+      "page": "0x4000",
+      "pc": "0x6ba8",
+      "word": "0xd0ffffe2",
+      "writes": [
+        2
+      ]
+    },
+    {
+      "base": 1,
+      "dest": 1,
+      "imm": 343,
+      "op": "ADD",
+      "pc": "0x6bac",
+      "word": "0x91055c21",
+      "writes": [
+        1
+      ]
+    },
+    {
+      "base": 2,
+      "dest": 2,
+      "imm": 2717,
+      "op": "ADD",
+      "pc": "0x6bb0",
+      "word": "0x912a7442",
+      "writes": [
+        2
+      ]
+    },
+    {
+      "dest": 0,
+      "imm": 6,
+      "op": "MOVE_WIDE",
+      "opc": 2,
+      "pc": "0x6bb4",
+      "shift": 0,
+      "word": "0x528000c0",
+      "writes": [
+        0
+      ]
+    },
+    {
+      "op": "BL",
+      "pc": "0x6bb8",
+      "target": "0xb400",
+      "word": "0x94001212",
+      "writes": []
+    },
+    {
+      "dest": 0,
+      "imm": 1,
+      "op": "MOVE_WIDE",
+      "opc": 0,
+      "pc": "0x6bbc",
+      "shift": 0,
+      "word": "0x12800020",
+      "writes": [
+        0
+      ]
+    },
+    {
+      "base": 31,
+      "mode": "post-index",
+      "offset": 16,
+      "op": "LDP",
+      "pc": "0x6bc0",
+      "registers": [
+        29,
+        30
+      ],
+      "width": 8,
+      "word": "0xa8c17bfd",
+      "writes": [
+        29,
+        30
+      ]
+    },
+    {
+      "op": "RET",
+      "pc": "0x6bc4",
+      "word": "0xd65f03c0",
+      "writes": []
+    },
+    {
+      "base": 8,
+      "offset": 8,
+      "op": "LDR",
+      "pc": "0x6bc8",
+      "register": 8,
+      "width": 8,
+      "word": "0xf9400508",
+      "writes": [
+        8
+      ]
+    },
+    {
+      "base": 9,
+      "dest": 31,
+      "op": "ADD_SUB_REG",
+      "pc": "0x6bcc",
+      "source": 8,
+      "word": "0xeb08013f",
+      "writes": []
+    },
+    {
+      "op": "B.cond",
+      "pc": "0x6bd0",
+      "target": "0x6ba4",
+      "word": "0x54fffea0",
+      "writes": []
+    },
+    {
+      "base": 8,
+      "offset": 16,
+      "op": "LDR",
+      "pc": "0x6bd4",
+      "register": 0,
+      "width": 8,
+      "word": "0xf9400900",
+      "writes": [
+        0
+      ]
+    },
+    {
+      "base": 0,
+      "offset": 72,
+      "op": "LDR",
+      "pc": "0x6bd8",
+      "register": 10,
+      "width": 8,
+      "word": "0xf940240a",
+      "writes": [
+        10
+      ]
+    },
+    {
+      "base": 0,
+      "dest": 11,
+      "imm": 64,
+      "op": "ADD",
+      "pc": "0x6bdc",
+      "word": "0x9101000b",
+      "writes": [
+        11
+      ]
+    },
+    {
+      "base": 11,
+      "dest": 31,
+      "op": "ADD_SUB_REG",
+      "pc": "0x6be0",
+      "source": 10,
+      "word": "0xeb0a017f",
+      "writes": []
+    },
+    {
+      "op": "B.cond",
+      "pc": "0x6be4",
+      "target": "0x6bc8",
+      "word": "0x54ffff20",
+      "writes": []
+    },
+    {
+      "base": 10,
+      "offset": 16,
+      "op": "LDR",
+      "pc": "0x6be8",
+      "register": 12,
+      "width": 8,
+      "word": "0xf940094c",
+      "writes": [
+        12
+      ]
+    },
+    {
+      "base": 12,
+      "dest": 31,
+      "op": "ADD_SUB_REG",
+      "pc": "0x6bec",
+      "source": 3,
+      "word": "0xeb03019f",
+      "writes": []
+    },
+    {
+      "op": "B.cond",
+      "pc": "0x6bf0",
+      "target": "0x6c04",
+      "word": "0x540000a0",
+      "writes": []
+    },
+    {
+      "base": 10,
+      "offset": 8,
+      "op": "LDR",
+      "pc": "0x6bf4",
+      "register": 10,
+      "width": 8,
+      "word": "0xf940054a",
+      "writes": [
+        10
+      ]
+    },
+    {
+      "base": 11,
+      "dest": 31,
+      "op": "ADD_SUB_REG",
+      "pc": "0x6bf8",
+      "source": 10,
+      "word": "0xeb0a017f",
+      "writes": []
+    },
+    {
+      "op": "B.cond",
+      "pc": "0x6bfc",
+      "target": "0x6be8",
+      "word": "0x54ffff61",
+      "writes": []
+    },
+    {
+      "op": "B",
+      "pc": "0x6c00",
+      "target": "0x6bc8",
+      "word": "0x17fffff2",
+      "writes": []
+    },
+    {
+      "dest": 1,
+      "op": "MOV_X",
+      "pc": "0x6c04",
+      "source": 3,
+      "word": "0xaa0303e1",
+      "writes": [
+        1
+      ]
+    },
+    {
+      "op": "BL",
+      "pc": "0x6c08",
+      "target": "0xa5c8",
+      "word": "0x94000e70",
+      "writes": []
+    },
+    {
+      "dest": 0,
+      "op": "MOV_W",
+      "pc": "0x6c0c",
+      "source": 31,
+      "word": "0x2a1f03e0",
+      "writes": [
+        0
+      ]
+    },
+    {
+      "base": 31,
+      "mode": "post-index",
+      "offset": 16,
+      "op": "LDP",
+      "pc": "0x6c10",
+      "registers": [
+        29,
+        30
+      ],
+      "width": 8,
+      "word": "0xa8c17bfd",
+      "writes": [
+        29,
+        30
+      ]
+    },
+    {
+      "op": "RET",
+      "pc": "0x6c14",
+      "word": "0xd65f03c0",
+      "writes": []
+    }
+  ],
+  "interpretation": {
+    "candidate_enclosing_entry": "0x6b88 (STP x29,x30,[sp,#-16]!); 0x6b8c ADD x29,sp,#0; preceding 0x6b84 tail B to 0xb19c; no named function or actual entry reachability established",
+    "initial_x8_candidate": "0x6b90 LDR x8,[x0,#40], immediately after candidate prologue. 0x6b94 ADD x9,x0,#32 followed by compare at 0x6b9c and conditional branch to 0x6bd4 at 0x6ba0.",
+    "iteration_x8_candidate": "0x6bc8 LDR x8,[x8,#8]; compare x9 and x8 at 0x6bcc, conditional branch to 0x6ba4 at 0x6bd0; branches from 0x6be4 and 0x6c00 back to 0x6bc8. Compatible with a linked/sentinel traversal, not a proven type or layout.",
+    "sole_recognized_x0_candidate": "Bounded reverse walk found 0x6bd4 LDR x0,[x8,#16] as only recognized candidate for x0 at 0x6c08. No call barriers, external entry candidates or undecoded words crossed in this walk; this is not a complete exhaustive reaching-definitions proof.",
+    "inner_candidate_traversal": "0x6bd8 LDR x10,[x0,#72]; 0x6bdc ADD x11,x0,#64; 0x6be8 LDR x12,[x10,#16]; 0x6bf4 LDR x10,[x10,#8]. X3 saved from x1 at 0x6b98 and compared to x12 at 0x6bec; branch at 0x6bf0 to 0x6c04 moves x3 into x1 before BL 0xa5c8. Candidate nested traversal/match; object types and feasible runtime behavior remain unproven.",
+    "callee_path": "0xa5f0 MOV x20,x0; 0xab14 LDR x0,[x20,#16]; 0xab1c BL 0xb8c0 (__open_2 PLT per prior audit). No proof object field contents, initialization or reachable runtime open."
+  },
+  "limitations": {
+    "complete_cfg_proven": false,
+    "complete_reaching_definitions_proven": false,
+    "caller_entry_identity_proven": false,
+    "initial_x0_parameter_origin_proven": false,
+    "list_container_type_proven": false,
+    "object_alias_and_type_proven": false,
+    "path_field_initialization_proven": false,
+    "dev_subsys_modem_pathname_proven": false,
+    "runtime_file_open_proven": false,
+    "first_modem_start_proven": false,
+    "smem_item134_order_proven": false,
+    "android12l_vendor_match_proven": false,
+    "live_voice_sms_data_tested": false
+  },
+  "next_step": "Step 880: inspect direct/indirect candidate references to 0x6b88 and caller parameter provenance of x0 (+32/+40 candidate container) and x1 (preserved as x3); seek container initialization and list insertion without assuming pathname, object type, or runtime execution.",
+  "safety": {
+    "phone_operations": 0,
+    "adb": false,
+    "smem_read": false,
+    "smem_write": false,
+    "vendor_execution": false,
+    "modem_activation": false,
+    "flashing": false,
+    "merge": false,
+    "upstream_submission": false
+  }
+}
