@@ -170,6 +170,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-binder-client-transaction5-cfi-883.py
 
+      - name: Step 884 validate pinned static CFI decision paths and client export veneers
+        shell: bash
+        run: python3 tests/pixel5a-cfi-static-checker-client-api-884.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
