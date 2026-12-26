@@ -158,6 +158,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-pm-service-entry-parameter-provenance-880.py
 
+      - name: Step 881 reconstruct pinned pm-service virtual table and Binder dispatch candidates
+        shell: bash
+        run: python3 tests/pixel5a-pm-service-binder-vtable-dispatch-881.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
