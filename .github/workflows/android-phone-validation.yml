@@ -162,6 +162,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-pm-service-binder-vtable-dispatch-881.py
 
+      - name: Step 882 decode pinned Binder transaction switch and register provenance
+        shell: bash
+        run: python3 tests/pixel5a-binder-transaction-register-provenance-882.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
