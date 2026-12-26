@@ -138,6 +138,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-pm-service-x20-enclosing-function-875.py
 
+      - name: Step 876 inspect pinned pm-service opening-routine direct callers and branch edges
+        shell: bash
+        run: python3 tests/pixel5a-pm-service-open-entry-callers-876.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
