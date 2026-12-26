@@ -126,6 +126,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-pm-service-open-path-provenance-872.py
 
+      - name: Step 873 trace pinned pm-service x20 pathname pointer field provenance
+        shell: bash
+        run: python3 tests/pixel5a-pm-service-x20-path-field-873.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
