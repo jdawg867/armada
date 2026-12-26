@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "step": 859,
+  "device": "Google Pixel 5a",
+  "codename": "barbet",
+  "scope": "pinned_public_arm64_elf_static_strings_and_dependencies_not_runtime_first_start",
+  "status": "REVIEW_REQUIRED",
+  "ci_source": {
+    "run_id": 51489775992,
+    "job_id": 159122484355,
+    "conclusion": "success",
+    "steps_passed": 77,
+    "step858": "success",
+    "source_script": "tests/pixel5a-peripheral-libraries-offline-elf-858.py"
+  },
+  "vendor": {
+    "repository": "TheMuppets/proprietary_vendor_google_barbet",
+    "commit": "908d0c8a70a2e882ad8d30156daf5a633f32ac60",
+    "peripheral_client": {
+      "path": "proprietary/vendor/lib64/libperipheral_client.so",
+      "blob": "f7f89cfca6fc660150ff403bde3531885635b2d4",
+      "bytes": 81320,
+      "elf": "ELF64 AArch64",
+      "exact_subsys_modem_string": false,
+      "depends_on_libmdmdetect": true,
+      "selected_strings": [
+        "/dev/vndbinder",
+        "vendor.qcom.PeripheralManager",
+        "pm_show_peripherals"
+      ],
+      "observed_binder_interface": true
+    },
+    "mdmdetect": {
+      "path": "proprietary/vendor/lib64/libmdmdetect.so",
+      "blob": "177f26d5f27dfdc214056e9b26809657dbef7286",
+      "bytes": 19456,
+      "elf": "ELF64 AArch64",
+      "exact_subsys_modem_string": false,
+      "subsys_format_string": "/dev/subsys_%s",
+      "other_selected_strings": [
+        "/dev/%s",
+        "/sys/bus/msm_subsys/devices",
+        "Failed to open %s: %s",
+        "modem"
+      ],
+      "selected_symbols": [
+        "__open_2",
+        "get_subsystem_info",
+        "get_peripheral_state",
+        "supported_modems"
+      ]
+    }
+  },
+  "conclusions": {
+    "public_elf_hashes_verified": true,
+    "mdmdetect_contains_subsystem_device_format": true,
+    "format_can_represent_subsys_modem": true,
+    "format_used_for_actual_open_proven": false,
+    "pm_service_first_open_proven": false,
+    "peripheral_client_first_open_proven": false,
+    "mdmdetect_called_with_modem_argument_proven": false,
+    "matching_android_12l_vendor_build_proven": false,
+    "smem_item134_published_before_start_proven": false,
+    "live_voice_sms_data_proven": false
+  },
+  "next_source_only_actions": [
+    "Use read-only ARM64 disassembly and cross-references to inspect construction of /dev/subsys_%s and calls to open-like functions in the exact pinned libmdmdetect blob.",
+    "Inspect consumers of get_subsystem_info and related peripheral-manager interfaces; distinguish direct and transitive calls.",
+    "Identify an Android 12L matching vendor build; avoid generalizing lineage-24.0 bytes to the earlier pinned firmware.",
+    "Do not infer live modem startup from static path strings, shared-library imports, init comments, or SELinux permissions."
+  ],
+  "safety": {
+    "adb": false,
+    "device_access": false,
+    "vendor_binary_execution": false,
+    "smem_read": false,
+    "smem_write": false,
+    "modem_start": false,
+    "flash": false,
+    "merge": false,
+    "upstream_submission": false
+  },
+  "hardware_tested": false
+}

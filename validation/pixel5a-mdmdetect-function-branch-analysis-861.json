@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "step": 861,
+  "scope": "pinned_AArch64_ELF_function_symbol_and_immediate_branch_windows_not_proof_of_runtime_device_open",
+  "status": "REVIEW_REQUIRED",
+  "source": {
+    "repository": "TheMuppets/proprietary_vendor_google_barbet",
+    "commit": "908d0c8a70a2e882ad8d30156daf5a633f32ac60",
+    "path": "proprietary/vendor/lib64/libmdmdetect.so",
+    "blob": "177f26d5f27dfdc214056e9b26809657dbef7286",
+    "size": 19456
+  },
+  "ci": {
+    "workflow_run": 51593552105,
+    "job_id": 159464575417,
+    "result": "success",
+    "successful_steps": 80,
+    "script": "tests/pixel5a-mdmdetect-arm64-branch-window-861.py"
+  },
+  "literal": "/dev/subsys_%s",
+  "references": [
+    {
+      "adrp_pc": "0x2a38",
+      "function": "get_esoc_details",
+      "function_start": "0x28e0",
+      "function_end": "0x2a80",
+      "nearby_bl_targets": [
+        "0x3520",
+        "0x3410",
+        "0x3390",
+        "0x34d0",
+        "0x2108",
+        "0x3400"
+      ]
+    },
+    {
+      "adrp_pc": "0x2c3c",
+      "function": "get_subsystem_info",
+      "function_start": "0x2a80",
+      "function_end": "0x2c68",
+      "nearby_bl_targets": [
+        "0x2108",
+        "0x34d0"
+      ]
+    }
+  ],
+  "interpretation": {
+    "elf_function_boundaries_verified": true,
+    "branch_immediates_decoded": true,
+    "branch_targets_imports_resolved": false,
+    "call_path_reaches_open_proven": false,
+    "modem_argument_construction_proven": false,
+    "first_modem_start_proven": false,
+    "SMEM_item134_before_boot_proven": false,
+    "android12l_vendor_revision_equivalent": false,
+    "phone_capabilities_tested": false
+  },
+  "next_offline_step": "Resolve BL targets to ELF PLT/dynamic relocations, then inspect local dataflow from /dev/subsys_%s formatting to open-like APIs; do not infer hardware behavior.",
+  "safety": {
+    "adb": false,
+    "phone_access": false,
+    "vendor_binary_execution": false,
+    "modem_start": false,
+    "smem_read": false,
+    "smem_write": false,
+    "flash": false,
+    "merge": false,
+    "upstream_submission": false
+  },
+  "hardware_tested": false
+}

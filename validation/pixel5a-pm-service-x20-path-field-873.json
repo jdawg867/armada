@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "step": 873,
+  "status": "CI_PENDING_REVIEW_REQUIRED",
+  "scope": "Source-only code committed; GitHub Actions run pending without job at time of audit. No dynamic result claimed.",
+  "source": {
+    "repository": "TheMuppets/proprietary_vendor_google_barbet",
+    "commit": "908d0c8a70a2e882ad8d30156daf5a633f32ac60",
+    "binary": "proprietary/vendor/bin/pm-service",
+    "expected_blob": "2bef07a3ab80a58b55156c9d6b419f62a92defc8"
+  },
+  "implementation": {
+    "script": "tests/pixel5a-pm-service-x20-path-field-873.py",
+    "script_commit": "e69d62515b96e5ecc52656cb2ce5b7bf43970916",
+    "workflow_commit": "294b5702544b39175966d192e2f7898cada7080b",
+    "checks": [
+      "pinned blob SHA and size",
+      "ELF64 AArch64",
+      "0xab14 must be ldr x0,[x20,#16]",
+      "0xab1c must be BL to imported __open_2 at 0xb8c0",
+      "0x7f44 BL to get_system_info at 0xb700",
+      "inventory direct x20+16 memory accesses across .text",
+      "inspect candidate x20 setters/branch instructions in bounded window"
+    ]
+  },
+  "ci": {
+    "run_id": 51898825629,
+    "observed_status": "pending",
+    "observed_jobs": 0,
+    "conclusion": null,
+    "step_873_test_result": "not_executed_at_observation"
+  },
+  "evidence_from_prior_verified_steps": {
+    "step872_pm_service_open_path_load": "ldr x0,[x20,#16] at 0xab14",
+    "step872_open_call": "0xab1c -> 0xb8c0 (__open_2)",
+    "step872_get_system_info_call": "0x7f44 -> 0xb700"
+  },
+  "unverified": {
+    "source_of_x20": true,
+    "object_field_populating_store": true,
+    "pathname_is_dev_subsys_modem": true,
+    "get_system_info_result_flows_to_open": true,
+    "first_modem_start": true,
+    "smem_item134_before_start": true,
+    "actual_voice_sms_data": true
+  },
+  "safety": {
+    "phone_operations": 0,
+    "adb": false,
+    "flashing": false,
+    "modem_start": false,
+    "smem_read": false,
+    "smem_write": false,
+    "proprietary_binary_execution": false,
+    "merge": false,
+    "upstream_submission": false
+  },
+  "next_action": "Inspect workflow run 51898825629 when a GitHub runner/job is assigned, read STEP873_ lines, and update this audit to grounded PASS or REVIEW_REQUIRED; do not infer an execution result from a pending run."
+}

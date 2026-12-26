@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "step": 862,
+  "device": "Google Pixel 5a",
+  "codename": "barbet",
+  "scope": "pinned_arm64_plt_relocation_resolution_of_step861_bounded_branch_targets",
+  "status": "REVIEW_REQUIRED",
+  "source": {
+    "repository": "TheMuppets/proprietary_vendor_google_barbet",
+    "commit": "908d0c8a70a2e882ad8d30156daf5a633f32ac60",
+    "path": "proprietary/vendor/lib64/libmdmdetect.so",
+    "git_blob": "177f26d5f27dfdc214056e9b26809657dbef7286",
+    "size_bytes": 19456
+  },
+  "ci": {
+    "run_id": 51599290005,
+    "job_id": 159483788834,
+    "status": "success",
+    "script": "tests/pixel5a-mdmdetect-arm64-plt-resolution-862.py"
+  },
+  "plt": {
+    "address": "0x3330",
+    "size_bytes": 512,
+    "jump_slot_count": 30,
+    "layout_validation": "AArch64 PLT0 32 bytes plus 16 bytes per JUMP_SLOT"
+  },
+  "targets": [
+    {
+      "address": "0x2108",
+      "classification": "unresolved",
+      "import": null
+    },
+    {
+      "address": "0x3390",
+      "classification": "plt_jump_slot",
+      "import": "get_soc_ramdump_path"
+    },
+    {
+      "address": "0x3400",
+      "classification": "plt_jump_slot",
+      "import": "__android_log_print@LIBLOG"
+    },
+    {
+      "address": "0x3410",
+      "classification": "plt_jump_slot",
+      "import": "free@LIBC"
+    },
+    {
+      "address": "0x34d0",
+      "classification": "plt_jump_slot",
+      "import": "__strlcpy_chk@LIBC"
+    },
+    {
+      "address": "0x34f0",
+      "classification": "plt_jump_slot",
+      "import": "strlen@LIBC"
+    },
+    {
+      "address": "0x3520",
+      "classification": "plt_jump_slot",
+      "import": "strlcpy@LIBC"
+    }
+  ],
+  "conclusions": {
+    "pinned_git_blob_verified": true,
+    "six_imported_branch_targets_resolved": true,
+    "imported_open_function_in_these_six": false,
+    "all_open_call_sites_exhaustively_analyzed": false,
+    "branch_target_0x2108_resolved": false,
+    "formatted_subsys_path_reaches_open_proven": false,
+    "first_modem_start_proven": false,
+    "SMEM_item134_order_proven": false,
+    "real_phone_telephony_tested": false,
+    "matching_android12l_vendor_build_proven": false
+  },
+  "next_offline_action": "Investigate 0x2108 as a non-PLT target using the ELF section table, AArch64 instructions, and any available local symbol or thunk information; then trace the path string dataflow toward open-like imports without executing vendor binaries.",
+  "safety": {
+    "phone_access": false,
+    "adb": false,
+    "vendor_execution": false,
+    "device_open": false,
+    "smem_read": false,
+    "smem_write": false,
+    "modem_start": false,
+    "flash": false,
+    "merge": false,
+    "upstream_submission": false
+  },
+  "hardware_tested": false
+}

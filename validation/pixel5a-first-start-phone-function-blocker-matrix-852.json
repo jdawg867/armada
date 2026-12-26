@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "step": 852,
+  "device": "Google Pixel 5a",
+  "codename": "barbet",
+  "scope": "source_only_modem_first_start_and_phone_function_traceability",
+  "status": "REVIEW_REQUIRED",
+  "source_evidence": [
+    "validation/pixel5a-modemsmem-publication-first-request-audit.json",
+    "validation/pixel5a-modem-subsys-char-device-first-start-audit.json",
+    "validation/pixel5a-android-init-modem-start-event-graph.json",
+    "validation/pixel5a-modemsmem-item134-first-start-barrier-audit.json",
+    "validation/pixel5a-modem-publication-order-audit.json",
+    "validation/pixel5a-phone-capabilities.json"
+  ],
+  "blocking_requirements": [
+    {
+      "id": "FIRST_START_REQUESTER",
+      "status": "unverified",
+      "basis": "validation/pixel5a-modem-subsys-char-device-first-start-audit.json",
+      "field": "observed.per_mgr_binary_actually_opens_subsys_modem",
+      "expected": false,
+      "next_source_only_action": "Locate legally accessible matching pm-service/pm-proxy implementation or vendor image for offline call-path provenance. Do not assume SELinux permission implies a real open."
+    },
+    {
+      "id": "FIRST_START_ORDER",
+      "status": "unverified",
+      "basis": "validation/pixel5a-android-init-modem-start-event-graph.json",
+      "field": "observed.modemsmem_completion_to_first_start_edge_proven",
+      "expected": false,
+      "next_source_only_action": "Compare pinned init triggers, driver probe publication, and all identified modem requesters; only claim an ordering edge if its producer and consumer are proved."
+    },
+    {
+      "id": "ITEM134_ACK",
+      "status": "unverified",
+      "basis": "validation/pixel5a-modemsmem-item134-first-start-barrier-audit.json",
+      "field": "observed.item134_modem_consumption_acknowledged",
+      "expected": false,
+      "next_source_only_action": "Determine authoritative vendor item 134 layout/owner and memory visibility or consumer-ack requirements using offline sources."
+    },
+    {
+      "id": "EXISTING_ITEM_REUSE",
+      "status": "unverified",
+      "basis": "validation/pixel5a-modemsmem-publication-first-request-audit.json",
+      "field": "observed.correct_item134_existing_owner_and_reinit_policy_known",
+      "expected": false,
+      "next_source_only_action": "Audit first-boot versus restart ownership and avoid proposing writes to existing SMEM without authoritative provenance."
+    },
+    {
+      "id": "MPSS_BEFORE_PUBLICATION",
+      "status": "unverified",
+      "basis": "validation/pixel5a-modemsmem-publication-first-request-audit.json",
+      "field": "observed.MPSS_start_after_item134_population_proven",
+      "expected": false,
+      "next_source_only_action": "Identify first-start trigger and any deterministic publication barrier, including autorestart paths; preserve as unknown until source evidence supports it."
+    },
+    {
+      "id": "VOICE_CALLS",
+      "status": "not_tested",
+      "basis": "validation/pixel5a-phone-capabilities.json",
+      "capability": "voice_calls",
+      "next_source_only_action": "Map carrier VoLTE and RIL dependencies offline; hardware success requires separate explicit authorization."
+    },
+    {
+      "id": "SMS",
+      "status": "not_tested",
+      "basis": "validation/pixel5a-phone-capabilities.json",
+      "capability": "sms",
+      "next_source_only_action": "Inventory RIL and SMS dependency/SELinux needs offline; do not claim send/receive works."
+    },
+    {
+      "id": "MOBILE_DATA",
+      "status": "not_tested",
+      "basis": "validation/pixel5a-phone-capabilities.json",
+      "capability": "mobile_data",
+      "next_source_only_action": "Audit IPA/QMI and telephony dependency source tree before any modem activation."
+    },
+    {
+      "id": "ANDROID_RECOVERY",
+      "status": "not_tested",
+      "basis": "validation/pixel5a-phone-capabilities.json",
+      "capability": "recovery",
+      "next_source_only_action": "Document and validate non-destructive recovery constraints offline before requesting a device test."
+    }
+  ],
+  "authorization": {
+    "adb": false,
+    "phone_access": false,
+    "modem_start": false,
+    "smem_write": false,
+    "flash": false,
+    "upstream_submission": false,
+    "merge": false
+  },
+  "note": "Planning evidence only; no actual device or telephony success demonstrated."
+}

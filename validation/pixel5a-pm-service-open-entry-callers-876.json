@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "step": 876,
+  "status": "REVIEW_REQUIRED",
+  "device": "Google Pixel 5a",
+  "codename": "barbet",
+  "scope": "pinned public pm-service candidate entry branch/direct caller inventory; no indirect call proof",
+  "source": {
+    "repository": "TheMuppets/proprietary_vendor_google_barbet",
+    "revision": "908d0c8a70a2e882ad8d30156daf5a633f32ac60",
+    "path": "proprietary/vendor/bin/pm-service",
+    "git_blob_sha1": "2bef07a3ab80a58b55156c9d6b419f62a92defc8"
+  },
+  "ci": {
+    "run_id": 51912334606,
+    "job_id": 160500286480,
+    "conclusion": "success",
+    "script": "tests/pixel5a-pm-service-open-entry-callers-876.py",
+    "workflow_commit": "fb3820a3c235a221e687edda8fc3715f5dc5c9a0"
+  },
+  "observations": {
+    "candidate_addresses_examined": [
+      "0xa550",
+      "0xa58c"
+    ],
+    "direct_BL_B_edges_to_either": 0,
+    "adjacent_ADRP_ADD_pointers_to_either": 0,
+    "exact_eight_byte_literal_pointers_to_either_found": 0,
+    "short_routine_prologue_candidate": "0xa58c",
+    "short_routine_branches_away": "0xa5b8 -> 0xb5a0",
+    "stronger_open_routine_entry_candidate": "0xa5c8",
+    "branch_from_previous_code": "0xa5c4 -> 0xa5c8",
+    "candidate_input_pointer_assignment": "0xa5f0 mov x20,x0",
+    "open_path_load": "0xab14 ldr x0,[x20,#16]",
+    "open_call": "0xab1c bl __open_2",
+    "bounded_branch_events": 109,
+    "source_only": true
+  },
+  "limitations": {
+    "scan_complete_for_direct_BL_B_to_two_examined_candidates": true,
+    "scan_of_direct_callers_to_0xa5c8_performed": false,
+    "indirect_BLR_calls_resolved": false,
+    "computed_jump_references_resolved": false,
+    "exact_function_boundaries_proven": false,
+    "reachability_of_open_call_proven": false,
+    "object_field_initialization_proven": false,
+    "pm_service_dev_subsys_modem_open_proven": false,
+    "first_modem_start_proven": false,
+    "smem_item134_order_proven": false,
+    "matching_android12l_vendor_revision_proven": false,
+    "live_voice_sms_data_tested": false
+  },
+  "next_step": "Step 877 scan direct BL/B references and data pointers to more plausible entry 0xa5c8, examine preceding 0xa5c4 branch and x0 entry provenance; keep indirect call and device first-start unknown.",
+  "safety": {
+    "phone_operations": 0,
+    "adb": false,
+    "smem_read": false,
+    "smem_write": false,
+    "vendor_execution": false,
+    "modem_start": false,
+    "flashing": false,
+    "pr_merges": false,
+    "upstream_submissions": false
+  }
+}
