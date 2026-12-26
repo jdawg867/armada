@@ -142,6 +142,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-pm-service-open-entry-callers-876.py
 
+      - name: Step 877 inspect pinned pm-service opening entry references and indirect candidates
+        shell: bash
+        run: python3 tests/pixel5a-pm-service-opening-entry-references-877.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
