@@ -154,6 +154,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-pm-service-caller-x8-provenance-879.py
 
+      - name: Step 880 inspect pinned pm-service entry references and incoming container parameters
+        shell: bash
+        run: python3 tests/pixel5a-pm-service-entry-parameter-provenance-880.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
