@@ -130,6 +130,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-pm-service-x20-path-field-873.py
 
+      - name: Step 874 inspect pm-service pathname pointer field alias and stores
+        shell: bash
+        run: python3 tests/pixel5a-pm-service-path-field-alias-874.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
