@@ -166,6 +166,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-binder-transaction-register-provenance-882.py
 
+      - name: Step 883 inspect pinned Binder client transaction 5 and CFI evidence
+        shell: bash
+        run: python3 tests/pixel5a-binder-client-transaction5-cfi-883.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
