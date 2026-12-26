@@ -1,0 +1,1319 @@
+{
+  "schema_version": 1,
+  "step": 880,
+  "status": "REVIEW_REQUIRED",
+  "checkpoint_ci_status": "PASS",
+  "scope": "Pinned public pm-service AArch64 source-only byte inspection: candidate routine boundary, direct/indirect references, ELF relocation and incoming container parameter evidence.",
+  "source": {
+    "repository": "TheMuppets/proprietary_vendor_google_barbet",
+    "revision": "908d0c8a70a2e882ad8d30156daf5a633f32ac60",
+    "path": "proprietary/vendor/bin/pm-service",
+    "git_blob_sha1": "2bef07a3ab80a58b55156c9d6b419f62a92defc8",
+    "bytes": 58560
+  },
+  "ci": {
+    "test_commit": "651f5d16bdb3e01fd7343582c016bc494051f83a",
+    "workflow_commit": "e96f911c9f9328a9e5e68cf9d298431ccb91b6a3",
+    "workflow_run": 51977499640,
+    "successful_job_id": 160706135191,
+    "conclusion": "success",
+    "passed_steps": 99,
+    "total_steps": 99,
+    "script": "tests/pixel5a-pm-service-entry-parameter-provenance-880.py"
+  },
+  "verified": {
+    "actual_indirect_caller_proven": false,
+    "address_materialization_candidates": [],
+    "aligned_entry_literals": [],
+    "blob_sha1": "2bef07a3ab80a58b55156c9d6b419f62a92defc8",
+    "blob_verified": true,
+    "bytes": 58560,
+    "container_type_proven": false,
+    "covering_fdes": [
+      {
+        "end": "0x6c18",
+        "exact_start": true,
+        "start": "0x6b88"
+      }
+    ],
+    "dev_subsys_modem_pathname_proven": false,
+    "direct_exact_edges": [],
+    "direct_interior_edges": [],
+    "entry": "0x6b88",
+    "entry_symbols": [],
+    "entry_window": [
+      {
+        "base": 31,
+        "mode": "pre-index",
+        "offset": -16,
+        "op": "STP",
+        "pc": "0x6b88",
+        "registers": [
+          29,
+          30
+        ],
+        "width": 8,
+        "word": "0xa9bf7bfd",
+        "writes": []
+      },
+      {
+        "base": 31,
+        "dest": 29,
+        "imm": 0,
+        "op": "ADD",
+        "pc": "0x6b8c",
+        "word": "0x910003fd",
+        "writes": [
+          29
+        ]
+      },
+      {
+        "base": 0,
+        "offset": 40,
+        "op": "LDR",
+        "pc": "0x6b90",
+        "register": 8,
+        "width": 8,
+        "word": "0xf9401408",
+        "writes": [
+          8
+        ]
+      },
+      {
+        "base": 0,
+        "dest": 9,
+        "imm": 32,
+        "op": "ADD",
+        "pc": "0x6b94",
+        "word": "0x91008009",
+        "writes": [
+          9
+        ]
+      },
+      {
+        "dest": 3,
+        "op": "MOV_X",
+        "pc": "0x6b98",
+        "source": 1,
+        "word": "0xaa0103e3",
+        "writes": [
+          3
+        ]
+      },
+      {
+        "base": 9,
+        "dest": 31,
+        "op": "ADD_SUB_REG",
+        "pc": "0x6b9c",
+        "source": 8,
+        "word": "0xeb08013f",
+        "writes": []
+      },
+      {
+        "op": "B.cond",
+        "pc": "0x6ba0",
+        "target": "0x6bd4",
+        "word": "0x540001a1",
+        "writes": []
+      },
+      {
+        "dest": 1,
+        "op": "ADRP",
+        "page": "0x4000",
+        "pc": "0x6ba4",
+        "word": "0xd0ffffe1",
+        "writes": [
+          1
+        ]
+      },
+      {
+        "dest": 2,
+        "op": "ADRP",
+        "page": "0x4000",
+        "pc": "0x6ba8",
+        "word": "0xd0ffffe2",
+        "writes": [
+          2
+        ]
+      },
+      {
+        "base": 1,
+        "dest": 1,
+        "imm": 343,
+        "op": "ADD",
+        "pc": "0x6bac",
+        "word": "0x91055c21",
+        "writes": [
+          1
+        ]
+      },
+      {
+        "base": 2,
+        "dest": 2,
+        "imm": 2717,
+        "op": "ADD",
+        "pc": "0x6bb0",
+        "word": "0x912a7442",
+        "writes": [
+          2
+        ]
+      },
+      {
+        "dest": 0,
+        "imm": 6,
+        "op": "MOVE_WIDE",
+        "opc": 2,
+        "pc": "0x6bb4",
+        "shift": 0,
+        "word": "0x528000c0",
+        "writes": [
+          0
+        ]
+      },
+      {
+        "op": "BL",
+        "pc": "0x6bb8",
+        "target": "0xb400",
+        "word": "0x94001212",
+        "writes": []
+      },
+      {
+        "dest": 0,
+        "imm": 1,
+        "op": "MOVE_WIDE",
+        "opc": 0,
+        "pc": "0x6bbc",
+        "shift": 0,
+        "word": "0x12800020",
+        "writes": [
+          0
+        ]
+      },
+      {
+        "base": 31,
+        "mode": "post-index",
+        "offset": 16,
+        "op": "LDP",
+        "pc": "0x6bc0",
+        "registers": [
+          29,
+          30
+        ],
+        "width": 8,
+        "word": "0xa8c17bfd",
+        "writes": [
+          29,
+          30
+        ]
+      },
+      {
+        "op": "RET",
+        "pc": "0x6bc4",
+        "word": "0xd65f03c0",
+        "writes": []
+      },
+      {
+        "base": 8,
+        "offset": 8,
+        "op": "LDR",
+        "pc": "0x6bc8",
+        "register": 8,
+        "width": 8,
+        "word": "0xf9400508",
+        "writes": [
+          8
+        ]
+      },
+      {
+        "base": 9,
+        "dest": 31,
+        "op": "ADD_SUB_REG",
+        "pc": "0x6bcc",
+        "source": 8,
+        "word": "0xeb08013f",
+        "writes": []
+      },
+      {
+        "op": "B.cond",
+        "pc": "0x6bd0",
+        "target": "0x6ba4",
+        "word": "0x54fffea0",
+        "writes": []
+      },
+      {
+        "base": 8,
+        "offset": 16,
+        "op": "LDR",
+        "pc": "0x6bd4",
+        "register": 0,
+        "width": 8,
+        "word": "0xf9400900",
+        "writes": [
+          0
+        ]
+      },
+      {
+        "base": 0,
+        "offset": 72,
+        "op": "LDR",
+        "pc": "0x6bd8",
+        "register": 10,
+        "width": 8,
+        "word": "0xf940240a",
+        "writes": [
+          10
+        ]
+      },
+      {
+        "base": 0,
+        "dest": 11,
+        "imm": 64,
+        "op": "ADD",
+        "pc": "0x6bdc",
+        "word": "0x9101000b",
+        "writes": [
+          11
+        ]
+      },
+      {
+        "base": 11,
+        "dest": 31,
+        "op": "ADD_SUB_REG",
+        "pc": "0x6be0",
+        "source": 10,
+        "word": "0xeb0a017f",
+        "writes": []
+      },
+      {
+        "op": "B.cond",
+        "pc": "0x6be4",
+        "target": "0x6bc8",
+        "word": "0x54ffff20",
+        "writes": []
+      },
+      {
+        "base": 10,
+        "offset": 16,
+        "op": "LDR",
+        "pc": "0x6be8",
+        "register": 12,
+        "width": 8,
+        "word": "0xf940094c",
+        "writes": [
+          12
+        ]
+      },
+      {
+        "base": 12,
+        "dest": 31,
+        "op": "ADD_SUB_REG",
+        "pc": "0x6bec",
+        "source": 3,
+        "word": "0xeb03019f",
+        "writes": []
+      },
+      {
+        "op": "B.cond",
+        "pc": "0x6bf0",
+        "target": "0x6c04",
+        "word": "0x540000a0",
+        "writes": []
+      },
+      {
+        "base": 10,
+        "offset": 8,
+        "op": "LDR",
+        "pc": "0x6bf4",
+        "register": 10,
+        "width": 8,
+        "word": "0xf940054a",
+        "writes": [
+          10
+        ]
+      },
+      {
+        "base": 11,
+        "dest": 31,
+        "op": "ADD_SUB_REG",
+        "pc": "0x6bf8",
+        "source": 10,
+        "word": "0xeb0a017f",
+        "writes": []
+      },
+      {
+        "op": "B.cond",
+        "pc": "0x6bfc",
+        "target": "0x6be8",
+        "word": "0x54ffff61",
+        "writes": []
+      },
+      {
+        "op": "B",
+        "pc": "0x6c00",
+        "target": "0x6bc8",
+        "word": "0x17fffff2",
+        "writes": []
+      },
+      {
+        "dest": 1,
+        "op": "MOV_X",
+        "pc": "0x6c04",
+        "source": 3,
+        "word": "0xaa0303e1",
+        "writes": [
+          1
+        ]
+      },
+      {
+        "op": "BL",
+        "pc": "0x6c08",
+        "target": "0xa5c8",
+        "word": "0x94000e70",
+        "writes": []
+      },
+      {
+        "dest": 0,
+        "op": "MOV_W",
+        "pc": "0x6c0c",
+        "source": 31,
+        "word": "0x2a1f03e0",
+        "writes": [
+          0
+        ]
+      },
+      {
+        "base": 31,
+        "mode": "post-index",
+        "offset": 16,
+        "op": "LDP",
+        "pc": "0x6c10",
+        "registers": [
+          29,
+          30
+        ],
+        "width": 8,
+        "word": "0xa8c17bfd",
+        "writes": [
+          29,
+          30
+        ]
+      },
+      {
+        "op": "RET",
+        "pc": "0x6c14",
+        "word": "0xd65f03c0",
+        "writes": []
+      }
+    ],
+    "first_modem_start_proven": false,
+    "indirect_branch_candidates": [
+      {
+        "caller_window": [
+          {
+            "op": "B.cond",
+            "pc": "0x6454",
+            "target": "0x6648",
+            "word": "0x54000fa8",
+            "writes": []
+          },
+          {
+            "dest": 9,
+            "imm": 1,
+            "op": "MOVE_WIDE",
+            "opc": 2,
+            "pc": "0x6458",
+            "shift": 0,
+            "word": "0x52800029",
+            "writes": [
+              9
+            ]
+          },
+          {
+            "op": "other",
+            "pc": "0x645c",
+            "word": "0x1ac82128",
+            "writes": []
+          },
+          {
+            "dest": 9,
+            "imm": 33825,
+            "op": "MOVE_WIDE",
+            "opc": 2,
+            "pc": "0x6460",
+            "shift": 0,
+            "word": "0x52908429",
+            "writes": [
+              9
+            ]
+          },
+          {
+            "dest": 9,
+            "imm": 16,
+            "op": "MOVE_WIDE",
+            "opc": 3,
+            "pc": "0x6464",
+            "shift": 16,
+            "word": "0x72a00209",
+            "writes": [
+              9
+            ]
+          },
+          {
+            "base": 8,
+            "dest": 31,
+            "op": "LOGICAL_REG",
+            "pc": "0x6468",
+            "source": 9,
+            "word": "0x6a09011f",
+            "writes": []
+          },
+          {
+            "op": "B.cond",
+            "pc": "0x646c",
+            "target": "0x6648",
+            "word": "0x54000ee0",
+            "writes": []
+          },
+          {
+            "base": 26,
+            "offset": 48,
+            "op": "LDR",
+            "pc": "0x6470",
+            "register": 8,
+            "width": 8,
+            "word": "0xf9401b48",
+            "writes": [
+              8
+            ]
+          },
+          {
+            "base": 31,
+            "dest": 1,
+            "imm": 32,
+            "op": "ADD",
+            "pc": "0x6474",
+            "word": "0x910083e1",
+            "writes": [
+              1
+            ]
+          },
+          {
+            "dest": 0,
+            "op": "MOV_X",
+            "pc": "0x6478",
+            "source": 25,
+            "word": "0xaa1903e0",
+            "writes": [
+              0
+            ]
+          },
+          {
+            "dest": 2,
+            "op": "MOV_X",
+            "pc": "0x647c",
+            "source": 31,
+            "word": "0xaa1f03e2",
+            "writes": [
+              2
+            ]
+          },
+          {
+            "dest": 3,
+            "op": "MOV_W",
+            "pc": "0x6480",
+            "source": 31,
+            "word": "0x2a1f03e3",
+            "writes": [
+              3
+            ]
+          }
+        ],
+        "edge": {
+          "op": "BLR",
+          "pc": "0x6484",
+          "reg": 8,
+          "word": "0xd63f0100",
+          "writes": []
+        },
+        "x0_x1_lexical_writes": [
+          {
+            "base": 31,
+            "dest": 1,
+            "imm": 32,
+            "op": "ADD",
+            "pc": "0x6474",
+            "word": "0x910083e1",
+            "writes": [
+              1
+            ]
+          },
+          {
+            "dest": 0,
+            "op": "MOV_X",
+            "pc": "0x6478",
+            "source": 25,
+            "word": "0xaa1903e0",
+            "writes": [
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "caller_window": [
+          {
+            "dest": 0,
+            "imm": 61782,
+            "op": "MOVE_WIDE",
+            "opc": 2,
+            "pc": "0x8720",
+            "shift": 0,
+            "word": "0xd29e2ac0",
+            "writes": [
+              0
+            ]
+          },
+          {
+            "dest": 0,
+            "imm": 25373,
+            "op": "MOVE_WIDE",
+            "opc": 3,
+            "pc": "0x8724",
+            "shift": 16,
+            "word": "0xf2ac63a0",
+            "writes": [
+              0
+            ]
+          },
+          {
+            "dest": 0,
+            "imm": 10235,
+            "op": "MOVE_WIDE",
+            "opc": 3,
+            "pc": "0x8728",
+            "shift": 32,
+            "word": "0xf2c4ff60",
+            "writes": [
+              0
+            ]
+          },
+          {
+            "dest": 0,
+            "imm": 8137,
+            "op": "MOVE_WIDE",
+            "opc": 3,
+            "pc": "0x872c",
+            "shift": 48,
+            "word": "0xf2e3f920",
+            "writes": [
+              0
+            ]
+          },
+          {
+            "dest": 1,
+            "op": "MOV_X",
+            "pc": "0x8730",
+            "source": 21,
+            "word": "0xaa1503e1",
+            "writes": [
+              1
+            ]
+          },
+          {
+            "op": "BL",
+            "pc": "0x8734",
+            "target": "0xb4a0",
+            "word": "0x94000b5b",
+            "writes": []
+          },
+          {
+            "base": 21,
+            "offset": 48,
+            "op": "LDR",
+            "pc": "0x8738",
+            "register": 8,
+            "width": 8,
+            "word": "0xf9401aa8",
+            "writes": [
+              8
+            ]
+          },
+          {
+            "base": 31,
+            "dest": 1,
+            "imm": 160,
+            "op": "ADD",
+            "pc": "0x873c",
+            "word": "0x910283e1",
+            "writes": [
+              1
+            ]
+          },
+          {
+            "base": 31,
+            "dest": 2,
+            "imm": 112,
+            "op": "ADD",
+            "pc": "0x8740",
+            "word": "0x9101c3e2",
+            "writes": [
+              2
+            ]
+          },
+          {
+            "dest": 4,
+            "imm": 8,
+            "op": "MOVE_WIDE",
+            "opc": 2,
+            "pc": "0x8744",
+            "shift": 0,
+            "word": "0x52800104",
+            "writes": [
+              4
+            ]
+          },
+          {
+            "dest": 0,
+            "op": "MOV_X",
+            "pc": "0x8748",
+            "source": 20,
+            "word": "0xaa1403e0",
+            "writes": [
+              0
+            ]
+          },
+          {
+            "dest": 3,
+            "op": "MOV_W",
+            "pc": "0x874c",
+            "source": 31,
+            "word": "0x2a1f03e3",
+            "writes": [
+              3
+            ]
+          }
+        ],
+        "edge": {
+          "op": "BLR",
+          "pc": "0x8750",
+          "reg": 8,
+          "word": "0xd63f0100",
+          "writes": []
+        },
+        "x0_x1_lexical_writes": [
+          {
+            "dest": 0,
+            "imm": 61782,
+            "op": "MOVE_WIDE",
+            "opc": 2,
+            "pc": "0x8720",
+            "shift": 0,
+            "word": "0xd29e2ac0",
+            "writes": [
+              0
+            ]
+          },
+          {
+            "dest": 0,
+            "imm": 25373,
+            "op": "MOVE_WIDE",
+            "opc": 3,
+            "pc": "0x8724",
+            "shift": 16,
+            "word": "0xf2ac63a0",
+            "writes": [
+              0
+            ]
+          },
+          {
+            "dest": 0,
+            "imm": 10235,
+            "op": "MOVE_WIDE",
+            "opc": 3,
+            "pc": "0x8728",
+            "shift": 32,
+            "word": "0xf2c4ff60",
+            "writes": [
+              0
+            ]
+          },
+          {
+            "dest": 0,
+            "imm": 8137,
+            "op": "MOVE_WIDE",
+            "opc": 3,
+            "pc": "0x872c",
+            "shift": 48,
+            "word": "0xf2e3f920",
+            "writes": [
+              0
+            ]
+          },
+          {
+            "dest": 1,
+            "op": "MOV_X",
+            "pc": "0x8730",
+            "source": 21,
+            "word": "0xaa1503e1",
+            "writes": [
+              1
+            ]
+          },
+          {
+            "base": 31,
+            "dest": 1,
+            "imm": 160,
+            "op": "ADD",
+            "pc": "0x873c",
+            "word": "0x910283e1",
+            "writes": [
+              1
+            ]
+          },
+          {
+            "dest": 0,
+            "op": "MOV_X",
+            "pc": "0x8748",
+            "source": 20,
+            "word": "0xaa1403e0",
+            "writes": [
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "caller_window": [
+          {
+            "dest": 0,
+            "imm": 57248,
+            "op": "MOVE_WIDE",
+            "opc": 2,
+            "pc": "0xac90",
+            "shift": 0,
+            "word": "0xd29bf400",
+            "writes": [
+              0
+            ]
+          },
+          {
+            "dest": 0,
+            "imm": 10345,
+            "op": "MOVE_WIDE",
+            "opc": 3,
+            "pc": "0xac94",
+            "shift": 16,
+            "word": "0xf2a50d20",
+            "writes": [
+              0
+            ]
+          },
+          {
+            "dest": 0,
+            "imm": 26419,
+            "op": "MOVE_WIDE",
+            "opc": 3,
+            "pc": "0xac98",
+            "shift": 32,
+            "word": "0xf2cce660",
+            "writes": [
+              0
+            ]
+          },
+          {
+            "base": 8,
+            "offset": 0,
+            "op": "LDR",
+            "pc": "0xac9c",
+            "register": 21,
+            "width": 8,
+            "word": "0xf9400115",
+            "writes": [
+              21
+            ]
+          },
+          {
+            "base": 8,
+            "offset": 20,
+            "op": "STR",
+            "pc": "0xaca0",
+            "register": 20,
+            "width": 4,
+            "word": "0xb9001514",
+            "writes": []
+          },
+          {
+            "dest": 0,
+            "imm": 6145,
+            "op": "MOVE_WIDE",
+            "opc": 3,
+            "pc": "0xaca4",
+            "shift": 48,
+            "word": "0xf2e30020",
+            "writes": [
+              0
+            ]
+          },
+          {
+            "base": 21,
+            "offset": 0,
+            "op": "LDR",
+            "pc": "0xaca8",
+            "register": 22,
+            "width": 8,
+            "word": "0xf94002b6",
+            "writes": [
+              22
+            ]
+          },
+          {
+            "dest": 1,
+            "op": "MOV_X",
+            "pc": "0xacac",
+            "source": 22,
+            "word": "0xaa1603e1",
+            "writes": [
+              1
+            ]
+          },
+          {
+            "op": "BL",
+            "pc": "0xacb0",
+            "target": "0xb4a0",
+            "word": "0x940001fc",
+            "writes": []
+          },
+          {
+            "base": 22,
+            "offset": 32,
+            "op": "LDR",
+            "pc": "0xacb4",
+            "register": 8,
+            "width": 8,
+            "word": "0xf94012c8",
+            "writes": [
+              8
+            ]
+          },
+          {
+            "dest": 0,
+            "op": "MOV_X",
+            "pc": "0xacb8",
+            "source": 21,
+            "word": "0xaa1503e0",
+            "writes": [
+              0
+            ]
+          },
+          {
+            "dest": 1,
+            "op": "MOV_W",
+            "pc": "0xacbc",
+            "source": 20,
+            "word": "0x2a1403e1",
+            "writes": [
+              1
+            ]
+          }
+        ],
+        "edge": {
+          "op": "BLR",
+          "pc": "0xacc0",
+          "reg": 8,
+          "word": "0xd63f0100",
+          "writes": []
+        },
+        "x0_x1_lexical_writes": [
+          {
+            "dest": 0,
+            "imm": 57248,
+            "op": "MOVE_WIDE",
+            "opc": 2,
+            "pc": "0xac90",
+            "shift": 0,
+            "word": "0xd29bf400",
+            "writes": [
+              0
+            ]
+          },
+          {
+            "dest": 0,
+            "imm": 10345,
+            "op": "MOVE_WIDE",
+            "opc": 3,
+            "pc": "0xac94",
+            "shift": 16,
+            "word": "0xf2a50d20",
+            "writes": [
+              0
+            ]
+          },
+          {
+            "dest": 0,
+            "imm": 26419,
+            "op": "MOVE_WIDE",
+            "opc": 3,
+            "pc": "0xac98",
+            "shift": 32,
+            "word": "0xf2cce660",
+            "writes": [
+              0
+            ]
+          },
+          {
+            "dest": 0,
+            "imm": 6145,
+            "op": "MOVE_WIDE",
+            "opc": 3,
+            "pc": "0xaca4",
+            "shift": 48,
+            "word": "0xf2e30020",
+            "writes": [
+              0
+            ]
+          },
+          {
+            "dest": 1,
+            "op": "MOV_X",
+            "pc": "0xacac",
+            "source": 22,
+            "word": "0xaa1603e1",
+            "writes": [
+              1
+            ]
+          },
+          {
+            "dest": 0,
+            "op": "MOV_X",
+            "pc": "0xacb8",
+            "source": 21,
+            "word": "0xaa1503e0",
+            "writes": [
+              0
+            ]
+          },
+          {
+            "dest": 1,
+            "op": "MOV_W",
+            "pc": "0xacbc",
+            "source": 20,
+            "word": "0x2a1403e1",
+            "writes": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "caller_window": [
+          {
+            "dest": 10,
+            "imm": 1,
+            "op": "MOVE_WIDE",
+            "opc": 2,
+            "pc": "0xaf74",
+            "shift": 0,
+            "word": "0x5280002a",
+            "writes": [
+              10
+            ]
+          },
+          {
+            "op": "other",
+            "pc": "0xaf78",
+            "word": "0x1ac92149",
+            "writes": []
+          },
+          {
+            "dest": 10,
+            "imm": 33825,
+            "op": "MOVE_WIDE",
+            "opc": 2,
+            "pc": "0xaf7c",
+            "shift": 0,
+            "word": "0x5290842a",
+            "writes": [
+              10
+            ]
+          },
+          {
+            "dest": 10,
+            "imm": 16,
+            "op": "MOVE_WIDE",
+            "opc": 3,
+            "pc": "0xaf80",
+            "shift": 16,
+            "word": "0x72a0020a",
+            "writes": [
+              10
+            ]
+          },
+          {
+            "base": 9,
+            "dest": 31,
+            "op": "LOGICAL_REG",
+            "pc": "0xaf84",
+            "source": 10,
+            "word": "0x6a0a013f",
+            "writes": []
+          },
+          {
+            "op": "B.cond",
+            "pc": "0xaf88",
+            "target": "0xb0dc",
+            "word": "0x54000aa0",
+            "writes": []
+          },
+          {
+            "base": 8,
+            "offset": 56,
+            "op": "LDR",
+            "pc": "0xaf8c",
+            "register": 8,
+            "width": 8,
+            "word": "0xf9401d08",
+            "writes": [
+              8
+            ]
+          },
+          {
+            "base": 31,
+            "dest": 1,
+            "imm": 8,
+            "op": "ADD",
+            "pc": "0xaf90",
+            "word": "0x910023e1",
+            "writes": [
+              1
+            ]
+          },
+          {
+            "dest": 0,
+            "op": "MOV_X",
+            "pc": "0xaf94",
+            "source": 22,
+            "word": "0xaa1603e0",
+            "writes": [
+              0
+            ]
+          },
+          {
+            "dest": 2,
+            "op": "MOV_X",
+            "pc": "0xaf98",
+            "source": 31,
+            "word": "0xaa1f03e2",
+            "writes": [
+              2
+            ]
+          },
+          {
+            "dest": 3,
+            "op": "MOV_W",
+            "pc": "0xaf9c",
+            "source": 31,
+            "word": "0x2a1f03e3",
+            "writes": [
+              3
+            ]
+          },
+          {
+            "dest": 4,
+            "op": "MOV_X",
+            "pc": "0xafa0",
+            "source": 31,
+            "word": "0xaa1f03e4",
+            "writes": [
+              4
+            ]
+          }
+        ],
+        "edge": {
+          "op": "BLR",
+          "pc": "0xafa4",
+          "reg": 8,
+          "word": "0xd63f0100",
+          "writes": []
+        },
+        "x0_x1_lexical_writes": [
+          {
+            "base": 31,
+            "dest": 1,
+            "imm": 8,
+            "op": "ADD",
+            "pc": "0xaf90",
+            "word": "0x910023e1",
+            "writes": [
+              1
+            ]
+          },
+          {
+            "dest": 0,
+            "op": "MOV_X",
+            "pc": "0xaf94",
+            "source": 22,
+            "word": "0xaa1603e0",
+            "writes": [
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    "matching_relocations": [
+      {
+        "addend": 27528,
+        "image_target": "0x6b88",
+        "section": ".rela.dyn",
+        "slot": "0xc2a8",
+        "slot_section": ".data.rel.ro",
+        "slot_symbols": [],
+        "symbol": null,
+        "type": 1027
+      }
+    ],
+    "nearby_relocations": [
+      {
+        "addend": 36552,
+        "image_target": "0x8ec8",
+        "section": ".rela.dyn",
+        "slot": "0xc278",
+        "slot_section": ".data.rel.ro",
+        "symbol": null,
+        "type": 1027
+      },
+      {
+        "addend": 36560,
+        "image_target": "0x8ed0",
+        "section": ".rela.dyn",
+        "slot": "0xc280",
+        "slot_section": ".data.rel.ro",
+        "symbol": null,
+        "type": 1027
+      },
+      {
+        "addend": 24684,
+        "image_target": "0x606c",
+        "section": ".rela.dyn",
+        "slot": "0xc288",
+        "slot_section": ".data.rel.ro",
+        "symbol": null,
+        "type": 1027
+      },
+      {
+        "addend": 26432,
+        "image_target": "0x6740",
+        "section": ".rela.dyn",
+        "slot": "0xc290",
+        "slot_section": ".data.rel.ro",
+        "symbol": null,
+        "type": 1027
+      },
+      {
+        "addend": 26632,
+        "image_target": "0x6808",
+        "section": ".rela.dyn",
+        "slot": "0xc298",
+        "slot_section": ".data.rel.ro",
+        "symbol": null,
+        "type": 1027
+      },
+      {
+        "addend": 27300,
+        "image_target": "0x6aa4",
+        "section": ".rela.dyn",
+        "slot": "0xc2a0",
+        "slot_section": ".data.rel.ro",
+        "symbol": null,
+        "type": 1027
+      },
+      {
+        "addend": 27528,
+        "image_target": "0x6b88",
+        "section": ".rela.dyn",
+        "slot": "0xc2a8",
+        "slot_section": ".data.rel.ro",
+        "slot_symbols": [],
+        "symbol": null,
+        "type": 1027
+      },
+      {
+        "addend": 27672,
+        "image_target": "0x6c18",
+        "section": ".rela.dyn",
+        "slot": "0xc2b0",
+        "slot_section": ".data.rel.ro",
+        "symbol": null,
+        "type": 1027
+      },
+      {
+        "addend": 36648,
+        "image_target": "0x8f28",
+        "section": ".rela.dyn",
+        "slot": "0xc2b8",
+        "slot_section": ".data.rel.ro",
+        "symbol": null,
+        "type": 1027
+      },
+      {
+        "addend": 0,
+        "image_target": null,
+        "section": ".rela.dyn",
+        "slot": "0xc2c0",
+        "slot_section": ".data.rel.ro",
+        "symbol": "_ZN7android19BnPeripheralManager10onTransactEjRKNS_6ParcelEPS1_j",
+        "type": 257
+      }
+    ],
+    "path_field_initialization_proven": false,
+    "phone_operations": 0,
+    "possible_self_pointer_stores": [],
+    "relocation_section_counts": {
+      ".rela.dyn": 235,
+      ".rela.plt": 85
+    },
+    "smem_item134_order_proven": false,
+    "step": 880,
+    "vendor_execution": false,
+    "x0_field_store_candidates": [],
+    "x0_x1_parameter_origin_proven": false
+  },
+  "interpretation": {
+    "routine_boundary": "readelf .eh_frame FDE covers [0x6b88,0x6c18) with exact start 0x6b88, corroborating the Step 879 entry candidate. No covering named ELF symbol was found.",
+    "direct_edges": "No decoded direct branches to 0x6b88 and no external direct branch into its interior found in the pinned .text. No claim about complete indirect reachability.",
+    "relocation": "One R_AARCH64_RELATIVE (1027) at virtual slot 0xc2a8 in .data.rel.ro, .rela.dyn addend 0x6b88, proves an image-relative relocation target for the function, not dynamic dispatch or execution.",
+    "table_context": "Neighboring 8-byte .data.rel.ro relocation slots include local function-like targets 0x606c, 0x6740, 0x6808, 0x6aa4, 0x6b88, 0x6c18, 0x8f28, and an R_AARCH64_ABS64 at 0xc2c0 importing _ZN7android19BnPeripheralManager10onTransactEjRKNS_6ParcelEPS1_j. Compatible with a Binder/C++ vtable or related function table; table address point, owner, ABI slot and dispatch path are not established.",
+    "parameter_origin": "Four BLR x8 sites at 0x6484, 0x8750, 0xacc0 and 0xafa4 were inventoried, none resolved to 0x6b88. The entry loads [x0,+40], computes x0+32 and saves x1 in x3, as verified in Step 879, but incoming parameter source remains unresolved.",
+    "container_initialization": "No matching 64-bit STR/STP through x0 at offsets 32/40 in the limited decoded store classes; no bounded ADD xR,x0,#32 then same-register self-pointer store candidates. No conclusion about other base registers, indirect initialization, other instructions, or aliasing.",
+    "metadata_scope": "235 .rela.dyn plus 85 .rela.plt entries scanned. No aligned entry literals or bounded ADR/ADRP+ADD/LDR references to exact slot or up to 48 bytes before it were found. These negative scans are scope-limited."
+  },
+  "limitations": {
+    "function_boundary_metadata_verified": true,
+    "image_relative_relocation_target_verified": true,
+    "table_address_point_proven": false,
+    "table_owner_proven": false,
+    "virtual_slot_index_proven": false,
+    "actual_indirect_caller_proven": false,
+    "x0_x1_parameter_origin_proven": false,
+    "container_type_proven": false,
+    "path_field_initialization_proven": false,
+    "dev_subsys_modem_pathname_proven": false,
+    "runtime_file_open_proven": false,
+    "first_modem_start_proven": false,
+    "smem_item134_order_proven": false,
+    "android12l_vendor_match_proven": false,
+    "live_voice_sms_data_tested": false
+  },
+  "next_step": "Step 881: reconstruct the .data.rel.ro table around 0xc2a8, identify candidate ABI vtable address points and constructor/vptr references, seek a Binder onTransact-to-slot dispatch in pinned evidence, and retain x0/x1 and modem-path uncertainty unless proven.",
+  "safety": {
+    "phone_operations": 0,
+    "adb": false,
+    "smem_read": false,
+    "smem_write": false,
+    "vendor_execution": false,
+    "modem_activation": false,
+    "flashing": false,
+    "merge": false,
+    "upstream_submission": false
+  }
+}
