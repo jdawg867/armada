@@ -150,6 +150,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-pm-service-open-caller-x0-878.py
 
+      - name: Step 879 inspect pinned pm-service caller x8 provenance and x0 branch candidates
+        shell: bash
+        run: python3 tests/pixel5a-pm-service-caller-x8-provenance-879.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
