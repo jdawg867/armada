@@ -178,6 +178,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-peripheral-client-api-transaction-map-885.py
 
+      - name: Step 886 trace service connect timer and notification candidates
+        shell: bash
+        run: python3 tests/pixel5a-service-connect-timer-notification-886.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
