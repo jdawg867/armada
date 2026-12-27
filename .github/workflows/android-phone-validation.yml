@@ -198,6 +198,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-discovery-record-layout-890.py
 
+      - name: Step 891 guard static first-start evidence and observation plan
+        shell: bash
+        run: python3 tests/pixel5a-static-first-start-evidence-contract-891-test.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
