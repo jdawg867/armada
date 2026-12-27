@@ -190,6 +190,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-peripheral-object-registration-888.py
 
+      - name: Step 889 trace discovery record and peripheral pathname input
+        shell: bash
+        run: python3 tests/pixel5a-discovery-pathname-input-889.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
