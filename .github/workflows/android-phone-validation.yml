@@ -194,6 +194,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-discovery-pathname-input-889.py
 
+      - name: Step 890 verify discovery record index arithmetic and stack frame
+        shell: bash
+        run: python3 tests/pixel5a-discovery-record-layout-890.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
