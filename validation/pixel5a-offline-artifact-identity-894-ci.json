@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "step": 894,
+  "status": "REVIEW_REQUIRED",
+  "checkpoint_ci_status": "PASS",
+  "scope": "Strict offline CLI for three fixed authorized local artifacts compared against CI-verified Step 893 public reference metadata.",
+  "files": [
+    {
+      "path": "tools/pixel5a-offline-artifact-identity-894.py",
+      "git_blob_sha1": "da133c98f58249b712e0a46ed8e0aa9876871d39"
+    },
+    {
+      "path": "tests/pixel5a-offline-artifact-identity-894-test.py",
+      "git_blob_sha1": "420a885dd6f3089492082d65c808abbf26672cca"
+    },
+    {
+      "path": ".github/workflows/android-phone-validation.yml",
+      "git_blob_sha1": "79e87bed08963744eaaf4246e3ce021f673e67cf"
+    },
+    {
+      "path": "tools/pixel5a-offline-artifact-identity-892.py",
+      "git_blob_sha1": "cdd1c2b4497e34a61da3e49012143a79b7b75a2d"
+    },
+    {
+      "path": "validation/pixel5a-offline-artifact-reference-892.json",
+      "git_blob_sha1": "c6af0592de5c823d94664ed4af26951cac16d25a"
+    },
+    {
+      "path": "validation/pixel5a-public-artifact-reference-893.json",
+      "git_blob_sha1": "51f185424fe1baef5f86de585b6f4a605d705c25"
+    }
+  ],
+  "ci": {
+    "workflow_commit": "075c8df89f5e34d05539104e1d97a5cdf336f245",
+    "run_id": 52135310900,
+    "job_id": 161211404357,
+    "conclusion": "success",
+    "passed_steps": 113,
+    "total_steps": 113
+  },
+  "verified": {
+    "actual_public_cli_cases": 3,
+    "checkpoint_status": "REVIEW_REQUIRED",
+    "first_modem_start_proven": false,
+    "installed_vendor_equivalence_proven": false,
+    "network_requests_by_verifier": 0,
+    "phone_operations": 0,
+    "phone_ready": false,
+    "private_artifacts_read": 0,
+    "public_artifacts_fetched": 3,
+    "reference_manifest_blob": "51f185424fe1baef5f86de585b6f4a605d705c25",
+    "reference_manifest_verified": true,
+    "reference_step": 893,
+    "required_identity_checks": 15,
+    "step": 894,
+    "synthetic_and_contract_tests": 14,
+    "tests_passed": 15,
+    "tests_run": 15,
+    "upload_performed": false,
+    "vendor_execution": false
+  },
+  "interpretation": [
+    "All 15 regression tests passed (14 synthetic/contract tests and one real-reference test containing three CLI cases: exact match, modified byte, and missing file).",
+    "The production CLI verified the pinned Step 892 engine and baseline and Step 893 reference manifest before root intake; all 15 identity checks were required, including SHA-256 and GNU build IDs.",
+    "Missing, altered, or inconsistent reference metadata prevents opening the supplied root. The original Step 892 baseline and Step 893 manifest were preserved exactly."
+  ],
+  "limitations": [
+    "The CLI is Linux-only and requires a trusted local filesystem and authorized, already-extracted offline files. It is not a device probe or extractor.",
+    "The CI real-reference test used only public research artifacts, not actual installed or user-private vendor firmware. Matching the reference does not prove installed vendor identity, ABI, modem start, or phone readiness."
+  ],
+  "next_step": "Step 895: run the strict offline verifier against authorized, already-extracted Pixel 5a vendor files with documented source provenance, entirely locally. Record comparison metadata only and classify mismatch or missing files without promoting installed vendor or runtime gates. Do not fetch private files, connect to a device, mount images, execute vendor code, or flash.",
+  "safety": {
+    "phone_operations": 0,
+    "adb": false,
+    "device_access": false,
+    "smem_read": false,
+    "smem_write": false,
+    "modem_activation": false,
+    "vendor_execution": false,
+    "flashing": false,
+    "merge": false,
+    "upstream_submission": false,
+    "private_vendor_upload": false,
+    "installed_vendor_equivalence_proven": false
+  }
+}
