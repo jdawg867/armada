@@ -1,0 +1,1370 @@
+{
+  "schema_version": 1,
+  "step": 887,
+  "status": "REVIEW_REQUIRED",
+  "checkpoint_ci_status": "PASS",
+  "scope": "Static-only validation of timer-create structure and pointer provenance, callback/acknowledgement entry split, and bounded conditional CFG witness for pinned public barbet pm-service. No raw vendor instruction words in the added audit.",
+  "source": {
+    "repository": "TheMuppets/proprietary_vendor_google_barbet",
+    "revision": "908d0c8a70a2e882ad8d30156daf5a633f32ac60",
+    "pm_service": {
+      "blob_sha1": "2bef07a3ab80a58b55156c9d6b419f62a92defc8",
+      "bytes": 58560,
+      "path": "proprietary/vendor/bin/pm-service"
+    },
+    "visibility": "public"
+  },
+  "ci": {
+    "test_commit": "3aca6eb1709e00499236306db151ba5ba829a7db",
+    "workflow_commit": "bbdd2894869927634f478a801dcc1648dfa5ecd8",
+    "run_id": 52047084106,
+    "job_id": 160929151604,
+    "conclusion": "success",
+    "passed_steps": 106,
+    "total_steps": 106,
+    "script": "tests/pixel5a-timer-callback-entry-validation-887.py"
+  },
+  "verified": {
+    "ack_argument_traces": {
+      "0": {
+        "assumed_callee_saved_calls": [],
+        "call_clobber_sites": [],
+        "entry_candidate": false,
+        "exhaustive_dataflow_proven": false,
+        "register": 0,
+        "unclassified_count": 0,
+        "upstream_candidates": [
+          {
+            "sources": [
+              {
+                "assumed_callee_saved_calls": [],
+                "call_clobber_sites": [],
+                "entry_candidate": false,
+                "exhaustive_dataflow_proven": false,
+                "register": 8,
+                "unclassified_count": 0,
+                "upstream_candidates": [
+                  {
+                    "sources": [
+                      {
+                        "assumed_callee_saved_calls": [],
+                        "call_clobber_sites": [],
+                        "entry_candidate": true,
+                        "exhaustive_dataflow_proven": false,
+                        "register": 0,
+                        "unclassified_count": 0,
+                        "use": "0x6b90",
+                        "writers": []
+                      }
+                    ],
+                    "writer": "0x6b90"
+                  },
+                  {
+                    "sources": [
+                      {
+                        "assumed_callee_saved_calls": [],
+                        "call_clobber_sites": [],
+                        "entry_candidate": false,
+                        "exhaustive_dataflow_proven": false,
+                        "register": 8,
+                        "unclassified_count": 0,
+                        "use": "0x6bc8",
+                        "writers": [
+                          {
+                            "base": 0,
+                            "offset": 40,
+                            "op": "LDR",
+                            "pc": "0x6b90",
+                            "register": 8,
+                            "width": 8,
+                            "writes": [
+                              8
+                            ]
+                          },
+                          {
+                            "base": 8,
+                            "offset": 8,
+                            "op": "LDR",
+                            "pc": "0x6bc8",
+                            "register": 8,
+                            "width": 8,
+                            "writes": [
+                              8
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "writer": "0x6bc8"
+                  }
+                ],
+                "use": "0x6bd4",
+                "writers": [
+                  {
+                    "base": 0,
+                    "offset": 40,
+                    "op": "LDR",
+                    "pc": "0x6b90",
+                    "register": 8,
+                    "width": 8,
+                    "writes": [
+                      8
+                    ]
+                  },
+                  {
+                    "base": 8,
+                    "offset": 8,
+                    "op": "LDR",
+                    "pc": "0x6bc8",
+                    "register": 8,
+                    "width": 8,
+                    "writes": [
+                      8
+                    ]
+                  }
+                ]
+              }
+            ],
+            "writer": "0x6bd4"
+          }
+        ],
+        "use": "0x6c08",
+        "writers": [
+          {
+            "base": 8,
+            "offset": 16,
+            "op": "LDR",
+            "pc": "0x6bd4",
+            "register": 0,
+            "width": 8,
+            "writes": [
+              0
+            ]
+          }
+        ]
+      },
+      "1": {
+        "assumed_callee_saved_calls": [],
+        "call_clobber_sites": [],
+        "entry_candidate": false,
+        "exhaustive_dataflow_proven": false,
+        "register": 1,
+        "unclassified_count": 0,
+        "upstream_candidates": [
+          {
+            "sources": [
+              {
+                "assumed_callee_saved_calls": [],
+                "call_clobber_sites": [],
+                "entry_candidate": false,
+                "exhaustive_dataflow_proven": false,
+                "register": 3,
+                "unclassified_count": 0,
+                "upstream_candidates": [
+                  {
+                    "sources": [
+                      {
+                        "assumed_callee_saved_calls": [],
+                        "call_clobber_sites": [],
+                        "entry_candidate": true,
+                        "exhaustive_dataflow_proven": false,
+                        "register": 1,
+                        "unclassified_count": 0,
+                        "use": "0x6b98",
+                        "writers": []
+                      }
+                    ],
+                    "writer": "0x6b98"
+                  }
+                ],
+                "use": "0x6c04",
+                "writers": [
+                  {
+                    "dest": 3,
+                    "op": "MOV_X",
+                    "pc": "0x6b98",
+                    "source": 1,
+                    "writes": [
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "writer": "0x6c04"
+          }
+        ],
+        "use": "0x6c08",
+        "writers": [
+          {
+            "dest": 1,
+            "op": "MOV_X",
+            "pc": "0x6c04",
+            "source": 3,
+            "writes": [
+              1
+            ]
+          }
+        ]
+      },
+      "2": {
+        "assumed_callee_saved_calls": [],
+        "call_clobber_sites": [],
+        "entry_candidate": true,
+        "exhaustive_dataflow_proven": false,
+        "register": 2,
+        "unclassified_count": 0,
+        "upstream_candidates": [],
+        "use": "0x6c08",
+        "writers": []
+      }
+    },
+    "acknowledgement_edges": [
+      {
+        "dest": 3,
+        "op": "MOV_X",
+        "pc": "0x6b98",
+        "source": 1,
+        "writes": [
+          3
+        ]
+      },
+      {
+        "dest": 1,
+        "op": "MOV_X",
+        "pc": "0x6c04",
+        "source": 3,
+        "writes": [
+          1
+        ]
+      },
+      {
+        "op": "BL",
+        "pc": "0x6c08",
+        "target": "0xa5c8",
+        "writes": []
+      }
+    ],
+    "actual_acknowledgement_proven": false,
+    "actual_timer_firing_proven": false,
+    "before_output_pointer_update": {
+      "assumed_callee_saved_calls": [],
+      "call_clobber_sites": [],
+      "entry_candidate": false,
+      "exhaustive_dataflow_proven": false,
+      "register": 28,
+      "unclassified_count": 0,
+      "upstream_candidates": [
+        {
+          "sources": [
+            {
+              "assumed_callee_saved_calls": [
+                "0x6e38",
+                "0x6e58",
+                "0x6e6c",
+                "0x6e80",
+                "0x6e94",
+                "0x6ea8",
+                "0x6ec8",
+                "0x6f18",
+                "0x6f24",
+                "0x6f34",
+                "0x6f50",
+                "0x6f84",
+                "0x6f90"
+              ],
+              "call_clobber_sites": [],
+              "entry_candidate": false,
+              "exhaustive_dataflow_proven": false,
+              "register": 20,
+              "unclassified_count": 7,
+              "upstream_candidates": [
+                {
+                  "sources": [
+                    {
+                      "assumed_callee_saved_calls": [],
+                      "call_clobber_sites": [
+                        "0x6e18"
+                      ],
+                      "entry_candidate": false,
+                      "exhaustive_dataflow_proven": false,
+                      "register": 0,
+                      "unclassified_count": 0,
+                      "use": "0x6e28",
+                      "writers": []
+                    }
+                  ],
+                  "writer": "0x6e28"
+                }
+              ],
+              "use": "0x6fa0",
+              "writers": [
+                {
+                  "dest": 20,
+                  "op": "MOV_X",
+                  "pc": "0x6e28",
+                  "source": 0,
+                  "writes": [
+                    20
+                  ]
+                }
+              ]
+            }
+          ],
+          "writer": "0x6fa0"
+        }
+      ],
+      "use": "0x6fa4",
+      "writers": [
+        {
+          "dest": 28,
+          "op": "MOV_X",
+          "pc": "0x6fa0",
+          "source": 20,
+          "writes": [
+            28
+          ]
+        }
+      ]
+    },
+    "blob_verified": true,
+    "callback_static_arguments": {
+      "w2": 4294967295,
+      "x0": "preserved by stub",
+      "x1": 0
+    },
+    "callback_stub_edges": [
+      {
+        "op": "B",
+        "pc": "0xb360",
+        "target": "0xa5bc",
+        "writes": []
+      },
+      {
+        "dest": 2,
+        "imm": 0,
+        "op": "MOVE_WIDE",
+        "opc": 0,
+        "pc": "0xa5bc",
+        "shift": 0,
+        "writes": [
+          2
+        ]
+      },
+      {
+        "dest": 1,
+        "op": "MOV_X",
+        "pc": "0xa5c0",
+        "source": 31,
+        "writes": [
+          1
+        ]
+      },
+      {
+        "op": "B",
+        "pc": "0xa5c4",
+        "target": "0xa5c8",
+        "writes": []
+      }
+    ],
+    "callback_value_origin": {
+      "assumed_callee_saved_calls": [
+        "0x6e38",
+        "0x6e58",
+        "0x6e6c",
+        "0x6e80",
+        "0x6e94",
+        "0x6ea8",
+        "0x6ec8",
+        "0x6f18",
+        "0x6f24",
+        "0x6f34",
+        "0x6f50",
+        "0x6f84",
+        "0x6f90",
+        "0x6fd8",
+        "0x6ff0",
+        "0x6ffc",
+        "0x700c",
+        "0x7034",
+        "0x704c"
+      ],
+      "call_clobber_sites": [],
+      "entry_candidate": false,
+      "exhaustive_dataflow_proven": false,
+      "register": 20,
+      "unclassified_count": 15,
+      "upstream_candidates": [
+        {
+          "sources": [
+            {
+              "assumed_callee_saved_calls": [],
+              "call_clobber_sites": [
+                "0x6e18"
+              ],
+              "entry_candidate": false,
+              "exhaustive_dataflow_proven": false,
+              "register": 0,
+              "unclassified_count": 0,
+              "upstream_candidates": [],
+              "use": "0x6e28",
+              "writers": []
+            }
+          ],
+          "writer": "0x6e28"
+        }
+      ],
+      "use": "0x71c0",
+      "writers": [
+        {
+          "dest": 20,
+          "op": "MOV_X",
+          "pc": "0x6e28",
+          "source": 0,
+          "writes": [
+            20
+          ]
+        }
+      ]
+    },
+    "candidate_structure_fields": {
+      "base_stack_offset": 48,
+      "function_address": "0xb360",
+      "function_stack_offset": 64,
+      "notify_stack_offset": 60,
+      "notify_value": 2,
+      "timer_output_register": 28,
+      "value_stack_offset": 48
+    },
+    "conditional_cfg_witnesses": {
+      "ack_nonnull_entry_candidate": {
+        "conditional_edges": [
+          {
+            "kind": "B.cond",
+            "next": "0xa6b4",
+            "site": "0xa618",
+            "target_taken": true
+          },
+          {
+            "kind": "B.cond",
+            "next": "0xa6e0",
+            "site": "0xa6c4",
+            "target_taken": true
+          },
+          {
+            "kind": "CBZ_CBNZ",
+            "next": "0xa6f0",
+            "site": "0xa6ec",
+            "target_taken": false
+          },
+          {
+            "kind": "TBZ_TBNZ",
+            "next": "0xa714",
+            "site": "0xa710",
+            "target_taken": false
+          },
+          {
+            "kind": "CBZ_CBNZ",
+            "next": "0xa71c",
+            "site": "0xa718",
+            "target_taken": false
+          },
+          {
+            "kind": "B.cond",
+            "next": "0xa724",
+            "site": "0xa720",
+            "target_taken": false
+          },
+          {
+            "kind": "B.cond",
+            "next": "0xa72c",
+            "site": "0xa728",
+            "target_taken": false
+          },
+          {
+            "kind": "CBZ_CBNZ",
+            "next": "0xa7d4",
+            "site": "0xa730",
+            "target_taken": true
+          },
+          {
+            "kind": "TBZ_TBNZ",
+            "next": "0xaa38",
+            "site": "0xa7d8",
+            "target_taken": true
+          },
+          {
+            "kind": "CBZ_CBNZ",
+            "next": "0xab14",
+            "site": "0xaa3c",
+            "target_taken": true
+          }
+        ],
+        "direct_calls": [
+          {
+            "site": "0xa70c",
+            "target": "0xb4c0"
+          },
+          {
+            "site": "0xab1c",
+            "target": "0xb8c0"
+          }
+        ],
+        "finish": "0xab1c",
+        "instruction_count": 37,
+        "reachable": true,
+        "runtime_feasibility_proven": false,
+        "start": "0xa60c",
+        "unresolved_indirect_branch_count": 0
+      },
+      "callback_null_entry": {
+        "conditional_edges": [
+          {
+            "kind": "CBZ_CBNZ",
+            "next": "0xa68c",
+            "site": "0xa63c",
+            "target_taken": true
+          },
+          {
+            "kind": "B.cond",
+            "next": "0xa6b4",
+            "site": "0xa698",
+            "target_taken": true
+          },
+          {
+            "kind": "B.cond",
+            "next": "0xa6e0",
+            "site": "0xa6c4",
+            "target_taken": true
+          },
+          {
+            "kind": "CBZ_CBNZ",
+            "next": "0xa6f0",
+            "site": "0xa6ec",
+            "target_taken": false
+          },
+          {
+            "kind": "TBZ_TBNZ",
+            "next": "0xa714",
+            "site": "0xa710",
+            "target_taken": false
+          },
+          {
+            "kind": "CBZ_CBNZ",
+            "next": "0xa71c",
+            "site": "0xa718",
+            "target_taken": false
+          },
+          {
+            "kind": "B.cond",
+            "next": "0xa724",
+            "site": "0xa720",
+            "target_taken": false
+          },
+          {
+            "kind": "B.cond",
+            "next": "0xa72c",
+            "site": "0xa728",
+            "target_taken": false
+          },
+          {
+            "kind": "CBZ_CBNZ",
+            "next": "0xa7d4",
+            "site": "0xa730",
+            "target_taken": true
+          },
+          {
+            "kind": "TBZ_TBNZ",
+            "next": "0xaa38",
+            "site": "0xa7d8",
+            "target_taken": true
+          },
+          {
+            "kind": "CBZ_CBNZ",
+            "next": "0xab14",
+            "site": "0xaa3c",
+            "target_taken": true
+          }
+        ],
+        "direct_calls": [
+          {
+            "site": "0xa70c",
+            "target": "0xb4c0"
+          },
+          {
+            "site": "0xab1c",
+            "target": "0xb8c0"
+          }
+        ],
+        "finish": "0xab1c",
+        "instruction_count": 39,
+        "reachable": true,
+        "runtime_feasibility_proven": false,
+        "start": "0xa638",
+        "unresolved_indirect_branch_count": 0
+      }
+    },
+    "conditional_open_site": {
+      "site": "0xab1c",
+      "symbol": "__open_2"
+    },
+    "create_arg_traces": {
+      "0": {
+        "assumed_callee_saved_calls": [],
+        "call_clobber_sites": [
+          "0x704c"
+        ],
+        "entry_candidate": false,
+        "exhaustive_dataflow_proven": false,
+        "register": 0,
+        "unclassified_count": 4,
+        "upstream_candidates": [],
+        "use": "0x71c4",
+        "writers": []
+      },
+      "1": {
+        "assumed_callee_saved_calls": [],
+        "call_clobber_sites": [],
+        "entry_candidate": false,
+        "exhaustive_dataflow_proven": false,
+        "register": 1,
+        "unclassified_count": 3,
+        "upstream_candidates": [
+          {
+            "sources": [],
+            "writer": "0x71a0"
+          }
+        ],
+        "use": "0x71c4",
+        "writers": [
+          {
+            "base": 31,
+            "dest": 1,
+            "imm": 48,
+            "op": "ADD_IMM",
+            "pc": "0x71a0",
+            "setflags": false,
+            "width": 64,
+            "writes": [
+              1
+            ]
+          }
+        ]
+      },
+      "2": {
+        "assumed_callee_saved_calls": [],
+        "call_clobber_sites": [],
+        "entry_candidate": false,
+        "exhaustive_dataflow_proven": false,
+        "register": 2,
+        "unclassified_count": 3,
+        "upstream_candidates": [
+          {
+            "sources": [
+              {
+                "assumed_callee_saved_calls": [
+                  "0x6fd8",
+                  "0x6ff0",
+                  "0x6ffc",
+                  "0x700c",
+                  "0x7034",
+                  "0x704c"
+                ],
+                "call_clobber_sites": [],
+                "entry_candidate": false,
+                "exhaustive_dataflow_proven": false,
+                "register": 28,
+                "unclassified_count": 5,
+                "upstream_candidates": [
+                  {
+                    "sources": [
+                      {
+                        "assumed_callee_saved_calls": [],
+                        "call_clobber_sites": [],
+                        "entry_candidate": false,
+                        "exhaustive_dataflow_proven": false,
+                        "register": 28,
+                        "unclassified_count": 0,
+                        "use": "0x6fa4",
+                        "writers": [
+                          {
+                            "dest": 28,
+                            "op": "MOV_X",
+                            "pc": "0x6fa0",
+                            "source": 20,
+                            "writes": [
+                              28
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "writer": "0x6fa4"
+                  }
+                ],
+                "use": "0x71a4",
+                "writers": [
+                  {
+                    "base": 28,
+                    "mode": "pre-index",
+                    "offset": 176,
+                    "op": "STR_INDEXED",
+                    "opc": 0,
+                    "pc": "0x6fa4",
+                    "register": 31,
+                    "width": 8,
+                    "writes": [
+                      28
+                    ]
+                  }
+                ]
+              }
+            ],
+            "writer": "0x71a4"
+          }
+        ],
+        "use": "0x71c4",
+        "writers": [
+          {
+            "dest": 2,
+            "op": "MOV_X",
+            "pc": "0x71a4",
+            "source": 28,
+            "writes": [
+              2
+            ]
+          }
+        ]
+      }
+    },
+    "create_layout_anchors": [
+      {
+        "dest": 9,
+        "op": "ADRP",
+        "page": "0xb000",
+        "pc": "0x7190",
+        "writes": [
+          9
+        ]
+      },
+      {
+        "dest": 8,
+        "imm": 2,
+        "op": "MOVE_WIDE",
+        "opc": 2,
+        "pc": "0x7198",
+        "shift": 0,
+        "writes": [
+          8
+        ]
+      },
+      {
+        "base": 9,
+        "dest": 9,
+        "imm": 864,
+        "op": "ADD_IMM",
+        "pc": "0x719c",
+        "setflags": false,
+        "width": 64,
+        "writes": [
+          9
+        ]
+      },
+      {
+        "base": 31,
+        "dest": 1,
+        "imm": 48,
+        "op": "ADD_IMM",
+        "pc": "0x71a0",
+        "setflags": false,
+        "width": 64,
+        "writes": [
+          1
+        ]
+      },
+      {
+        "dest": 2,
+        "op": "MOV_X",
+        "pc": "0x71a4",
+        "source": 28,
+        "writes": [
+          2
+        ]
+      },
+      {
+        "base": 31,
+        "offset": 60,
+        "op": "STR",
+        "pc": "0x71b8",
+        "register": 8,
+        "width": 4,
+        "writes": []
+      },
+      {
+        "base": 31,
+        "offset": 64,
+        "op": "STR",
+        "pc": "0x71bc",
+        "register": 9,
+        "width": 8,
+        "writes": []
+      },
+      {
+        "base": 31,
+        "offset": 48,
+        "op": "STR",
+        "pc": "0x71c0",
+        "register": 20,
+        "width": 8,
+        "writes": []
+      },
+      {
+        "base": 28,
+        "mode": "pre-index",
+        "offset": 176,
+        "op": "STR_INDEXED",
+        "opc": 0,
+        "pc": "0x6fa4",
+        "register": 31,
+        "width": 8,
+        "writes": [
+          28
+        ]
+      }
+    ],
+    "first_modem_start_proven": false,
+    "first_split": {
+      "condition": "zero",
+      "fallthrough": "0xa60c",
+      "register": "x21",
+      "site": "0xa608",
+      "taken_target": "0xa638"
+    },
+    "host_abi": {
+      "comparator": "CI host Linux libc LP64 (compile-only)",
+      "offsets": {
+        "attributes": 24,
+        "function": 16,
+        "notify": 12,
+        "signo": 8,
+        "value": 0
+      },
+      "pointer_bytes": 8,
+      "sigev_thread": 2,
+      "sigevent_bytes": 64,
+      "target_bionic_abi_proven": false,
+      "timer_t_bytes": 8
+    },
+    "object_alias_proven": false,
+    "open_argument_anchors": [
+      {
+        "base": 20,
+        "offset": 16,
+        "op": "LDR",
+        "pc": "0xab14",
+        "register": 0,
+        "width": 8,
+        "writes": [
+          0
+        ]
+      },
+      {
+        "dest": 1,
+        "op": "MOV_W",
+        "pc": "0xab18",
+        "source": 31,
+        "writes": [
+          1
+        ]
+      }
+    ],
+    "open_success_proven": false,
+    "output_pointer_base_update": {
+      "assumed_callee_saved_calls": [
+        "0x6fd8",
+        "0x6ff0",
+        "0x6ffc",
+        "0x700c",
+        "0x7034",
+        "0x704c"
+      ],
+      "call_clobber_sites": [],
+      "entry_candidate": false,
+      "exhaustive_dataflow_proven": false,
+      "register": 28,
+      "unclassified_count": 5,
+      "upstream_candidates": [
+        {
+          "sources": [
+            {
+              "assumed_callee_saved_calls": [],
+              "call_clobber_sites": [],
+              "entry_candidate": false,
+              "exhaustive_dataflow_proven": false,
+              "register": 28,
+              "unclassified_count": 0,
+              "upstream_candidates": [
+                {
+                  "sources": [
+                    {
+                      "assumed_callee_saved_calls": [
+                        "0x6e38",
+                        "0x6e58",
+                        "0x6e6c",
+                        "0x6e80",
+                        "0x6e94",
+                        "0x6ea8",
+                        "0x6ec8",
+                        "0x6f18",
+                        "0x6f24",
+                        "0x6f34",
+                        "0x6f50",
+                        "0x6f84",
+                        "0x6f90"
+                      ],
+                      "call_clobber_sites": [],
+                      "entry_candidate": false,
+                      "exhaustive_dataflow_proven": false,
+                      "register": 20,
+                      "unclassified_count": 7,
+                      "use": "0x6fa0",
+                      "writers": [
+                        {
+                          "dest": 20,
+                          "op": "MOV_X",
+                          "pc": "0x6e28",
+                          "source": 0,
+                          "writes": [
+                            20
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "writer": "0x6fa0"
+                }
+              ],
+              "use": "0x6fa4",
+              "writers": [
+                {
+                  "dest": 28,
+                  "op": "MOV_X",
+                  "pc": "0x6fa0",
+                  "source": 20,
+                  "writes": [
+                    28
+                  ]
+                }
+              ]
+            }
+          ],
+          "writer": "0x6fa4"
+        }
+      ],
+      "use": "0x71a4",
+      "writers": [
+        {
+          "base": 28,
+          "mode": "pre-index",
+          "offset": 176,
+          "op": "STR_INDEXED",
+          "opc": 0,
+          "pc": "0x6fa4",
+          "register": 31,
+          "width": 8,
+          "writes": [
+            28
+          ]
+        }
+      ]
+    },
+    "pathname_proven": false,
+    "phone_operations": 0,
+    "shared_entry_checks": [
+      {
+        "dest": 20,
+        "op": "MOV_X",
+        "pc": "0xa5f0",
+        "source": 0,
+        "writes": [
+          20
+        ]
+      },
+      {
+        "dest": 22,
+        "op": "MOV_W",
+        "pc": "0xa5f8",
+        "source": 2,
+        "writes": [
+          22
+        ]
+      },
+      {
+        "dest": 21,
+        "op": "MOV_X",
+        "pc": "0xa5fc",
+        "source": 1,
+        "writes": [
+          21
+        ]
+      },
+      {
+        "op": "CBZ_CBNZ",
+        "pc": "0xa608",
+        "target": "0xa638",
+        "writes": []
+      },
+      {
+        "base": 22,
+        "dest": 31,
+        "imm": 1,
+        "op": "ADD_IMM",
+        "pc": "0xa66c",
+        "setflags": true,
+        "width": 32,
+        "writes": []
+      },
+      {
+        "cond": 0,
+        "op": "B.cond",
+        "pc": "0xa670",
+        "target": "0xa680",
+        "writes": []
+      }
+    ],
+    "smem_item134_order_proven": false,
+    "source": {
+      "blob_sha1": "2bef07a3ab80a58b55156c9d6b419f62a92defc8",
+      "bytes": 58560,
+      "path": "proprietary/vendor/bin/pm-service"
+    },
+    "stack_materialization_window": [
+      {
+        "op": "other",
+        "pc": "0x7194",
+        "writes": []
+      },
+      {
+        "base": 31,
+        "dest": 1,
+        "imm": 48,
+        "op": "ADD_IMM",
+        "pc": "0x71a0",
+        "setflags": false,
+        "width": 64,
+        "writes": [
+          1
+        ]
+      },
+      {
+        "op": "other",
+        "pc": "0x71a8",
+        "writes": []
+      },
+      {
+        "base": 31,
+        "offset": 104,
+        "op": "STR",
+        "pc": "0x71ac",
+        "register": 31,
+        "width": 8,
+        "writes": []
+      },
+      {
+        "op": "other",
+        "pc": "0x71b0",
+        "writes": []
+      },
+      {
+        "op": "other",
+        "pc": "0x71b4",
+        "writes": []
+      },
+      {
+        "base": 31,
+        "offset": 60,
+        "op": "STR",
+        "pc": "0x71b8",
+        "register": 8,
+        "width": 4,
+        "writes": []
+      },
+      {
+        "base": 31,
+        "offset": 64,
+        "op": "STR",
+        "pc": "0x71bc",
+        "register": 9,
+        "width": 8,
+        "writes": []
+      },
+      {
+        "base": 31,
+        "offset": 48,
+        "op": "STR",
+        "pc": "0x71c0",
+        "register": 20,
+        "width": 8,
+        "writes": []
+      }
+    ],
+    "step": 887,
+    "target_bionic_abi_proven": false,
+    "timer_create": {
+      "site": "0x71c4",
+      "symbol": "timer_create"
+    },
+    "timer_use_field_candidates": [
+      {
+        "base_trace": {
+          "assumed_callee_saved_calls": [
+            "0x68ac",
+            "0x68b4",
+            "0x68d4",
+            "0x68dc"
+          ],
+          "call_clobber_sites": [],
+          "entry_candidate": false,
+          "exhaustive_dataflow_proven": false,
+          "register": 20,
+          "unclassified_count": 3,
+          "upstream_candidates": [
+            {
+              "sources": [
+                {
+                  "assumed_callee_saved_calls": [],
+                  "call_clobber_sites": [],
+                  "entry_candidate": false,
+                  "exhaustive_dataflow_proven": false,
+                  "register": 8,
+                  "unclassified_count": 0,
+                  "upstream_candidates": [
+                    {
+                      "sources": [
+                        {
+                          "assumed_callee_saved_calls": [],
+                          "call_clobber_sites": [],
+                          "entry_candidate": true,
+                          "exhaustive_dataflow_proven": false,
+                          "register": 0,
+                          "unclassified_count": 1,
+                          "use": "0x6834",
+                          "writers": []
+                        }
+                      ],
+                      "writer": "0x6834"
+                    },
+                    {
+                      "sources": [
+                        {
+                          "assumed_callee_saved_calls": [],
+                          "call_clobber_sites": [],
+                          "entry_candidate": false,
+                          "exhaustive_dataflow_proven": false,
+                          "register": 8,
+                          "unclassified_count": 0,
+                          "use": "0x6864",
+                          "writers": [
+                            {
+                              "base": 0,
+                              "offset": 40,
+                              "op": "LDR",
+                              "pc": "0x6834",
+                              "register": 8,
+                              "width": 8,
+                              "writes": [
+                                8
+                              ]
+                            },
+                            {
+                              "base": 8,
+                              "offset": 8,
+                              "op": "LDR",
+                              "pc": "0x6864",
+                              "register": 8,
+                              "width": 8,
+                              "writes": [
+                                8
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "writer": "0x6864"
+                    }
+                  ],
+                  "use": "0x6870",
+                  "writers": [
+                    {
+                      "base": 0,
+                      "offset": 40,
+                      "op": "LDR",
+                      "pc": "0x6834",
+                      "register": 8,
+                      "width": 8,
+                      "writes": [
+                        8
+                      ]
+                    },
+                    {
+                      "base": 8,
+                      "offset": 8,
+                      "op": "LDR",
+                      "pc": "0x6864",
+                      "register": 8,
+                      "width": 8,
+                      "writes": [
+                        8
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "writer": "0x6870"
+            }
+          ],
+          "use": "0x69e4",
+          "writers": [
+            {
+              "base": 8,
+              "offset": 16,
+              "op": "LDR",
+              "pc": "0x6870",
+              "register": 20,
+              "width": 8,
+              "writes": [
+                20
+              ]
+            }
+          ]
+        },
+        "call": {
+          "site": "0x69f4",
+          "symbol": "timer_settime"
+        },
+        "load": {
+          "base": 20,
+          "offset": 176,
+          "op": "LDR",
+          "pc": "0x69e4",
+          "register": 0,
+          "width": 8,
+          "writes": [
+            0
+          ]
+        }
+      },
+      {
+        "base_trace": {
+          "assumed_callee_saved_calls": [
+            "0xa604"
+          ],
+          "call_clobber_sites": [],
+          "entry_candidate": false,
+          "exhaustive_dataflow_proven": false,
+          "register": 20,
+          "unclassified_count": 3,
+          "upstream_candidates": [
+            {
+              "sources": [
+                {
+                  "assumed_callee_saved_calls": [],
+                  "call_clobber_sites": [],
+                  "entry_candidate": true,
+                  "exhaustive_dataflow_proven": false,
+                  "register": 0,
+                  "unclassified_count": 1,
+                  "upstream_candidates": [],
+                  "use": "0xa5f0",
+                  "writers": []
+                }
+              ],
+              "writer": "0xa5f0"
+            }
+          ],
+          "use": "0xa6fc",
+          "writers": [
+            {
+              "dest": 20,
+              "op": "MOV_X",
+              "pc": "0xa5f0",
+              "source": 0,
+              "writes": [
+                20
+              ]
+            }
+          ]
+        },
+        "call": {
+          "site": "0xa70c",
+          "symbol": "timer_settime"
+        },
+        "load": {
+          "base": 20,
+          "offset": 176,
+          "op": "LDR",
+          "pc": "0xa6fc",
+          "register": 0,
+          "width": 8,
+          "writes": [
+            0
+          ]
+        }
+      },
+      {
+        "base_trace": {
+          "assumed_callee_saved_calls": [],
+          "call_clobber_sites": [],
+          "entry_candidate": true,
+          "exhaustive_dataflow_proven": false,
+          "register": 0,
+          "unclassified_count": 4,
+          "upstream_candidates": [],
+          "use": "0xabe4",
+          "writers": []
+        },
+        "call": {
+          "site": "0xabf4",
+          "symbol": "timer_settime"
+        },
+        "load": {
+          "base": 0,
+          "offset": 176,
+          "op": "LDR",
+          "pc": "0xabe4",
+          "register": 0,
+          "width": 8,
+          "writes": [
+            0
+          ]
+        }
+      }
+    ],
+    "vendor_execution": false
+  },
+  "interpretation": [
+    "Host Linux LP64 compile-only assertions confirm the comparator struct sigevent offsets for value (0), notify (12), function (16), and attributes (24), sigevent size 64, timer_t size 8, and SIGEV_THREAD=2. At the pinned timer_create site, candidate structure base is stack+48, value at +48 comes from x20, notification integer 2 at +60, and candidate text address at +64. This matches the host layout comparator; exact Bionic target layout, full stack fill, clock ID, timer creation success and runtime callback identity remain unresolved.",
+    "Output pointer x2 comes from x28, whose recognized pre-index store at 0x6fa4 updates x28 by 176 after x28 was copied from x20 at 0x6fa0. Callback-value x20 and x28 base both trace to the x20 assignment at 0x6e28 following a call clobber boundary at 0x6e18. Thus the recognized local creation pattern links the candidate callback value and timer output field on the same local base, but partial register analysis cannot prove runtime object identity across calls.",
+    "The connect, opening and helper timer_settime sites each load the field at byte offset 176. Their base origins differ in the bounded trace: connect uses a list-entry load candidate, opening preserves entry x0 in x20, helper uses entry x0. Layout agreement alone does not prove aliasing between instances.",
+    "The candidate callback stub reaches the shared entry with x1=0 and w2=0xffffffff. Acknowledgement reaches that entry by a distinct call, x1 forwarded from the incoming client candidate, x2 an entry candidate and x0 from a list-like load. The shared routine preserves x1 in x21 and tests x21 for zero; a first branch separates the null case from a non-null client candidate. It also compares w22 with -1 in the non-null case. Actual acknowledgement value, live dispatch and callback delivery are not proven.",
+    "Both branch-entry regions have bounded syntactic CFG witnesses to the same conditional device-open call, via a timer_settime candidate. Witnesses are not feasible-path or runtime proofs. The open argument is loaded from object+16 and the second argument is zero; pathname and open success remain unknown."
+  ],
+  "limitations": [
+    "Host comparator is glibc Linux LP64; exact Android 12L Bionic sigevent ABI not established.",
+    "Unclassified instructions, calls and data-dependent conditional branches limit the register and CFG model. No exhaustive memory alias analysis.",
+    "The callback structure's clock ID and full argument initialization, pointer identity across functions, installed vendor equivalence, and successful timer creation/firing are unresolved.",
+    "Actual callback, acknowledgement, device-open success, pathname, first modem start, SMEM item 134 order, and radio/call/SMS/data operation remain unverified."
+  ],
+  "next_step": "Step 888: trace creation of the local base at 0x6e18/0x6e28, its field initialization and registration into the service object's candidate list; correlate the +176 timer field and +16 pathname-bearing field with connect/ack list entry provenance. Keep exact runtime alias, pathname and first modem start unproven.",
+  "safety": {
+    "phone_operations": 0,
+    "adb": false,
+    "smem_read": false,
+    "smem_write": false,
+    "vendor_execution": false,
+    "modem_activation": false,
+    "flashing": false,
+    "merge": false,
+    "upstream_submission": false
+  }
+}
