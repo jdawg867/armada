@@ -174,6 +174,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-cfi-static-checker-client-api-884.py
 
+      - name: Step 885 map client connection API virtual slots and Binder transactions
+        shell: bash
+        run: python3 tests/pixel5a-peripheral-client-api-transaction-map-885.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
