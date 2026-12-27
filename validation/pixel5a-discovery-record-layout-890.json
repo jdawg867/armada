@@ -1,0 +1,1655 @@
+{
+  "schema_version": 1,
+  "step": 890,
+  "status": "REVIEW_REQUIRED",
+  "checkpoint_ci_status": "PASS",
+  "scope": "Static record-index arithmetic, storage-layout and path-specific stack-frame correspondence on pinned public pm-service and libmdmdetect. Evidence omits raw vendor instruction words.",
+  "source": {
+    "repository": "TheMuppets/proprietary_vendor_google_barbet",
+    "revision": "908d0c8a70a2e882ad8d30156daf5a633f32ac60",
+    "pm_service": {
+      "blob_sha1": "2bef07a3ab80a58b55156c9d6b419f62a92defc8",
+      "bytes": 58560,
+      "path": "proprietary/vendor/bin/pm-service"
+    },
+    "mdmdetect": {
+      "blob_sha1": "177f26d5f27dfdc214056e9b26809657dbef7286",
+      "bytes": 19456,
+      "path": "proprietary/vendor/lib64/libmdmdetect.so"
+    },
+    "visibility": "public"
+  },
+  "ci": {
+    "test_commit": "506c90a3e3e3ee03383b18e00b4399f77c0c86dd",
+    "workflow_commit": "717150d9b13d05a7660683910fe5b56aace253d0",
+    "run_id": 52071521182,
+    "job_id": 161007253351,
+    "conclusion": "success",
+    "passed_steps": 109,
+    "total_steps": 109,
+    "script": "tests/pixel5a-discovery-record-layout-890.py"
+  },
+  "verified": {
+    "actual_record_contents_proven": false,
+    "blob_verified": true,
+    "buffer_layout": {
+      "group0": {
+        "capacity": 4,
+        "offset": 8
+      },
+      "group1": {
+        "capacity": 8,
+        "offset": 3608
+      },
+      "header_bytes": 8,
+      "name_field_offset": 4,
+      "path_field_offset": 68,
+      "record_stride_bytes": 900,
+      "total_buffer_bytes": 10808
+    },
+    "first_modem_start_proven": false,
+    "pathname_proven": false,
+    "phone_operations": 0,
+    "provider_count_store_candidates": [
+      {
+        "instruction": {
+          "base": 19,
+          "offset": 0,
+          "op": "STR",
+          "pc": "0x2d60",
+          "register": 8,
+          "width": 4,
+          "writes": []
+        },
+        "value_trace": {
+          "assumed_callee_saved_calls": [],
+          "call_clobber_sites": [],
+          "entry_candidate": false,
+          "exhaustive_dataflow_proven": false,
+          "register": 8,
+          "unclassified_count": 0,
+          "upstream_candidates": [
+            {
+              "sources": [
+                {
+                  "assumed_callee_saved_calls": [],
+                  "call_clobber_sites": [],
+                  "entry_candidate": false,
+                  "exhaustive_dataflow_proven": false,
+                  "register": 8,
+                  "unclassified_count": 0,
+                  "upstream_candidates": [
+                    {
+                      "sources": [
+                        {
+                          "assumed_callee_saved_calls": [
+                            "0x2cf0",
+                            "0x2d00",
+                            "0x2d14",
+                            "0x2d30",
+                            "0x2d50"
+                          ],
+                          "call_clobber_sites": [],
+                          "entry_candidate": false,
+                          "exhaustive_dataflow_proven": false,
+                          "register": 19,
+                          "unclassified_count": 14,
+                          "use": "0x2d58",
+                          "writers": [
+                            {
+                              "dest": 19,
+                              "op": "MOV_X",
+                              "pc": "0x2c9c",
+                              "source": 0,
+                              "writes": [
+                                19
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "writer": "0x2d58"
+                    }
+                  ],
+                  "use": "0x2d5c",
+                  "writers": [
+                    {
+                      "base": 19,
+                      "offset": 0,
+                      "op": "LDR",
+                      "pc": "0x2d58",
+                      "register": 8,
+                      "width": 4,
+                      "writes": [
+                        8
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "writer": "0x2d5c"
+            }
+          ],
+          "use": "0x2d60",
+          "writers": [
+            {
+              "base": 8,
+              "dest": 8,
+              "imm": 1,
+              "op": "ADD_IMM",
+              "pc": "0x2d5c",
+              "setflags": false,
+              "width": 32,
+              "writes": [
+                8
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "provider_header_base_before_writeback": {
+      "assumed_callee_saved_calls": [],
+      "call_clobber_sites": [],
+      "entry_candidate": false,
+      "exhaustive_dataflow_proven": false,
+      "register": 24,
+      "unclassified_count": 0,
+      "upstream_candidates": [
+        {
+          "sources": [
+            {
+              "assumed_callee_saved_calls": [],
+              "call_clobber_sites": [],
+              "entry_candidate": true,
+              "exhaustive_dataflow_proven": false,
+              "register": 0,
+              "unclassified_count": 2,
+              "upstream_candidates": [],
+              "use": "0x2ca4",
+              "writers": []
+            }
+          ],
+          "writer": "0x2ca4"
+        }
+      ],
+      "use": "0x2cb4",
+      "writers": [
+        {
+          "dest": 24,
+          "op": "MOV_X",
+          "pc": "0x2ca4",
+          "source": 0,
+          "writes": [
+            24
+          ]
+        }
+      ]
+    },
+    "provider_header_zero_store_candidate": {
+      "base": 24,
+      "mode": "post-index",
+      "offset": 4,
+      "op": "STR_INDEXED",
+      "opc": 0,
+      "pc": "0x2cb4",
+      "register": 31,
+      "width": 8,
+      "writes": [
+        24
+      ]
+    },
+    "provider_record_arithmetic": [
+      {
+        "accumulator_origins": [
+          {
+            "offset": 0,
+            "root": "entry_x0"
+          }
+        ],
+        "call_site": "0x2d50",
+        "call_symbol": "get_esoc_details",
+        "conditional_guard_is_signed_ge": true,
+        "constant_candidates": {
+          "rm": [
+            900
+          ],
+          "rn": []
+        },
+        "count_compare": {
+          "base": 8,
+          "dest": 31,
+          "imm": 4,
+          "op": "SUB_IMM",
+          "pc": "0x2d3c",
+          "setflags": true,
+          "width": 32,
+          "writes": []
+        },
+        "count_guard_limit": 4,
+        "count_limit_branch": {
+          "cond": 10,
+          "op": "B.cond",
+          "pc": "0x2d40",
+          "target": "0x2ee8",
+          "writes": []
+        },
+        "count_load": {
+          "base": 19,
+          "offset": 0,
+          "op": "LDR_UNSIGNED_VARIANT",
+          "opc": 2,
+          "pc": "0x2d38",
+          "register": 8,
+          "width": 4,
+          "writes": [
+            8
+          ]
+        },
+        "final_record_offset_add": {
+          "base": 8,
+          "dest": 0,
+          "imm": 8,
+          "op": "ADD_IMM",
+          "pc": "0x2d4c",
+          "setflags": false,
+          "width": 64,
+          "writes": [
+            0
+          ]
+        },
+        "formula": "entry_x0 + signed_count * 900 + 8",
+        "index_operand": "rn",
+        "multiply_add": {
+          "dest": 8,
+          "op": "SMADDL",
+          "pc": "0x2d44",
+          "ra": 19,
+          "rm": 22,
+          "rn": 8,
+          "width": 64,
+          "writes": [
+            8
+          ]
+        },
+        "nonnegative_count_proven": false,
+        "operands": {
+          "ra": {
+            "assumed_callee_saved_calls": [
+              "0x2cf0",
+              "0x2d00",
+              "0x2d14",
+              "0x2d30",
+              "0x2d50"
+            ],
+            "call_clobber_sites": [],
+            "entry_candidate": false,
+            "exhaustive_dataflow_proven": false,
+            "register": 19,
+            "unclassified_count": 14,
+            "upstream_candidates": [
+              {
+                "sources": [
+                  {
+                    "assumed_callee_saved_calls": [],
+                    "call_clobber_sites": [],
+                    "entry_candidate": true,
+                    "exhaustive_dataflow_proven": false,
+                    "register": 0,
+                    "unclassified_count": 2,
+                    "upstream_candidates": [],
+                    "use": "0x2c9c",
+                    "writers": []
+                  }
+                ],
+                "writer": "0x2c9c"
+              }
+            ],
+            "use": "0x2d44",
+            "writers": [
+              {
+                "dest": 19,
+                "op": "MOV_X",
+                "pc": "0x2c9c",
+                "source": 0,
+                "writes": [
+                  19
+                ]
+              }
+            ]
+          },
+          "rm": {
+            "assumed_callee_saved_calls": [
+              "0x2d14",
+              "0x2d30",
+              "0x2d50"
+            ],
+            "call_clobber_sites": [],
+            "entry_candidate": false,
+            "exhaustive_dataflow_proven": false,
+            "register": 22,
+            "unclassified_count": 0,
+            "upstream_candidates": [],
+            "use": "0x2d44",
+            "writers": [
+              {
+                "dest": 22,
+                "imm": 900,
+                "op": "MOVE_WIDE",
+                "opc": 2,
+                "pc": "0x2d0c",
+                "shift": 0,
+                "writes": [
+                  22
+                ]
+              }
+            ]
+          },
+          "rn": {
+            "assumed_callee_saved_calls": [],
+            "call_clobber_sites": [],
+            "entry_candidate": false,
+            "exhaustive_dataflow_proven": false,
+            "register": 8,
+            "unclassified_count": 0,
+            "upstream_candidates": [
+              {
+                "sources": [
+                  {
+                    "assumed_callee_saved_calls": [
+                      "0x2cf0",
+                      "0x2d00",
+                      "0x2d14",
+                      "0x2d30",
+                      "0x2d50"
+                    ],
+                    "call_clobber_sites": [],
+                    "entry_candidate": false,
+                    "exhaustive_dataflow_proven": false,
+                    "register": 19,
+                    "unclassified_count": 14,
+                    "upstream_candidates": [
+                      {
+                        "sources": [
+                          {
+                            "assumed_callee_saved_calls": [],
+                            "call_clobber_sites": [],
+                            "entry_candidate": true,
+                            "exhaustive_dataflow_proven": false,
+                            "register": 0,
+                            "unclassified_count": 2,
+                            "upstream_candidates": [],
+                            "use": "0x2c9c",
+                            "writers": []
+                          }
+                        ],
+                        "writer": "0x2c9c"
+                      }
+                    ],
+                    "use": "0x2d38",
+                    "writers": [
+                      {
+                        "dest": 19,
+                        "op": "MOV_X",
+                        "pc": "0x2c9c",
+                        "source": 0,
+                        "writes": [
+                          19
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "writer": "0x2d38"
+              }
+            ],
+            "use": "0x2d44",
+            "writers": [
+              {
+                "base": 19,
+                "offset": 0,
+                "op": "LDR_UNSIGNED_VARIANT",
+                "opc": 2,
+                "pc": "0x2d38",
+                "register": 8,
+                "width": 4,
+                "writes": [
+                  8
+                ]
+              }
+            ]
+          }
+        },
+        "record_base_offset": 8,
+        "stride_operand": "rm"
+      },
+      {
+        "accumulator_origins": [
+          {
+            "offset": 0,
+            "root": "entry_x0"
+          }
+        ],
+        "call_site": "0x2e48",
+        "call_symbol": "get_subsystem_info",
+        "conditional_guard_is_signed_ge": true,
+        "constant_candidates": {
+          "rm": [
+            900
+          ],
+          "rn": []
+        },
+        "count_compare": {
+          "base": 8,
+          "dest": 31,
+          "imm": 8,
+          "op": "SUB_IMM",
+          "pc": "0x2e34",
+          "setflags": true,
+          "width": 32,
+          "writes": []
+        },
+        "count_guard_limit": 8,
+        "count_limit_branch": {
+          "cond": 10,
+          "op": "B.cond",
+          "pc": "0x2e38",
+          "target": "0x2f18",
+          "writes": []
+        },
+        "count_load": {
+          "base": 24,
+          "offset": 0,
+          "op": "LDR_UNSIGNED_VARIANT",
+          "opc": 2,
+          "pc": "0x2e30",
+          "register": 8,
+          "width": 4,
+          "writes": [
+            8
+          ]
+        },
+        "final_record_offset_add": {
+          "base": 8,
+          "dest": 0,
+          "imm": 3608,
+          "op": "ADD_IMM",
+          "pc": "0x2e44",
+          "setflags": false,
+          "width": 64,
+          "writes": [
+            0
+          ]
+        },
+        "formula": "entry_x0 + signed_count * 900 + 3608",
+        "index_operand": "rn",
+        "multiply_add": {
+          "dest": 8,
+          "op": "SMADDL",
+          "pc": "0x2e3c",
+          "ra": 19,
+          "rm": 28,
+          "rn": 8,
+          "width": 64,
+          "writes": [
+            8
+          ]
+        },
+        "nonnegative_count_proven": false,
+        "operands": {
+          "ra": {
+            "assumed_callee_saved_calls": [
+              "0x2cf0",
+              "0x2d00",
+              "0x2d14",
+              "0x2d30",
+              "0x2d50",
+              "0x2d88",
+              "0x2d94",
+              "0x2dcc",
+              "0x2df4",
+              "0x2e08",
+              "0x2e48",
+              "0x2e7c"
+            ],
+            "call_clobber_sites": [],
+            "entry_candidate": false,
+            "exhaustive_dataflow_proven": false,
+            "register": 19,
+            "unclassified_count": 15,
+            "upstream_candidates": [
+              {
+                "sources": [
+                  {
+                    "assumed_callee_saved_calls": [],
+                    "call_clobber_sites": [],
+                    "entry_candidate": true,
+                    "exhaustive_dataflow_proven": false,
+                    "register": 0,
+                    "unclassified_count": 2,
+                    "upstream_candidates": [],
+                    "use": "0x2c9c",
+                    "writers": []
+                  }
+                ],
+                "writer": "0x2c9c"
+              }
+            ],
+            "use": "0x2e3c",
+            "writers": [
+              {
+                "dest": 19,
+                "op": "MOV_X",
+                "pc": "0x2c9c",
+                "source": 0,
+                "writes": [
+                  19
+                ]
+              }
+            ]
+          },
+          "rm": {
+            "assumed_callee_saved_calls": [
+              "0x2dcc",
+              "0x2df4",
+              "0x2e08",
+              "0x2e48",
+              "0x2e7c"
+            ],
+            "call_clobber_sites": [],
+            "entry_candidate": false,
+            "exhaustive_dataflow_proven": false,
+            "register": 28,
+            "unclassified_count": 1,
+            "upstream_candidates": [],
+            "use": "0x2e3c",
+            "writers": [
+              {
+                "dest": 28,
+                "imm": 900,
+                "op": "MOVE_WIDE",
+                "opc": 2,
+                "pc": "0x2dc4",
+                "shift": 0,
+                "writes": [
+                  28
+                ]
+              }
+            ]
+          },
+          "rn": {
+            "assumed_callee_saved_calls": [],
+            "call_clobber_sites": [],
+            "entry_candidate": false,
+            "exhaustive_dataflow_proven": false,
+            "register": 8,
+            "unclassified_count": 0,
+            "upstream_candidates": [
+              {
+                "sources": [
+                  {
+                    "assumed_callee_saved_calls": [
+                      "0x2cf0",
+                      "0x2d00",
+                      "0x2d14",
+                      "0x2d30",
+                      "0x2d50",
+                      "0x2d88",
+                      "0x2d94",
+                      "0x2dcc",
+                      "0x2df4",
+                      "0x2e08",
+                      "0x2e48",
+                      "0x2e7c"
+                    ],
+                    "call_clobber_sites": [],
+                    "entry_candidate": false,
+                    "exhaustive_dataflow_proven": false,
+                    "register": 24,
+                    "unclassified_count": 15,
+                    "upstream_candidates": [],
+                    "use": "0x2e30",
+                    "writers": [
+                      {
+                        "base": 24,
+                        "mode": "post-index",
+                        "offset": 4,
+                        "op": "STR_INDEXED",
+                        "opc": 0,
+                        "pc": "0x2cb4",
+                        "register": 31,
+                        "width": 8,
+                        "writes": [
+                          24
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "writer": "0x2e30"
+              }
+            ],
+            "use": "0x2e3c",
+            "writers": [
+              {
+                "base": 24,
+                "offset": 0,
+                "op": "LDR_UNSIGNED_VARIANT",
+                "opc": 2,
+                "pc": "0x2e30",
+                "register": 8,
+                "width": 4,
+                "writes": [
+                  8
+                ]
+              }
+            ]
+          }
+        },
+        "record_base_offset": 3608,
+        "stride_operand": "rm"
+      },
+      {
+        "accumulator_origins": [
+          {
+            "offset": 0,
+            "root": "entry_x0"
+          }
+        ],
+        "call_site": "0x2e7c",
+        "call_symbol": "get_subsystem_info",
+        "conditional_guard_is_signed_ge": true,
+        "constant_candidates": {
+          "rm": [
+            900
+          ],
+          "rn": []
+        },
+        "count_compare": {
+          "base": 8,
+          "dest": 31,
+          "imm": 4,
+          "op": "SUB_IMM",
+          "pc": "0x2e68",
+          "setflags": true,
+          "width": 32,
+          "writes": []
+        },
+        "count_guard_limit": 4,
+        "count_limit_branch": {
+          "cond": 10,
+          "op": "B.cond",
+          "pc": "0x2e6c",
+          "target": "0x2ee8",
+          "writes": []
+        },
+        "count_load": {
+          "base": 19,
+          "offset": 0,
+          "op": "LDR_UNSIGNED_VARIANT",
+          "opc": 2,
+          "pc": "0x2e64",
+          "register": 8,
+          "width": 4,
+          "writes": [
+            8
+          ]
+        },
+        "final_record_offset_add": {
+          "base": 8,
+          "dest": 0,
+          "imm": 8,
+          "op": "ADD_IMM",
+          "pc": "0x2e78",
+          "setflags": false,
+          "width": 64,
+          "writes": [
+            0
+          ]
+        },
+        "formula": "entry_x0 + signed_count * 900 + 8",
+        "index_operand": "rn",
+        "multiply_add": {
+          "dest": 8,
+          "op": "SMADDL",
+          "pc": "0x2e70",
+          "ra": 19,
+          "rm": 28,
+          "rn": 8,
+          "width": 64,
+          "writes": [
+            8
+          ]
+        },
+        "nonnegative_count_proven": false,
+        "operands": {
+          "ra": {
+            "assumed_callee_saved_calls": [
+              "0x2cf0",
+              "0x2d00",
+              "0x2d14",
+              "0x2d30",
+              "0x2d50",
+              "0x2d88",
+              "0x2d94",
+              "0x2dcc",
+              "0x2df4",
+              "0x2e08",
+              "0x2e48",
+              "0x2e7c"
+            ],
+            "call_clobber_sites": [],
+            "entry_candidate": false,
+            "exhaustive_dataflow_proven": false,
+            "register": 19,
+            "unclassified_count": 15,
+            "upstream_candidates": [
+              {
+                "sources": [
+                  {
+                    "assumed_callee_saved_calls": [],
+                    "call_clobber_sites": [],
+                    "entry_candidate": true,
+                    "exhaustive_dataflow_proven": false,
+                    "register": 0,
+                    "unclassified_count": 2,
+                    "upstream_candidates": [],
+                    "use": "0x2c9c",
+                    "writers": []
+                  }
+                ],
+                "writer": "0x2c9c"
+              }
+            ],
+            "use": "0x2e70",
+            "writers": [
+              {
+                "dest": 19,
+                "op": "MOV_X",
+                "pc": "0x2c9c",
+                "source": 0,
+                "writes": [
+                  19
+                ]
+              }
+            ]
+          },
+          "rm": {
+            "assumed_callee_saved_calls": [
+              "0x2dcc",
+              "0x2df4",
+              "0x2e08",
+              "0x2e48",
+              "0x2e7c"
+            ],
+            "call_clobber_sites": [],
+            "entry_candidate": false,
+            "exhaustive_dataflow_proven": false,
+            "register": 28,
+            "unclassified_count": 1,
+            "upstream_candidates": [],
+            "use": "0x2e70",
+            "writers": [
+              {
+                "dest": 28,
+                "imm": 900,
+                "op": "MOVE_WIDE",
+                "opc": 2,
+                "pc": "0x2dc4",
+                "shift": 0,
+                "writes": [
+                  28
+                ]
+              }
+            ]
+          },
+          "rn": {
+            "assumed_callee_saved_calls": [],
+            "call_clobber_sites": [],
+            "entry_candidate": false,
+            "exhaustive_dataflow_proven": false,
+            "register": 8,
+            "unclassified_count": 0,
+            "upstream_candidates": [
+              {
+                "sources": [
+                  {
+                    "assumed_callee_saved_calls": [
+                      "0x2cf0",
+                      "0x2d00",
+                      "0x2d14",
+                      "0x2d30",
+                      "0x2d50",
+                      "0x2d88",
+                      "0x2d94",
+                      "0x2dcc",
+                      "0x2df4",
+                      "0x2e08",
+                      "0x2e48",
+                      "0x2e7c"
+                    ],
+                    "call_clobber_sites": [],
+                    "entry_candidate": false,
+                    "exhaustive_dataflow_proven": false,
+                    "register": 19,
+                    "unclassified_count": 15,
+                    "upstream_candidates": [
+                      {
+                        "sources": [
+                          {
+                            "assumed_callee_saved_calls": [],
+                            "call_clobber_sites": [],
+                            "entry_candidate": true,
+                            "exhaustive_dataflow_proven": false,
+                            "register": 0,
+                            "unclassified_count": 2,
+                            "upstream_candidates": [],
+                            "use": "0x2c9c",
+                            "writers": []
+                          }
+                        ],
+                        "writer": "0x2c9c"
+                      }
+                    ],
+                    "use": "0x2e64",
+                    "writers": [
+                      {
+                        "dest": 19,
+                        "op": "MOV_X",
+                        "pc": "0x2c9c",
+                        "source": 0,
+                        "writes": [
+                          19
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "writer": "0x2e64"
+              }
+            ],
+            "use": "0x2e70",
+            "writers": [
+              {
+                "base": 19,
+                "offset": 0,
+                "op": "LDR_UNSIGNED_VARIANT",
+                "opc": 2,
+                "pc": "0x2e64",
+                "register": 8,
+                "width": 4,
+                "writes": [
+                  8
+                ]
+              }
+            ]
+          }
+        },
+        "record_base_offset": 8,
+        "stride_operand": "rm"
+      }
+    ],
+    "provider_unresolved_indirect_branches": [],
+    "recognized_stack_changes_linear_range": [
+      {
+        "base": 31,
+        "dest": 31,
+        "imm": 8192,
+        "op": "ADD_IMM",
+        "pc": "0x8034",
+        "setflags": false,
+        "width": 64,
+        "writes": []
+      },
+      {
+        "base": 31,
+        "dest": 31,
+        "imm": 2800,
+        "op": "ADD_IMM",
+        "pc": "0x8038",
+        "setflags": false,
+        "width": 64,
+        "writes": []
+      },
+      {
+        "base": 31,
+        "mode": "post-index",
+        "offset": 96,
+        "op": "LDP",
+        "pc": "0x8050",
+        "registers": [
+          29,
+          30
+        ],
+        "width": 8,
+        "writes": [
+          29,
+          30
+        ]
+      }
+    ],
+    "runtime_identity_proven": false,
+    "service_cfg_frame_slices": [
+      {
+        "exhaustive_stack_effects_proven": false,
+        "modeled_discovery_dominates_target": true,
+        "path_slice_instruction_count": 13,
+        "reachable": true,
+        "recognized_fixed_frame_candidate": true,
+        "returning_calls_assumed_preserve_sp": true,
+        "source": "0x7f44",
+        "stack_pointer_changes_on_slice": [],
+        "target": "0x80b0",
+        "unclassified_instruction_count": 0
+      },
+      {
+        "exhaustive_stack_effects_proven": false,
+        "modeled_discovery_dominates_target": true,
+        "path_slice_instruction_count": 149,
+        "reachable": true,
+        "recognized_fixed_frame_candidate": true,
+        "returning_calls_assumed_preserve_sp": true,
+        "source": "0x7f44",
+        "stack_pointer_changes_on_slice": [],
+        "target": "0x8280",
+        "unclassified_instruction_count": 0
+      },
+      {
+        "exhaustive_stack_effects_proven": false,
+        "modeled_discovery_dominates_target": true,
+        "path_slice_instruction_count": 155,
+        "reachable": true,
+        "recognized_fixed_frame_candidate": true,
+        "returning_calls_assumed_preserve_sp": true,
+        "source": "0x7f44",
+        "stack_pointer_changes_on_slice": [],
+        "target": "0x82e8",
+        "unclassified_instruction_count": 0
+      },
+      {
+        "exhaustive_stack_effects_proven": false,
+        "modeled_discovery_dominates_target": true,
+        "path_slice_instruction_count": 287,
+        "reachable": true,
+        "recognized_fixed_frame_candidate": true,
+        "returning_calls_assumed_preserve_sp": true,
+        "source": "0x7f44",
+        "stack_pointer_changes_on_slice": [],
+        "target": "0x84c0",
+        "unclassified_instruction_count": 0
+      }
+    ],
+    "service_loop_setup_windows": [
+      [
+        {
+          "base": 31,
+          "offset": 160,
+          "op": "LDR",
+          "pc": "0x8088",
+          "register": 8,
+          "width": 4,
+          "writes": [
+            8
+          ]
+        },
+        {
+          "base": 24,
+          "dest": 24,
+          "imm": 272,
+          "op": "ADD_IMM",
+          "pc": "0x8094",
+          "setflags": false,
+          "width": 64,
+          "writes": [
+            24
+          ]
+        },
+        {
+          "base": 8,
+          "dest": 31,
+          "imm": 1,
+          "op": "SUB_IMM",
+          "pc": "0x8098",
+          "setflags": true,
+          "width": 32,
+          "writes": []
+        },
+        {
+          "base": 9,
+          "dest": 9,
+          "imm": 592,
+          "op": "ADD_IMM",
+          "pc": "0x809c",
+          "setflags": false,
+          "width": 64,
+          "writes": [
+            9
+          ]
+        },
+        {
+          "cond": 11,
+          "op": "B.cond",
+          "pc": "0x80ac",
+          "target": "0x82d4",
+          "writes": []
+        },
+        {
+          "base": 31,
+          "dest": 8,
+          "imm": 160,
+          "op": "ADD_IMM",
+          "pc": "0x80b0",
+          "setflags": false,
+          "width": 64,
+          "writes": [
+            8
+          ]
+        },
+        {
+          "dest": 28,
+          "op": "MOV_X",
+          "pc": "0x80b8",
+          "source": 31,
+          "writes": [
+            28
+          ]
+        },
+        {
+          "base": 21,
+          "dest": 21,
+          "imm": 343,
+          "op": "ADD_IMM",
+          "pc": "0x80bc",
+          "setflags": false,
+          "width": 64,
+          "writes": [
+            21
+          ]
+        },
+        {
+          "base": 9,
+          "dest": 9,
+          "imm": 24,
+          "op": "ADD_IMM",
+          "pc": "0x80c0",
+          "setflags": false,
+          "width": 64,
+          "writes": [
+            9
+          ]
+        },
+        {
+          "base": 8,
+          "dest": 23,
+          "imm": 8,
+          "op": "ADD_IMM",
+          "pc": "0x80c4",
+          "setflags": false,
+          "width": 64,
+          "writes": [
+            23
+          ]
+        },
+        {
+          "dest": 25,
+          "op": "MOV_W",
+          "pc": "0x80c8",
+          "source": 27,
+          "writes": [
+            25
+          ]
+        },
+        {
+          "op": "B",
+          "pc": "0x80d0",
+          "target": "0x80ec",
+          "writes": []
+        },
+        {
+          "dest": 21,
+          "op": "MOV_X",
+          "pc": "0x80d4",
+          "source": 27,
+          "writes": [
+            21
+          ]
+        },
+        {
+          "base": 31,
+          "offset": 160,
+          "op": "LDR_UNSIGNED_VARIANT",
+          "opc": 2,
+          "pc": "0x80d8",
+          "register": 8,
+          "width": 4,
+          "writes": [
+            8
+          ]
+        },
+        {
+          "base": 28,
+          "dest": 28,
+          "imm": 1,
+          "op": "ADD_IMM",
+          "pc": "0x80dc",
+          "setflags": false,
+          "width": 64,
+          "writes": [
+            28
+          ]
+        },
+        {
+          "base": 23,
+          "dest": 23,
+          "imm": 900,
+          "op": "ADD_IMM",
+          "pc": "0x80e0",
+          "setflags": false,
+          "width": 64,
+          "writes": [
+            23
+          ]
+        },
+        {
+          "base": 28,
+          "dest": 31,
+          "op": "ADD_SUB_REG",
+          "pc": "0x80e4",
+          "setflags": true,
+          "shift": 0,
+          "shift_kind": 0,
+          "source": 8,
+          "subtract": true,
+          "width": 64,
+          "writes": []
+        },
+        {
+          "cond": 10,
+          "op": "B.cond",
+          "pc": "0x80e8",
+          "target": "0x82d8",
+          "writes": []
+        },
+        {
+          "base": 23,
+          "dest": 20,
+          "imm": 4,
+          "op": "ADD_IMM",
+          "pc": "0x80ec",
+          "setflags": false,
+          "width": 64,
+          "writes": [
+            20
+          ]
+        },
+        {
+          "dest": 2,
+          "imm": 32,
+          "op": "MOVE_WIDE",
+          "opc": 2,
+          "pc": "0x80f0",
+          "shift": 0,
+          "writes": [
+            2
+          ]
+        }
+      ],
+      [
+        {
+          "dest": 0,
+          "imm": 62504,
+          "op": "MOVE_WIDE",
+          "opc": 3,
+          "pc": "0x82c8",
+          "shift": 48,
+          "writes": [
+            0
+          ]
+        },
+        {
+          "op": "B",
+          "pc": "0x82d0",
+          "target": "0x826c",
+          "writes": []
+        },
+        {
+          "dest": 25,
+          "op": "MOV_W",
+          "pc": "0x82d4",
+          "source": 27,
+          "writes": [
+            25
+          ]
+        },
+        {
+          "base": 31,
+          "offset": 164,
+          "op": "LDR",
+          "pc": "0x82d8",
+          "register": 8,
+          "width": 4,
+          "writes": [
+            8
+          ]
+        },
+        {
+          "base": 8,
+          "dest": 31,
+          "imm": 1,
+          "op": "SUB_IMM",
+          "pc": "0x82dc",
+          "setflags": true,
+          "width": 32,
+          "writes": []
+        },
+        {
+          "cond": 11,
+          "op": "B.cond",
+          "pc": "0x82e0",
+          "target": "0x84fc",
+          "writes": []
+        },
+        {
+          "base": 31,
+          "dest": 8,
+          "imm": 160,
+          "op": "ADD_IMM",
+          "pc": "0x82e8",
+          "setflags": false,
+          "width": 64,
+          "writes": [
+            8
+          ]
+        },
+        {
+          "base": 9,
+          "dest": 9,
+          "imm": 592,
+          "op": "ADD_IMM",
+          "pc": "0x82f0",
+          "setflags": false,
+          "width": 64,
+          "writes": [
+            9
+          ]
+        },
+        {
+          "dest": 28,
+          "op": "MOV_X",
+          "pc": "0x82f4",
+          "source": 31,
+          "writes": [
+            28
+          ]
+        },
+        {
+          "base": 27,
+          "dest": 27,
+          "imm": 343,
+          "op": "ADD_IMM",
+          "pc": "0x82f8",
+          "setflags": false,
+          "width": 64,
+          "writes": [
+            27
+          ]
+        },
+        {
+          "base": 9,
+          "dest": 9,
+          "imm": 24,
+          "op": "ADD_IMM",
+          "pc": "0x82fc",
+          "setflags": false,
+          "width": 64,
+          "writes": [
+            9
+          ]
+        },
+        {
+          "base": 8,
+          "dest": 23,
+          "imm": 3608,
+          "op": "ADD_IMM",
+          "pc": "0x8300",
+          "setflags": false,
+          "width": 64,
+          "writes": [
+            23
+          ]
+        },
+        {
+          "op": "B",
+          "pc": "0x8308",
+          "target": "0x8320",
+          "writes": []
+        },
+        {
+          "base": 31,
+          "offset": 164,
+          "op": "LDR_UNSIGNED_VARIANT",
+          "opc": 2,
+          "pc": "0x830c",
+          "register": 8,
+          "width": 4,
+          "writes": [
+            8
+          ]
+        },
+        {
+          "base": 28,
+          "dest": 28,
+          "imm": 1,
+          "op": "ADD_IMM",
+          "pc": "0x8310",
+          "setflags": false,
+          "width": 64,
+          "writes": [
+            28
+          ]
+        },
+        {
+          "base": 23,
+          "dest": 23,
+          "imm": 900,
+          "op": "ADD_IMM",
+          "pc": "0x8314",
+          "setflags": false,
+          "width": 64,
+          "writes": [
+            23
+          ]
+        },
+        {
+          "base": 28,
+          "dest": 31,
+          "op": "ADD_SUB_REG",
+          "pc": "0x8318",
+          "setflags": true,
+          "shift": 0,
+          "shift_kind": 0,
+          "source": 8,
+          "subtract": true,
+          "width": 64,
+          "writes": []
+        },
+        {
+          "cond": 10,
+          "op": "B.cond",
+          "pc": "0x831c",
+          "target": "0x84fc",
+          "writes": []
+        },
+        {
+          "base": 23,
+          "dest": 20,
+          "imm": 4,
+          "op": "ADD_IMM",
+          "pc": "0x8320",
+          "setflags": false,
+          "width": 64,
+          "writes": [
+            20
+          ]
+        },
+        {
+          "dest": 2,
+          "imm": 32,
+          "op": "MOVE_WIDE",
+          "opc": 2,
+          "pc": "0x8324",
+          "shift": 0,
+          "writes": [
+            2
+          ]
+        }
+      ]
+    ],
+    "service_record_setup": [
+      {
+        "base": 31,
+        "dest": 8,
+        "imm": 160,
+        "op": "ADD_IMM",
+        "pc": "0x80b0",
+        "setflags": false,
+        "width": 64,
+        "writes": [
+          8
+        ]
+      },
+      {
+        "base": 8,
+        "dest": 23,
+        "imm": 8,
+        "op": "ADD_IMM",
+        "pc": "0x80c4",
+        "setflags": false,
+        "width": 64,
+        "writes": [
+          23
+        ]
+      },
+      {
+        "base": 23,
+        "dest": 23,
+        "imm": 900,
+        "op": "ADD_IMM",
+        "pc": "0x80e0",
+        "setflags": false,
+        "width": 64,
+        "writes": [
+          23
+        ]
+      },
+      {
+        "base": 31,
+        "dest": 8,
+        "imm": 160,
+        "op": "ADD_IMM",
+        "pc": "0x82e8",
+        "setflags": false,
+        "width": 64,
+        "writes": [
+          8
+        ]
+      },
+      {
+        "base": 8,
+        "dest": 23,
+        "imm": 3608,
+        "op": "ADD_IMM",
+        "pc": "0x8300",
+        "setflags": false,
+        "width": 64,
+        "writes": [
+          23
+        ]
+      },
+      {
+        "base": 23,
+        "dest": 23,
+        "imm": 900,
+        "op": "ADD_IMM",
+        "pc": "0x8314",
+        "setflags": false,
+        "width": 64,
+        "writes": [
+          23
+        ]
+      }
+    ],
+    "service_scratch_buffer": {
+      "anchors": [
+        {
+          "base": 31,
+          "dest": 0,
+          "imm": 160,
+          "op": "ADD_IMM",
+          "pc": "0x7f24",
+          "setflags": false,
+          "width": 64,
+          "writes": [
+            0
+          ]
+        },
+        {
+          "dest": 2,
+          "imm": 10808,
+          "op": "MOVE_WIDE",
+          "opc": 2,
+          "pc": "0x7f28",
+          "shift": 0,
+          "writes": [
+            2
+          ]
+        },
+        {
+          "dest": 1,
+          "op": "MOV_W",
+          "pc": "0x7f2c",
+          "source": 31,
+          "writes": [
+            1
+          ]
+        },
+        {
+          "base": 31,
+          "dest": 0,
+          "imm": 160,
+          "op": "ADD_IMM",
+          "pc": "0x7f40",
+          "setflags": false,
+          "width": 64,
+          "writes": [
+            0
+          ]
+        }
+      ],
+      "candidate_call_arguments": {
+        "0": {
+          "assumed_callee_saved_calls": [],
+          "call_clobber_sites": [],
+          "entry_candidate": false,
+          "exhaustive_dataflow_proven": false,
+          "register": 0,
+          "unclassified_count": 1,
+          "upstream_candidates": [
+            {
+              "sources": [],
+              "writer": "0x7f24"
+            }
+          ],
+          "use": "0x7f3c",
+          "writers": [
+            {
+              "base": 31,
+              "dest": 0,
+              "imm": 160,
+              "op": "ADD_IMM",
+              "pc": "0x7f24",
+              "setflags": false,
+              "width": 64,
+              "writes": [
+                0
+              ]
+            }
+          ]
+        },
+        "1": {
+          "assumed_callee_saved_calls": [],
+          "call_clobber_sites": [],
+          "entry_candidate": false,
+          "exhaustive_dataflow_proven": false,
+          "register": 1,
+          "unclassified_count": 1,
+          "upstream_candidates": [
+            {
+              "sources": [],
+              "writer": "0x7f2c"
+            }
+          ],
+          "use": "0x7f3c",
+          "writers": [
+            {
+              "dest": 1,
+              "op": "MOV_W",
+              "pc": "0x7f2c",
+              "source": 31,
+              "writes": [
+                1
+              ]
+            }
+          ]
+        },
+        "2": {
+          "assumed_callee_saved_calls": [],
+          "call_clobber_sites": [],
+          "entry_candidate": false,
+          "exhaustive_dataflow_proven": false,
+          "register": 2,
+          "unclassified_count": 1,
+          "upstream_candidates": [],
+          "use": "0x7f3c",
+          "writers": [
+            {
+              "dest": 2,
+              "imm": 10808,
+              "op": "MOVE_WIDE",
+              "opc": 2,
+              "pc": "0x7f28",
+              "shift": 0,
+              "writes": [
+                2
+              ]
+            }
+          ]
+        }
+      },
+      "initialization_call_site": "0x7f3c",
+      "initialization_import_symbol": "memset"
+    },
+    "service_unresolved_indirect_branches": [],
+    "smem_item134_order_proven": false,
+    "source": {
+      "mdmdetect": {
+        "blob_sha1": "177f26d5f27dfdc214056e9b26809657dbef7286",
+        "bytes": 19456,
+        "path": "proprietary/vendor/lib64/libmdmdetect.so"
+      },
+      "pm_service": {
+        "blob_sha1": "2bef07a3ab80a58b55156c9d6b419f62a92defc8",
+        "bytes": 58560,
+        "path": "proprietary/vendor/bin/pm-service"
+      }
+    },
+    "static_record_arithmetic_verified": true,
+    "step": 890,
+    "vendor_execution": false
+  },
+  "interpretation": [
+    "Service memset at 0x7f3c has recognized scratch destination stack+160, zero fill and size 10808; get_system_info at 0x7f44 receives the same stack-relative address. Buffer partition candidate exactly fits 8-byte header plus two contiguous groups of 4 and 8 records, each 900 bytes (8 + 4*900 = 3608; 3608 + 8*900 = 10808).",
+    "Provider SMADDL at 0x2d44, 0x2e3c and 0x2e70 uses a signed 32-bit count, recognized constant 900 and the saved entry x0 accumulator. The final record address additions are +8, +3608 and +8. Corresponding signed GE limit branches compare counts to 4, 8, 4; these are static guards, not proof of all possible nonnegative counts or memory safety. The header zero-store candidate at 0x2cb4 covers eight bytes and updates x24 by four, with x24 source traced to entry x0; the separate count load offsets fit two adjacent 32-bit counters. A first-counter increment at 0x2d60 was recovered; other count-update mechanisms are not exhaustively analyzed.",
+    "Service record group setup uses stack+160+8 and stack+160+3608, with a 900-byte pointer increment in each loop. The first service loop reads counts at stack+160 (buffer+0), and the second at stack+164 (buffer+4). Recognized iteration index starts at zero, increments by one, compares to the loaded count and takes a signed GE exit candidate. Matching producer/consumer group, header and stride geometry is supported.",
+    "The modeled control-flow graph shows the discovery call dominates both stack setup sites and both direct creator calls. Across the four path slices no recognized stack-pointer modification or unclassified instruction was found. The epilogue-only stack adjustments seen in the linear range are absent from these discovery-to-creator paths. Returning calls are assumed to preserve SP; the static model is not an exhaustive machine-state or feasible-path proof.",
+    "Combined with Step 889, matching 900-byte records, header/group offsets, provider formatter destination record+68 and creator String8::setTo input record+68 provide strong static producer/consumer layout correspondence; the previously identified conditional open takes object+16. This does not establish that the installed device uses identical bytes, an actual name/path substitution, live data integrity or object identity, any successful access/open, callback ordering, or modem first-start."
+  ],
+  "limitations": [
+    "Signed count guards and observed initialization/iteration patterns do not establish all actual count values, aliasing, or concrete record contents.",
+    "Fixed-frame result is limited to modeled direct/conditional CFG and ABI-preserving returning calls; external call behavior and runtime feasibility are not established.",
+    "Pinned public artifacts are not proof of installed Android vendor equivalence; target String8 representation and dynamic linkage are still unverified.",
+    "Concrete device pathname, successful open, actual first modem activation, SMEM item 134 ordering, radio registration, calls/SMS/data, and phone readiness remain unproven."
+  ],
+  "next_step": "Step 891: consolidate the validated static discovery-to-conditional-open chain and first-start blocker matrix into a source-only evidence contract. Review which remaining blockers require installed firmware provenance and read-only runtime observations, prepare a conservative observation plan without any phone operation or activation, and avoid promoting static candidates to runtime evidence.",
+  "safety": {
+    "phone_operations": 0,
+    "adb": false,
+    "smem_read": false,
+    "smem_write": false,
+    "vendor_execution": false,
+    "modem_activation": false,
+    "flashing": false,
+    "merge": false,
+    "upstream_submission": false
+  }
+}
