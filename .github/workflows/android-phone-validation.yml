@@ -202,6 +202,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-static-first-start-evidence-contract-891-test.py
 
+      - name: Step 892 validate offline artifact identity using synthetic fixtures only
+        shell: bash
+        run: python3 tests/pixel5a-offline-artifact-identity-892-test.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
