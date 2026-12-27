@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "step": 867,
+  "status": "REVIEW_REQUIRED",
+  "device": "Google Pixel 5a",
+  "codename": "barbet",
+  "scope": "pinned ARM64 direct BL caller inventory of formatting helper 0x2108 and file-opening helper 0x21b0; bounded register setup only",
+  "source": {
+    "repository": "TheMuppets/proprietary_vendor_google_barbet",
+    "revision": "908d0c8a70a2e882ad8d30156daf5a633f32ac60",
+    "blob_path": "proprietary/vendor/lib64/libmdmdetect.so",
+    "git_blob_sha1": "177f26d5f27dfdc214056e9b26809657dbef7286"
+  },
+  "ci": {
+    "initial_run": 51798757154,
+    "initial_result": "failure due to incorrectly exhaustive four-caller assertion",
+    "corrected_run": 51798855870,
+    "step_867_conclusion": "success",
+    "script": "tests/pixel5a-mdmdetect-arm64-helper-callers-867.py",
+    "fix_commit": "91dae8905f00f8381678886df86ba9d95f07a732"
+  },
+  "findings": {
+    "formatter_helper_address": "0x2108",
+    "formatter_helper_direct_call_sites": [
+      "0x2098",
+      "0x23ac",
+      "0x24a0",
+      "0x255c",
+      "0x2648",
+      "0x2688",
+      "0x2a48",
+      "0x2b50",
+      "0x2bac",
+      "0x2be8",
+      "0x2c4c",
+      "0x2df4",
+      "0x3158",
+      "0x31a4"
+    ],
+    "formatter_helper_direct_call_count": 14,
+    "open_helper_address": "0x21b0",
+    "open_helper_direct_call_sites": [
+      "0x20ac",
+      "0x23c0",
+      "0x24b4",
+      "0x2e08",
+      "0x316c",
+      "0x31b8"
+    ],
+    "open_helper_direct_call_count": 6,
+    "open_helper_import": "__open_2@LIBC",
+    "get_peripheral_state_observations": [
+      {
+        "formatter_call": "0x3158",
+        "buffer_setup": "0x315c: add x0,sp,#320",
+        "open_helper_call": "0x316c",
+        "interpretation": "candidate same-buffer path, requires matching x0 at formatter input and intervening writes/control-flow checks"
+      },
+      {
+        "formatter_call": "0x31a4",
+        "buffer_setup": "0x31a8: add x0,sp,#64",
+        "open_helper_call": "0x31b8",
+        "interpretation": "candidate same-buffer path, requires matching x0 at formatter input and intervening writes/control-flow checks"
+      }
+    ],
+    "dev_subsys_format_references": [
+      "0x2a38",
+      "0x2c3c"
+    ],
+    "dev_subsys_reference_containing_functions": [
+      "get_esoc_details",
+      "get_subsystem_info"
+    ],
+    "direct_open_helper_call_found_in_these_two_named_functions": false
+  },
+  "limits": {
+    "static_direct_calls_verified": true,
+    "complete_indirect_call_graph_proven": false,
+    "formatted_dev_subsys_path_passed_to_open_proven": false,
+    "first_modem_start_requester_proven": false,
+    "smem_item134_order_proven": false,
+    "matching_android12l_vendor_revision_proven": false,
+    "live_phone_capabilities_tested": false
+  },
+  "next_step": "Step 868: decode exact formatter argument x0 and x4 at get_peripheral_state 0x3158/0x31a4 and compare path format literals; separately trace /dev/subsys_%s call-site consumers in get_esoc_details and get_subsystem_info; source-only.",
+  "safety": {
+    "adb": false,
+    "device_access": false,
+    "modem_start": false,
+    "smem_read": false,
+    "smem_write": false,
+    "flash": false,
+    "merge": false,
+    "upstream_submission": false
+  },
+  "hardware_tested": false
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "step": 872,
+  "status": "REVIEW_REQUIRED",
+  "device": "Google Pixel 5a",
+  "codename": "barbet",
+  "scope": "pinned public pm-service ELF ARM64 path provenance near get_system_info and __open_2 direct calls",
+  "source": {
+    "repository": "TheMuppets/proprietary_vendor_google_barbet",
+    "revision": "908d0c8a70a2e882ad8d30156daf5a633f32ac60",
+    "path": "proprietary/vendor/bin/pm-service",
+    "git_blob_sha1": "2bef07a3ab80a58b55156c9d6b419f62a92defc8",
+    "size_bytes": 58560
+  },
+  "ci": {
+    "run_id": 51818368732,
+    "job_id": 160199340616,
+    "conclusion": "success",
+    "script": "tests/pixel5a-pm-service-open-path-provenance-872.py",
+    "workflow_commit": "9bba1f3773de68712bb9fe6857d1d95c6ca43da2"
+  },
+  "verified": {
+    "pinned_blob": true,
+    "imported_get_system_info_site": "0x7f44",
+    "imported_get_system_info_plt": "0xb700",
+    "get_system_info_buffer": "0x7f40: add x0,sp,#160",
+    "imported_open2_site": "0xab1c",
+    "imported_open2_plt": "0xb8c0",
+    "pre_open_x0_load": {
+      "pc": "0xab14",
+      "word": "0xf9400a80",
+      "decode": "ldr x0,[x20,#16]"
+    },
+    "open_flags": {
+      "pc": "0xab18",
+      "decode": "mov w1,wzr"
+    },
+    "post_open_fd_save": {
+      "pc": "0xab20",
+      "decode": "mov w21,w0"
+    },
+    "open_region_literals": [
+      "OFFLINE",
+      "ONLINE"
+    ],
+    "named_elf_function_ownership_available": false
+  },
+  "limits": {
+    "direct_static_call_verified": true,
+    "pathname_pointer_loaded_from_x20_plus16_supported": true,
+    "source_object_x20_proven": false,
+    "get_system_info_output_to_x20_plus16_proven": false,
+    "device_path_dev_subsys_modem_as_open_argument_proven": false,
+    "runtime_open_proven": false,
+    "first_modem_start_proven": false,
+    "smem_item134_before_first_start_proven": false,
+    "matching_android12l_vendor_revision_proven": false,
+    "voice_sms_data_tested": false
+  },
+  "next_step": "Step 873: trace pm-service x20 object provenance and stores into field +16 before __open_2 at 0xab1c, contrast with get_system_info stack result at 0x7f44; no device, no execution, no merges.",
+  "safety": {
+    "phone_operations": 0,
+    "adb": false,
+    "smem_read": false,
+    "smem_write": false,
+    "modem_start": false,
+    "flashing": false,
+    "vendor_code_execution": false,
+    "merge": false,
+    "upstream_submission": false
+  }
+}

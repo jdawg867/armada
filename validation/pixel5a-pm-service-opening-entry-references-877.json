@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "step": 877,
+  "status": "REVIEW_REQUIRED",
+  "device": "Google Pixel 5a",
+  "codename": "barbet",
+  "scope": "pinned public pm-service direct-call and branch references to 0xa5c8 with bounded object setup",
+  "source": {
+    "repository": "TheMuppets/proprietary_vendor_google_barbet",
+    "revision": "908d0c8a70a2e882ad8d30156daf5a633f32ac60",
+    "path": "proprietary/vendor/bin/pm-service",
+    "git_blob": "2bef07a3ab80a58b55156c9d6b419f62a92defc8"
+  },
+  "ci": {
+    "run_id": 51917447977,
+    "job_id": 160516621999,
+    "conclusion": "success",
+    "workflow_commit": "23ac85cde3823a18ac25ff37df3278ea17891e5c",
+    "script": "tests/pixel5a-pm-service-opening-entry-references-877.py"
+  },
+  "verified": {
+    "entry_candidate": "0xa5c8",
+    "direct_entries": [
+      {
+        "site": "0x6c08",
+        "op": "BL",
+        "target": "0xa5c8"
+      },
+      {
+        "site": "0xa5c4",
+        "op": "B",
+        "target": "0xa5c8"
+      }
+    ],
+    "adjacent_adrp_add_entry_refs": 0,
+    "exact_entry_pointer_literal_refs": 0,
+    "indirect_branch_instructions_in_text": 4,
+    "entry_prologue_like_instructions": [
+      "0xa5c8 sub sp,sp,#160",
+      "0xa5cc stp x29,x30..."
+    ],
+    "input_pointer_to_x20": "0xa5f0 mov x20,x0",
+    "path_load": "0xab14 ldr x0,[x20,#16]",
+    "open_call": "0xab1c BL __open_2"
+  },
+  "limits": {
+    "complete_indirect_caller_resolution": false,
+    "control_flow_exhaustive": false,
+    "x0_argument_from_0x6c08_provenance": false,
+    "object_field_plus16_initialization_proven": false,
+    "actual_path_dev_subsys_modem_proven": false,
+    "first_modem_start_proven": false,
+    "smem_item134_order_proven": false,
+    "matching_android12l_vendor_revision_proven": false,
+    "live_calls_sms_data_tested": false
+  },
+  "next_step": "Step 878: inspect ARM64 caller around 0x6c08, trace x0 argument object source into 0xa5c8, and differentiate candidate callback construction from runtime call path. No vendor execution or phone operations.",
+  "safety": {
+    "phone_operations": 0,
+    "adb": false,
+    "smem_read": false,
+    "smem_write": false,
+    "modem_start": false,
+    "flashing": false,
+    "pr_merges": false,
+    "upstream_submission": false
+  }
+}

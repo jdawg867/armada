@@ -1,0 +1,415 @@
+{
+  "schema_version": 1,
+  "step": 891,
+  "status": "REVIEW_REQUIRED",
+  "scope": "source_only_static_first_start_consolidation_and_read_only_observation_plan",
+  "target": {
+    "device": "Google Pixel 5a",
+    "codename": "barbet",
+    "soc": "SM7250",
+    "purpose": "daily-driver smartphone"
+  },
+  "phase": "source-research",
+  "source_records": {
+    "transactions": {
+      "path": "validation/pixel5a-peripheral-client-api-transaction-map-885.json",
+      "git_blob_sha1": "69be4c9215035c50dbda3d0e0e6594b1582a117a"
+    },
+    "timer_notification": {
+      "path": "validation/pixel5a-service-connect-timer-notification-886.json",
+      "git_blob_sha1": "bd0c93f6c363c3495c0ab702ddfbaedf15903c8d"
+    },
+    "timer_entry": {
+      "path": "validation/pixel5a-timer-callback-entry-validation-887.json",
+      "git_blob_sha1": "ad16646853d43519f9edd590cc9e97ac06531cc2"
+    },
+    "registration": {
+      "path": "validation/pixel5a-peripheral-object-registration-888.json",
+      "git_blob_sha1": "c66267f62cd133e762fadb0b0437c5a000891dc7"
+    },
+    "pathname": {
+      "path": "validation/pixel5a-discovery-pathname-input-889.json",
+      "git_blob_sha1": "4fe45aa506491280e848741a8eb2d1f9994db402"
+    },
+    "layout": {
+      "path": "validation/pixel5a-discovery-record-layout-890.json",
+      "git_blob_sha1": "4b232a0ae87771c6f3a9dceb2dfa3abcb8d6f615"
+    },
+    "blocker_matrix": {
+      "path": "validation/pixel5a-first-start-phone-function-blocker-matrix-852.json",
+      "git_blob_sha1": "9f65428519eccfcf9b1c67e588a61ef98cf79a37"
+    },
+    "init": {
+      "path": "validation/pixel5a-android-init-modem-start-event-graph.json",
+      "git_blob_sha1": "954ef0fb0bdbef2720a77ed46d054244e3df32e8"
+    },
+    "manager": {
+      "path": "validation/pixel5a-android-peripheral-manager-first-start-audit.json",
+      "git_blob_sha1": "3a12462fa3d54f25297cc93195712dc778866e69"
+    },
+    "item134": {
+      "path": "validation/pixel5a-modemsmem-item134-first-start-barrier-audit.json",
+      "git_blob_sha1": "5570ee926ff8947626fd5b1ecffa372f354b7b8b"
+    },
+    "publication": {
+      "path": "validation/pixel5a-modemsmem-publication-first-request-audit.json",
+      "git_blob_sha1": "bdb216ce836549c7c885894d80e3c080d9c278e5"
+    },
+    "kernel_open": {
+      "path": "validation/pixel5a-modem-subsys-char-device-first-start-audit.json",
+      "git_blob_sha1": "bd997d56e9c929676824ba2674603bd4a79a137b"
+    },
+    "order": {
+      "path": "validation/pixel5a-modem-publication-order-audit.json",
+      "git_blob_sha1": "8347bb74da532c6de08cba770c631d880fe9940a"
+    },
+    "phone": {
+      "path": "validation/pixel5a-phone-capabilities.json",
+      "git_blob_sha1": "43fff52a18e0737e8e2c2a8f97130cf3f352da1d"
+    }
+  },
+  "static_chain": [
+    {
+      "id": "DISCOVERY_LAYOUT",
+      "classification": "static_supported",
+      "sources": [
+        "layout",
+        "pathname"
+      ],
+      "finding": "Pinned mdmdetect and service record geometry agrees: 8-byte header, 900-byte records, groups at offsets 8 and 3608 with 4/8 capacity guards, 10808-byte buffer. Modeled stack paths preserve the frame.",
+      "not_proven": "Actual count, contents, installed ABI and memory identity."
+    },
+    {
+      "id": "PATHNAME_FIELD",
+      "classification": "static_supported",
+      "sources": [
+        "pathname",
+        "registration"
+      ],
+      "finding": "Provider formatter targets record+68 with /dev/subsys_%s format; creator String8::setTo input is record+68 and destination object+16. Name input separately uses +4.",
+      "not_proven": "Concrete name/path substitution, String8 runtime representation and target binary equivalence."
+    },
+    {
+      "id": "OBJECT_REGISTRATION",
+      "classification": "static_candidate",
+      "sources": [
+        "registration",
+        "timer_entry"
+      ],
+      "finding": "Allocation, String8 calls, timer field +176 and list payload +16 correspond to registration and client selection layouts.",
+      "not_proven": "Live allocation, container identity, list selection and instance lifetime."
+    },
+    {
+      "id": "CONNECT_ACK_MAPPING",
+      "classification": "static_candidate",
+      "sources": [
+        "transactions",
+        "timer_notification"
+      ],
+      "finding": "Connect transaction 3 / slot +48 and event-ack transaction 5 / slot +64 map to candidate service entries.",
+      "not_proven": "Actual virtual dispatch, notification delivery, trigger order and requester identity."
+    },
+    {
+      "id": "CALLBACK_OR_ACK",
+      "classification": "static_candidate",
+      "sources": [
+        "timer_notification",
+        "timer_entry"
+      ],
+      "finding": "Timer callback address and null-argument branch and separate acknowledgement entry reach the shared conditional routine in the bounded CFG.",
+      "not_proven": "Actual timer creation/firing, matched object and acknowledgement, feasible runtime path."
+    },
+    {
+      "id": "CONDITIONAL_OPEN_AND_KERNEL",
+      "classification": "static_candidate",
+      "sources": [
+        "timer_entry",
+        "pathname",
+        "kernel_open",
+        "init"
+      ],
+      "finding": "Conditional service open receives object+16. Pinned downstream kernel subsystem character open can call subsystem_get and potentially power up the selected subsystem.",
+      "not_proven": "Actual modem-path selection, successful open, first MPSS requester, order, installed kernel equivalence."
+    }
+  ],
+  "static_summary": {
+    "pinned_public_vendor_revision": "908d0c8a70a2e882ad8d30156daf5a633f32ac60",
+    "buffer_bytes": 10808,
+    "header_bytes": 8,
+    "record_stride": 900,
+    "groups": [
+      {
+        "offset": 8,
+        "capacity": 4
+      },
+      {
+        "offset": 3608,
+        "capacity": 8
+      }
+    ],
+    "name_record_offset": 4,
+    "path_record_offset": 68,
+    "path_object_offset": 16,
+    "timer_object_offset": 176,
+    "list_payload_offset": 16,
+    "connect_transaction": 3,
+    "ack_transaction": 5,
+    "conditional_open_site": "0xab1c"
+  },
+  "runtime_blockers": [
+    {
+      "id": "INSTALLED_VENDOR_EQUIVALENCE",
+      "status": "unverified",
+      "sources": [
+        "layout",
+        "pathname",
+        "order"
+      ],
+      "evidence_needed": "Exact stock Android 12L/installed Barbet build identity and authorized local system/vendor artifacts; compare sizes, cryptographic hashes and build IDs without executing/copying binaries to public storage.",
+      "resolution": "offline_then_authorized_passive"
+    },
+    {
+      "id": "ACTUAL_PATH_AND_OBJECT",
+      "status": "unverified",
+      "sources": [
+        "registration",
+        "pathname",
+        "layout"
+      ],
+      "evidence_needed": "Independent authorized observation or existing captured trace correlating discovered record, selected peripheral and actual conditional open path. Do not open a device node to test.",
+      "resolution": "separate_authorized_passive"
+    },
+    {
+      "id": "CALLBACK_ACK_RUNTIME",
+      "status": "unverified",
+      "sources": [
+        "timer_notification",
+        "timer_entry"
+      ],
+      "evidence_needed": "Existing same-boot timestamped evidence linking notification, callback/acknowledgement and eligible state; distinguish missing events from unavailable telemetry.",
+      "resolution": "separate_authorized_passive"
+    },
+    {
+      "id": "FIRST_START_REQUESTER",
+      "status": "unverified",
+      "sources": [
+        "blocker_matrix",
+        "kernel_open",
+        "transactions"
+      ],
+      "evidence_needed": "Exact observed first requester, selected subsystem and successful start evidence from a complete already available trace; a permission or service-running indication is insufficient.",
+      "resolution": "separate_authorized_passive"
+    },
+    {
+      "id": "FIRST_START_ORDER",
+      "status": "unverified",
+      "sources": [
+        "blocker_matrix",
+        "init",
+        "manager"
+      ],
+      "evidence_needed": "Evidence of real boot event ordering, probe completion and first MPSS request from the same boot epoch; cover any alternative requester, not just per_mgr.",
+      "resolution": "separate_authorized_passive"
+    },
+    {
+      "id": "ITEM134_ACK",
+      "status": "unverified",
+      "sources": [
+        "blocker_matrix",
+        "item134",
+        "publication"
+      ],
+      "evidence_needed": "Authoritative owner, layout, publication/visibility protocol and remote consumer acknowledgement. A log timestamp or ready property alone is not an acknowledgement.",
+      "resolution": "authoritative_contract_required"
+    },
+    {
+      "id": "EXISTING_ITEM_REUSE",
+      "status": "unverified",
+      "sources": [
+        "blocker_matrix",
+        "publication",
+        "manager"
+      ],
+      "evidence_needed": "Authoritative ownership, lifetime and non-destructive reuse rules; existing-item allocation status, size and contents cannot be assumed safe.",
+      "resolution": "authoritative_contract_required"
+    },
+    {
+      "id": "MPSS_BEFORE_PUBLICATION",
+      "status": "unverified",
+      "sources": [
+        "blocker_matrix",
+        "publication",
+        "order"
+      ],
+      "evidence_needed": "Ordering proof covering manual, autoboot and restart/recovery with actual producer completion and consumer visibility.",
+      "resolution": "authoritative_contract_required"
+    },
+    {
+      "id": "FINAL_VENDOR_BOOT_DTB",
+      "status": "unverified",
+      "sources": [
+        "init",
+        "publication",
+        "order"
+      ],
+      "evidence_needed": "Exact stock vendor_boot, DTB, boot slot/build identity and compatible source provenance, all offline before contemplating any new image.",
+      "resolution": "offline_then_authorized_passive"
+    },
+    {
+      "id": "VOICE_CALLS",
+      "status": "not_tested",
+      "sources": [
+        "phone",
+        "blocker_matrix"
+      ],
+      "evidence_needed": "Independent later approved hardware evidence of incoming/outgoing voice and carrier VoLTE; no live tests in this phase.",
+      "resolution": "separate_future_hardware_approval"
+    },
+    {
+      "id": "SMS",
+      "status": "not_tested",
+      "sources": [
+        "phone",
+        "blocker_matrix"
+      ],
+      "evidence_needed": "Independent later approved SMS send/receive hardware evidence.",
+      "resolution": "separate_future_hardware_approval"
+    },
+    {
+      "id": "MOBILE_DATA",
+      "status": "not_tested",
+      "sources": [
+        "phone",
+        "blocker_matrix"
+      ],
+      "evidence_needed": "Independent later approved cellular data hardware evidence.",
+      "resolution": "separate_future_hardware_approval"
+    },
+    {
+      "id": "ANDROID_RECOVERY",
+      "status": "not_tested",
+      "sources": [
+        "phone",
+        "blocker_matrix"
+      ],
+      "evidence_needed": "Separately approved recovery procedure preserving stock boot chain and modem/vendor firmware; no reboot, flash or recovery action here.",
+      "resolution": "separate_future_hardware_approval"
+    }
+  ],
+  "unverified_runtime": {
+    "installed_vendor_equivalent": false,
+    "record_contents_proven": false,
+    "object_identity_proven": false,
+    "concrete_pathname_proven": false,
+    "actual_callback_or_ack_proven": false,
+    "successful_open_proven": false,
+    "first_modem_start_proven": false,
+    "smem_item134_owner_proven": false,
+    "smem_item134_order_proven": false,
+    "smem_item134_consumer_ack_proven": false,
+    "non_destructive_reuse_proven": false,
+    "radio_registration_proven": false,
+    "phone_ready": false
+  },
+  "observation_plan": {
+    "state": "PLAN_ONLY_NOT_AUTHORIZED",
+    "stages": [
+      {
+        "id": "OFFLINE_PROVENANCE",
+        "authorization": "source_only",
+        "input": "Existing authorized local stock firmware/image files or pre-existing build/provenance records; do not access phone or obtain new private data for this checkpoint.",
+        "actions": [
+          "Develop read-only artifact intake comparing local SHA-256, Git blob SHA-1, byte sizes, ELF build IDs and target build identity to the pinned reference.",
+          "Record exact image provenance and distinguish matching, different, missing and unreadable artifacts. Keep raw images and logs local; publish only agreed minimal metadata."
+        ],
+        "exit_criteria": [
+          "Exact target identity and provenance documented.",
+          "Mismatch or absent artifact remains REVIEW_REQUIRED; no assumptions from codename alone."
+        ]
+      },
+      {
+        "id": "PASSIVE_EXISTING_OBSERVATIONS",
+        "authorization": "separate_explicit_approval_required",
+        "input": "User-provided existing boot logs/diagnostic exports first; any access to an already-running stock phone needs separate narrowly scoped approval.",
+        "actions": [
+          "Only review already existing observations; if later approved, inspect a minimal allowlist of benign metadata/log sources without device-state changes or opening subsystem interfaces.",
+          "Correlate available evidence across init, peripheral-manager, provider, driver probe, MPSS start/recovery using same-boot sequence/clock provenance. Missing event cannot mean it did not occur."
+        ],
+        "exit_criteria": [
+          "Source, build and boot epoch are identifiable; distinguish observed, not observed, unavailable and conflicting.",
+          "No raw sensitive identifiers, phone numbers, SIM/device IDs, credentials, radio payloads or personal content leave user's authorized local device/workspace.",
+          "No actual operation unless later authorized."
+        ]
+      },
+      {
+        "id": "ORDER_AND_OWNERSHIP_REVIEW",
+        "authorization": "source_only_requirements",
+        "input": "Authoritative kernel/vendor ownership and visibility specification plus reviewed existing evidence, if available.",
+        "actions": [
+          "Evaluate publication/ack, existing item reuse and ordering independently of pathname evidence.",
+          "Require source-backed dependency covering first start, autoboot and recovery before any activation proposal."
+        ],
+        "exit_criteria": [
+          "Explicit authoritative ownership and visibility/acknowledgement contract, or REVIEW_REQUIRED.",
+          "A readiness property, successful open, timestamp or lack of error cannot establish consumer acknowledgement or ownership alone."
+        ]
+      },
+      {
+        "id": "FUTURE_HARDWARE_VALIDATION",
+        "authorization": "separate_explicit_approval_required",
+        "input": "Only after preceding safety gates and separately reviewed recovery and validation procedure.",
+        "actions": [
+          "Scope later phone-function validation, including ordinary cellular calls, SMS, MMS, mobile data, radio recovery, and full required daily-driver capability matrix.",
+          "Emergency call validation requires specifically approved controlled procedure; do not place an emergency call as a normal test."
+        ],
+        "exit_criteria": [
+          "Separate hardware authorization and actual independent evidence for each capability.",
+          "No release readiness upgrade based on this plan or static CI."
+        ]
+      }
+    ],
+    "forbidden_actions": [
+      "adb_or_device_access_in_current_checkpoint",
+      "open_or_read_subsystem_character_nodes_including_dev_subsys_modem",
+      "open_or_read_unreviewed_driver_control_interfaces",
+      "smem_read_or_write_or_alloc",
+      "start_stop_restart_services_or_remoteproc",
+      "load_unload_drivers_or_enable_pas",
+      "reboot_boot_unlock_flash_or_partition_mutation",
+      "trigger_callback_or_send_binder_or_qmi_requests",
+      "instrument_or_attach_tracer_to_live_vendor_process",
+      "modify_init_properties_selinux_or_firmware",
+      "place_calls_send_sms_or_generate_cellular_traffic",
+      "upload_private_vendor_files_or_unredacted_logs",
+      "merge_or_upstream_submission"
+    ],
+    "evidence_rules": [
+      "Evidence must identify source, build identity, boot epoch, clock domain and observation status.",
+      "Absence of log entries is not negative proof; trace completeness and missing instrumentation must be recorded.",
+      "Use independently verified observation, not inferred timing or authorization; no static-to-runtime promotion.",
+      "Retain all unresolved blockers on mismatch, ambiguity, incomplete logs, insufficient permission, or unsupported target."
+    ]
+  },
+  "authorization": {
+    "adb": false,
+    "phone_access": false,
+    "smem_read": false,
+    "smem_write": false,
+    "smem_alloc": false,
+    "modem_start": false,
+    "driver_activation": false,
+    "firmware_modification": false,
+    "flash": false,
+    "hardware_testing": false,
+    "release_ready": false,
+    "merge": false,
+    "upstream_submission": false
+  },
+  "safety": {
+    "phone_operations": 0,
+    "vendor_execution": false,
+    "runtime_observation_performed": false,
+    "smem_operations": 0
+  },
+  "next_step": "Step 892: build a source-only local artifact identity/intake verifier with synthetic fixtures for matching, mismatched and missing files. Do not touch a phone, acquire private artifacts, execute vendor code or upload raw images; wait for separate approval before any passive device observation."
+}

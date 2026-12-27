@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "step": 869,
+  "status": "REVIEW_REQUIRED",
+  "device": "Google Pixel 5a",
+  "codename": "barbet",
+  "scope": "pinned_public_arm64_bounded_post_formatter_consumer_inspection",
+  "source": {
+    "repository": "TheMuppets/proprietary_vendor_google_barbet",
+    "revision": "908d0c8a70a2e882ad8d30156daf5a633f32ac60",
+    "blob_path": "proprietary/vendor/lib64/libmdmdetect.so",
+    "git_blob_sha1": "177f26d5f27dfdc214056e9b26809657dbef7286"
+  },
+  "ci": {
+    "run_id": 51807076605,
+    "job_id": 160163288598,
+    "conclusion": "success",
+    "script": "tests/pixel5a-mdmdetect-arm64-subsys-consumers-869.py"
+  },
+  "findings": {
+    "literal": "/dev/subsys_%s",
+    "formatted_buffer_expression": "x20+68",
+    "get_esoc_details": {
+      "function_start": "0x28e0",
+      "function_end": "0x2a80",
+      "buffer_address_setup": "0x2a34",
+      "formatter_call": "0x2a48",
+      "after_format": "0x2a4c mov w0,wzr; 0x2a50 branch to 0x2a70; epilogue returns",
+      "direct_open_helper_calls_whole_function": 0,
+      "post_formatter_direct_calls_to_open_like_imports": 0
+    },
+    "get_subsystem_info": {
+      "function_start": "0x2a80",
+      "function_end": "0x2c68",
+      "buffer_address_setup": "0x2c38",
+      "formatter_call": "0x2c4c",
+      "after_format": "0x2c50 zero w21; 0x2c54 mov w0,w21; epilogue returns",
+      "direct_open_helper_calls_whole_function": 0,
+      "post_formatter_direct_calls_to_open_like_imports": 0
+    },
+    "pinned_blob_verified": true
+  },
+  "interpretation": {
+    "source_static_formatting_proven": true,
+    "direct_open_call_in_the_two_functions": false,
+    "subsystem_path_is_output_structure_field_possible": true,
+    "caller_consumption_of_struct_field_not_yet_traced": true,
+    "indirect_calls_or_external_callers_exhaustively_traced": false,
+    "actual_device_open_proven": false,
+    "first_modem_start_proven": false,
+    "smem_item134_order_proven": false,
+    "matched_android12l_vendor_proven": false,
+    "live_calls_sms_data_tested": false
+  },
+  "next_step": "Step 870: trace callers of get_esoc_details/get_subsystem_info and inspect whether output structure field x20+68 is subsequently opened by an external consumer. Do not assume modem startup or build equivalence.",
+  "safety": {
+    "device_access": false,
+    "adb": false,
+    "vendor_code_execution": false,
+    "modem_start": false,
+    "smem_read": false,
+    "smem_write": false,
+    "flash": false,
+    "merge": false,
+    "upstream_submission": false
+  },
+  "hardware_tested": false
+}

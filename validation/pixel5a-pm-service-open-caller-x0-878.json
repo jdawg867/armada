@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "step": 878,
+  "status": "REVIEW_REQUIRED",
+  "scope": "pinned public pm-service ARM64 direct call x0 object pointer at 0x6c08; source-only bounded instruction inventory",
+  "source": {
+    "repository": "TheMuppets/proprietary_vendor_google_barbet",
+    "revision": "908d0c8a70a2e882ad8d30156daf5a633f32ac60",
+    "path": "proprietary/vendor/bin/pm-service",
+    "git_blob_sha1": "2bef07a3ab80a58b55156c9d6b419f62a92defc8",
+    "bytes": 58560
+  },
+  "ci": {
+    "workflow_run": 51969629876,
+    "successful_job_id": 160681565614,
+    "conclusion": "success",
+    "workflow_commit": "0f3c137f5faa7688d1276eb913b725ac929254b4",
+    "script": "tests/pixel5a-pm-service-open-caller-x0-878.py",
+    "retry_note": "Initial attempt failed before Step 878 at Step 858 due to HTTP 503 Backend.max_conn reached downloading pinned external blob; retry completed successfully."
+  },
+  "verified": {
+    "direct_entry_edges": [
+      {
+        "site": "0x6c08",
+        "op": "BL",
+        "target": "0xa5c8"
+      },
+      {
+        "site": "0xa5c4",
+        "op": "B",
+        "target": "0xa5c8"
+      }
+    ],
+    "object_pointer_load": {
+      "site": "0x6bd4",
+      "instruction": "ldr x0,[x8,#16]"
+    },
+    "subsequent_pointer_field_read": {
+      "site": "0x6bd8",
+      "instruction": "ldr x10,[x0,#72]"
+    },
+    "second_argument_setup": {
+      "site": "0x6c04",
+      "instruction": "mov x1,x3"
+    },
+    "direct_call": {
+      "site": "0x6c08",
+      "target": "0xa5c8"
+    },
+    "callee_object_register": {
+      "site": "0xa5f0",
+      "instruction": "mov x20,x0"
+    },
+    "callee_path_load": {
+      "site": "0xab14",
+      "instruction": "ldr x0,[x20,#16]"
+    },
+    "callee_open": {
+      "site": "0xab1c",
+      "import": "__open_2"
+    }
+  },
+  "limitations": {
+    "local_straight_line_x0_register_setup_supported": true,
+    "complete_cfg_proven": false,
+    "precise_origin_of_x8_proven": false,
+    "caller_and_callee_object_type_proven": false,
+    "object_field_path_initialized_proven": false,
+    "dev_subsys_modem_pathname_proven": false,
+    "runtime_file_open_proven": false,
+    "first_modem_start_proven": false,
+    "smem_item134_order_proven": false,
+    "android12l_vendor_match_proven": false,
+    "live_voice_sms_data_tested": false
+  },
+  "next_step": "Step 879 trace provenance of x8 at 0x6bd4 and the object pointer x0 at 0x6c08, including possible caller parameter and list traversal, without assuming a modem pathname or runtime execution.",
+  "safety": {
+    "phone_operations": 0,
+    "adb": false,
+    "smem_read": false,
+    "smem_write": false,
+    "vendor_execution": false,
+    "modem_activation": false,
+    "flashing": false,
+    "merge": false,
+    "upstream_submission": false
+  }
+}

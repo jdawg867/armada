@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "step": 865,
+  "device": "Google Pixel 5a",
+  "codename": "barbet",
+  "scope": "pinned_public_AArch64_libmdmdetect_direct_BL_to_imported_open_like_and_formatting_calls",
+  "status": "REVIEW_REQUIRED",
+  "source": {
+    "repository": "TheMuppets/proprietary_vendor_google_barbet",
+    "commit": "908d0c8a70a2e882ad8d30156daf5a633f32ac60",
+    "path": "proprietary/vendor/lib64/libmdmdetect.so",
+    "git_blob": "177f26d5f27dfdc214056e9b26809657dbef7286",
+    "size_bytes": 19456
+  },
+  "ci": {
+    "run_id": 51610272470,
+    "job_id": 159520546945,
+    "inspection_result": "success",
+    "script": "tests/pixel5a-mdmdetect-arm64-open-callsite-inventory-865.py"
+  },
+  "observed": {
+    "anonymous_region_start": "0x2108",
+    "analysis_window_end": "0x2328",
+    "window_end_is_proven_function_boundary": false,
+    "elf_git_blob_verified": true,
+    "format_call": {
+      "pc": "0x2188",
+      "target": "0x3490",
+      "import": "__vsnprintf_chk@LIBC"
+    },
+    "open_call": {
+      "pc": "0x21e0",
+      "target": "0x34b0",
+      "import": "__open_2@LIBC"
+    },
+    "read_call": {
+      "pc": "0x220c",
+      "target": "0x34c0",
+      "import": "__read_chk@LIBC"
+    },
+    "close_call": {
+      "pc": "0x223c",
+      "target": "0x34a0",
+      "import": "close@LIBC"
+    },
+    "other_open_like_imports": [
+      "opendir@LIBC"
+    ],
+    "previously_verified_format_literal": "/dev/subsys_%s",
+    "literal_xrefs": [
+      "0x2a38",
+      "0x2c3c"
+    ],
+    "direct_BL_in_text_count": 154
+  },
+  "interpretation": {
+    "format_and_open_in_same_bounded_code_region": true,
+    "formatted_device_path_passed_to_open_proven": false,
+    "open_path_is_subsys_modem_proven": false,
+    "pm_service_calls_with_modem_proven": false,
+    "first_modem_start_proven": false,
+    "smem_item134_before_modem_start_proven": false,
+    "android12l_vendor_revision_equivalent": false,
+    "phone_capabilities_tested": false
+  },
+  "next_offline_action": "Use pinned AArch64 instruction-level argument/dataflow tracking between the /dev/subsys_%s ADRP/ADD references, the anonymous routine at 0x2108, the __vsnprintf_chk call at 0x2188, and __open_2 at 0x21e0. Differentiate potential runtime path construction from provable buffer flow and from actual first-start execution.",
+  "safety": {
+    "phone_access": false,
+    "adb": false,
+    "vendor_execution": false,
+    "device_open": false,
+    "smem_read": false,
+    "smem_write": false,
+    "modem_start": false,
+    "flash": false,
+    "merge": false,
+    "upstream_submission": false
+  },
+  "hardware_tested": false
+}

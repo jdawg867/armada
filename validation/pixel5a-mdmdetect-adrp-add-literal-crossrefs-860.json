@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "step": 860,
+  "scope": "pinned_public_vendor_arm64_adrp_add_candidate_literal_cross_references_source_only",
+  "status": "REVIEW_REQUIRED",
+  "device": "Google Pixel 5a",
+  "codename": "barbet",
+  "ci": {
+    "run_id": 51500636378,
+    "job_id": 159158128290,
+    "conclusion": "success",
+    "inspection_step_conclusion": "success",
+    "script": "tests/pixel5a-mdmdetect-arm64-static-xref-860.py"
+  },
+  "source": {
+    "repository": "TheMuppets/proprietary_vendor_google_barbet",
+    "commit": "908d0c8a70a2e882ad8d30156daf5a633f32ac60",
+    "mdmdetect": {
+      "path": "proprietary/vendor/lib64/libmdmdetect.so",
+      "blob": "177f26d5f27dfdc214056e9b26809657dbef7286",
+      "bytes": 19456
+    },
+    "peripheral_client": {
+      "path": "proprietary/vendor/lib64/libperipheral_client.so",
+      "blob": "f7f89cfca6fc660150ff403bde3531885635b2d4",
+      "bytes": 81320
+    }
+  },
+  "observed": {
+    "literal": "/dev/subsys_%s",
+    "literal_source": "libmdmdetect.so",
+    "literal_section": ".rodata",
+    "literal_file_offset": "0xfcf",
+    "literal_virtual_address": "0xfcf",
+    "mdmdetect_candidate_adrp_add_references": [
+      {
+        "adrp_pc": "0x2a38",
+        "add_pc": "0x2a3c",
+        "target_va": "0xfcf",
+        "register": "x3",
+        "instruction_distance": 1
+      },
+      {
+        "adrp_pc": "0x2c3c",
+        "add_pc": "0x2c40",
+        "target_va": "0xfcf",
+        "register": "x3",
+        "instruction_distance": 1
+      }
+    ],
+    "peripheral_client_literal_occurrences": 0,
+    "peripheral_client_candidate_references": 0,
+    "git_blob_verified": true,
+    "arm64_static_scan_completed": true,
+    "open_invocation_from_candidate_proven": false,
+    "consumer_function_names_identified": false,
+    "first_modem_requester_identified": false,
+    "matching_android_12l_build_verified": false,
+    "smem_item134_before_first_boot_proven": false,
+    "phone_calls_sms_data_verified": false
+  },
+  "next_offline_action": "Read-only disassembly around 0x2a38 and 0x2c3c; identify containing symbols/functions and whether the constructed path actually flows into open-like call sites, without executing the vendor library.",
+  "limitations": [
+    "ADRP/ADD address-reference candidates are not execution traces.",
+    "The pinned public blob is from a later lineage-24.0 vendor revision; equivalence to the previously audited Android 12L image is not established.",
+    "A path string or formatting call does not prove /dev/subsys_modem was opened or first modem boot occurred."
+  ],
+  "safety": {
+    "phone_access": false,
+    "adb": false,
+    "vendor_binary_execution": false,
+    "device_open": false,
+    "smem_read": false,
+    "smem_write": false,
+    "modem_start": false,
+    "flash": false,
+    "merge": false,
+    "upstream_submission": false
+  },
+  "hardware_tested": false
+}

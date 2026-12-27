@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "step": 875,
+  "status": "REVIEW_REQUIRED",
+  "device": "Google Pixel 5a",
+  "codename": "barbet",
+  "scope": "verified public pinned pm-service bounded ARM64 x20 register assignment and candidate function boundaries around __open_2",
+  "source": {
+    "repository": "TheMuppets/proprietary_vendor_google_barbet",
+    "revision": "908d0c8a70a2e882ad8d30156daf5a633f32ac60",
+    "path": "proprietary/vendor/bin/pm-service",
+    "git_blob": "2bef07a3ab80a58b55156c9d6b419f62a92defc8"
+  },
+  "ci": {
+    "run_id": 51909084131,
+    "job_id": 160489956304,
+    "conclusion": "success",
+    "script": "tests/pixel5a-pm-service-x20-enclosing-function-875.py",
+    "workflow_commit": "ac9bcc6f1710eaad6c77f0c7d86109537d9a35f1"
+  },
+  "verified": {
+    "pinned_blob": true,
+    "named_elf_symbol_for_open_call": [],
+    "candidate_frame_prologues": [
+      "0xa550",
+      "0xa58c"
+    ],
+    "candidate_return_sites": [
+      "0xa4e8",
+      "0xab98"
+    ],
+    "candidate_x20_assignments": [
+      {
+        "site": "0xa42c",
+        "instruction": "ldr x20,[x8,#16]"
+      },
+      {
+        "site": "0xa5f0",
+        "instruction": "mov x20,x0"
+      },
+      {
+        "site": "0xabd4",
+        "instruction": "mov w20,w1",
+        "note": "lexically after open, likely another code sequence"
+      }
+    ],
+    "last_lexical_x20_assignment_before_open": {
+      "site": "0xa5f0",
+      "instruction": "mov x20,x0"
+    },
+    "open_path_load": {
+      "site": "0xab14",
+      "instruction": "ldr x0,[x20,#16]"
+    },
+    "open_import_call": {
+      "site": "0xab1c",
+      "target": "0xb8c0",
+      "import": "__open_2@LIBC"
+    },
+    "branch_preceding_load": {
+      "site": "0xab10",
+      "instruction": "unconditional B",
+      "destination": "0xab50",
+      "note": "must not infer unconditional fall-through from 0xab10 to 0xab14"
+    },
+    "field_reads_x20_plus16": [
+      "0xa7e8",
+      "0xaad0",
+      "0xab14"
+    ]
+  },
+  "limits": {
+    "function_boundaries_confirmed_by_symbol": false,
+    "actual_control_flow_path_from_0xa5f0_to_0xab14_proven": false,
+    "object_input_type_proven": false,
+    "pm_service_object_field_initialization_proven": false,
+    "dev_subsys_modem_pathname_proven": false,
+    "get_system_info_result_to_open_path_proven": false,
+    "first_modem_start_proven": false,
+    "smem_item134_order_proven": false,
+    "matching_android12l_vendor_revision_proven": false,
+    "live_calls_sms_data_verified": false
+  },
+  "next_step": "Step 876: map branch target and possible caller(s) of candidate function near 0xa58c; confirm x0 at routine entry and examine x20 use along reachable control-flow paths before __open_2, retaining bounds and control-flow uncertainty. Read-only GitHub; no phone, no flashing, no upstream.",
+  "safety": {
+    "phone_operations": 0,
+    "adb": false,
+    "modem_start": false,
+    "smem_read": false,
+    "smem_write": false,
+    "flashing": false,
+    "proprietary_code_execution": false,
+    "pr_merges": false,
+    "upstream_submission": false
+  }
+}

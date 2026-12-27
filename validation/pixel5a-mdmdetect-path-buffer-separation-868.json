@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "step": 868,
+  "status": "REVIEW_REQUIRED",
+  "scope": "verified pinned ARM64 stack-buffer setup and two distinct literal formatting families, not runtime first start",
+  "source": {
+    "repository": "TheMuppets/proprietary_vendor_google_barbet",
+    "commit": "908d0c8a70a2e882ad8d30156daf5a633f32ac60",
+    "path": "proprietary/vendor/lib64/libmdmdetect.so",
+    "git_blob": "177f26d5f27dfdc214056e9b26809657dbef7286"
+  },
+  "ci": {
+    "run_id": 51805996823,
+    "job_id": 160159846101,
+    "conclusion": "success",
+    "test_script": "tests/pixel5a-mdmdetect-arm64-path-buffer-context-868.py"
+  },
+  "observations": {
+    "peripheral_state_first": {
+      "format_call": "0x3158",
+      "formatter_x0_stack_expression": "sp+320 at 0x3144",
+      "open_helper_x0_stack_expression": "sp+320 at 0x315c",
+      "open_call": "0x316c",
+      "literal_observed": "/sys/bus/msm_subsys/devices",
+      "straight_line_stack_buffer_address_matches": true
+    },
+    "peripheral_state_second": {
+      "format_call": "0x31a4",
+      "formatter_x0_stack_expression": "sp+64 at 0x3198",
+      "open_helper_x0_stack_expression": "sp+64 at 0x31a8",
+      "open_call": "0x31b8",
+      "literals_observed": [
+        "%s/%s/state",
+        "/sys/bus/msm_subsys/devices"
+      ],
+      "straight_line_stack_buffer_address_matches": true
+    },
+    "esoc_details": {
+      "format_literal": "/dev/subsys_%s",
+      "literal_va": "0xfcf",
+      "literal_xref": "0x2a38-0x2a3c",
+      "formatter_call": "0x2a48",
+      "formatter_output_x0": "x20+68 at 0x2a34",
+      "direct_open_helper_call_in_bounded_window": false
+    },
+    "subsystem_info": {
+      "format_literal": "/dev/subsys_%s",
+      "literal_va": "0xfcf",
+      "literal_xref": "0x2c3c-0x2c40",
+      "formatter_call": "0x2c4c",
+      "formatter_output_x0": "x20+68 at 0x2c38",
+      "direct_open_helper_call_in_bounded_window": false
+    }
+  },
+  "limitations": {
+    "same_buffer_on_peripheral_state_straight_line_supported": true,
+    "control_flow_and_alias_analysis_exhaustive": false,
+    "sysfs_state_path_operation_supported_static_only": true,
+    "dev_subsys_formatted_buffer_passed_to_open_proven": false,
+    "pm_service_calls_with_modem_proven": false,
+    "actual_modem_start_proven": false,
+    "smem_item134_first_start_barrier_proven": false,
+    "android12l_vendor_matching_proven": false,
+    "voice_sms_mobile_data_tested": false
+  },
+  "next_step": "Step 869: trace consumers of x20+68 /dev/subsys_%s buffer after 0x2a48 and 0x2c4c and test for actual open-helper call edges, while keeping separate sysfs state-reading paths and preserving no-device policy.",
+  "safety": {
+    "adb": false,
+    "device_access": false,
+    "vendor_execution": false,
+    "modem_start": false,
+    "smem_read": false,
+    "smem_write": false,
+    "flash": false,
+    "merge": false,
+    "upstream_submission": false
+  },
+  "hardware_tested": false
+}

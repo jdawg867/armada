@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "step": 870,
+  "status": "REVIEW_REQUIRED",
+  "device": "Google Pixel 5a",
+  "codename": "barbet",
+  "scope": "source_only pinned public vendor ELF dynsym and relocation consumer boundary",
+  "source": {
+    "repository": "TheMuppets/proprietary_vendor_google_barbet",
+    "revision": "908d0c8a70a2e882ad8d30156daf5a633f32ac60",
+    "binaries": [
+      {
+        "label": "mdmdetect",
+        "path": "proprietary/vendor/lib64/libmdmdetect.so",
+        "blob": "177f26d5f27dfdc214056e9b26809657dbef7286",
+        "bytes": 19456
+      },
+      {
+        "label": "peripheral_client",
+        "path": "proprietary/vendor/lib64/libperipheral_client.so",
+        "blob": "f7f89cfca6fc660150ff403bde3531885635b2d4",
+        "bytes": 81320
+      },
+      {
+        "label": "pm_service",
+        "path": "proprietary/vendor/bin/pm-service",
+        "blob": "2bef07a3ab80a58b55156c9d6b419f62a92defc8",
+        "bytes": 58560
+      }
+    ]
+  },
+  "ci": {
+    "run_id": 51809751435,
+    "job_id": 160171814055,
+    "conclusion": "success",
+    "script": "tests/pixel5a-mdmdetect-vendor-consumer-boundary-870.py"
+  },
+  "observations": {
+    "mdmdetect": {
+      "exports": [
+        "get_esoc_details",
+        "get_subsystem_info",
+        "get_system_info",
+        "get_peripheral_state"
+      ],
+      "imports": [
+        "__open_2@LIBC"
+      ],
+      "jump_slot_references": [
+        "get_esoc_details",
+        "get_subsystem_info",
+        "get_system_info",
+        "__open_2@LIBC"
+      ]
+    },
+    "peripheral_client": {
+      "needed": "libmdmdetect.so",
+      "undefined_dynamic_symbol": "get_system_info",
+      "jump_slot_for_get_system_info": "0x129b8",
+      "has_direct_import_of_get_esoc_details_or_get_subsystem_info": false
+    },
+    "pm_service": {
+      "needed": [
+        "libmdmdetect.so",
+        "libperipheral_client.so"
+      ],
+      "undefined_dynamic_symbols": [
+        "get_system_info",
+        "__open_2@LIBC"
+      ],
+      "jump_slot_for_get_system_info": "0xd020",
+      "jump_slot_for_open2": "0xd100",
+      "direct_import_of_get_esoc_details_or_get_subsystem_info": false
+    }
+  },
+  "limitations": {
+    "static_linkage_and_symbols_verified": true,
+    "pm_service_calls_get_system_info_at_runtime_proven": false,
+    "pm_service_open2_pathname_proven": false,
+    "get_system_info_indirectly_calls_esoc_or_subsystem_info_proven": false,
+    "subsys_path_structure_consumed_proven": false,
+    "first_modem_start_proven": false,
+    "smem_item134_barrier_proven": false,
+    "android12l_matching_vendor_revision_proven": false,
+    "live_calls_sms_data_tested": false
+  },
+  "next_step": "Step 871: use verified pm-service and peripheral_client PLT callsites to inspect local dataflow between get_system_info return results and __open_2 pathname arguments. Separately map get_system_info's imports and internal calls. Continue with no device and no vendor execution.",
+  "safety": {
+    "device_access": false,
+    "adb": false,
+    "proprietary_execution": false,
+    "modem_start": false,
+    "smem_read": false,
+    "smem_write": false,
+    "flash": false,
+    "merge": false,
+    "upstream_submission": false
+  },
+  "hardware_tested": false
+}

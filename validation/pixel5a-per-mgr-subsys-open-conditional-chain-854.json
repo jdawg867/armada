@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "step": 854,
+  "scope": "pinned_android_init_to_kernel_ssr_open_path_conditional_provenance",
+  "device": "Google Pixel 5a",
+  "codename": "barbet",
+  "status": "REVIEW_REQUIRED",
+  "sources": {
+    "android": {
+      "repository": "LineageOS/android_device_google_redbull",
+      "commit": "9fdf5ccfc9dd1ca22ca4ea657e414cb35e95b770",
+      "init_path": "init.hardware.rc",
+      "init_blob": "ec3c3edf7e72fb394bde8e9dc669e4a07ced854b",
+      "ueventd_path": "ueventd.rc",
+      "ueventd_blob": "ee94e699cdacc2fb9e061d66e5281bde81a798a1"
+    },
+    "kernel": {
+      "repository": "LineageOS/android_kernel_google_redbull",
+      "commit": "929e7e2f3658867d51a1d423c7e000f5cf1d4043",
+      "path": "drivers/soc/qcom/subsystem_restart.c",
+      "blob": "e304cb58b65037237b2a231a52dadb3bccd618c7"
+    }
+  },
+  "observed_source_edges": [
+    {
+      "from": "persist.vendor.modem.esim.reset=done",
+      "to": "vendor.per_mgr",
+      "evidence": "init.hardware.rc:576-577",
+      "kind": "explicit_init_start"
+    },
+    {
+      "from": "persist.vendor.modem.esim.reset=noneed",
+      "to": "vendor.per_mgr",
+      "evidence": "init.hardware.rc:579-580",
+      "kind": "explicit_init_start"
+    },
+    {
+      "from": "sys.boot_completed=1",
+      "to": "vendor.per_mgr",
+      "evidence": "init.hardware.rc:583-584",
+      "kind": "explicit_init_start"
+    },
+    {
+      "from": "init.svc.vendor.per_mgr=running",
+      "to": "per_proxy",
+      "evidence": "init.hardware.rc:572-573",
+      "kind": "explicit_init_start"
+    },
+    {
+      "from": "subsys_device_open",
+      "to": "subsystem_get_with_fwname",
+      "evidence": "drivers/soc/qcom/subsystem_restart.c:subsys_device_open",
+      "kind": "kernel_function_call"
+    },
+    {
+      "from": "subsys_device_close",
+      "to": "subsystem_put",
+      "evidence": "drivers/soc/qcom/subsystem_restart.c:subsys_device_close",
+      "kind": "kernel_function_call"
+    }
+  ],
+  "conditional_path": {
+    "start_service": "vendor.per_mgr",
+    "binary": "/vendor/bin/pm-service",
+    "candidate_device": "/dev/subsys_modem",
+    "kernel_open_handler": "subsys_device_open",
+    "kernel_get_call": "subsystem_get_with_fwname",
+    "kernel_release_handler": "subsys_device_close",
+    "kernel_put_call": "subsystem_put",
+    "permission_evidence": "validation/pixel5a-peripheral-manager-init-identity-audit.json",
+    "kernel_open_is_potential_start": true,
+    "proprietary_binary_open_proven": false,
+    "proprietary_first_start_caller_identified": false,
+    "device_access_proven": false,
+    "real_modem_started": false,
+    "SMEM_item134_ready_before_first_start_proven": false
+  },
+  "unverified_edges": [
+    {
+      "from": "pm-service",
+      "to": "/dev/subsys_modem",
+      "reason": "proprietary binary open and runtime call trace not inspected"
+    },
+    {
+      "from": "modemsmem_probe_completed",
+      "to": "first_modem_start",
+      "reason": "no cross-subsystem ordering barrier or runtime trace established"
+    },
+    {
+      "from": "SMEM_item134_published",
+      "to": "MPSS_item134_consumer_ack",
+      "reason": "vendor memory ownership/visibility and consumer acknowledgement not established"
+    }
+  ],
+  "next_offline_requirements": [
+    "Identify authoritative legally available matching vendor pm-service binary or implementation for offline static analysis; do not request phone access.",
+    "Compare any discovered binary/source to the pinned Android vendor software revision before attributing its call path to Pixel 5a.",
+    "Investigate all potential first subsystem_get requesters, not just peripheral manager, and verify SMEM publication and restart contracts before proposing activation."
+  ],
+  "safety": {
+    "adb": false,
+    "phone_access": false,
+    "device_open": false,
+    "smem_read": false,
+    "smem_write": false,
+    "modem_start": false,
+    "flash": false,
+    "release": false,
+    "merge": false
+  },
+  "hardware_tested": false
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "step": 892,
+  "status": "REVIEW_REQUIRED",
+  "checkpoint_ci_status": "PASS",
+  "scope": "Offline local artifact identity verifier, tested exclusively with synthetic ELF and unsafe-input fixtures.",
+  "files": [
+    {
+      "path": "validation/pixel5a-offline-artifact-reference-892.json",
+      "git_blob_sha1": "c6af0592de5c823d94664ed4af26951cac16d25a",
+      "commit": "c5cc04144ab250d3bba7687dcc16104b117fa11a"
+    },
+    {
+      "path": "tools/pixel5a-offline-artifact-identity-892.py",
+      "git_blob_sha1": "cdd1c2b4497e34a61da3e49012143a79b7b75a2d",
+      "commit": "117d989d37b262e48cac5350ec8a4cbbe5a09bc4"
+    },
+    {
+      "path": "tests/pixel5a-offline-artifact-identity-892-test.py",
+      "git_blob_sha1": "94b1b88faffc597ef7bc0be18373907fbcd9854f",
+      "commit": "f299f21913998739974b46465220d66753521720"
+    }
+  ],
+  "ci": {
+    "workflow_commit": "6d29f923a2f20c4195bd3ffbeb315f4651a85cf4",
+    "run_id": 52074542909,
+    "job_id": 161018442809,
+    "conclusion": "success",
+    "passed_steps": 111,
+    "total_steps": 111
+  },
+  "verified": {
+    "first_modem_start_proven": false,
+    "installed_vendor_equivalence_proven": false,
+    "network_requests_by_verifier": 0,
+    "phone_operations": 0,
+    "phone_ready": false,
+    "real_artifacts_read": 0,
+    "reference_artifacts": 3,
+    "step": 892,
+    "synthetic_fixtures_only": true,
+    "tests_passed": 25,
+    "tests_run": 25,
+    "upload_performed": false,
+    "vendor_execution": false
+  },
+  "interpretation": [
+    "All 25 synthetic fixture tests passed, and all 111 workflow steps passed. The three implementation files were independently read back at the tested commit and their blob IDs match.",
+    "The verifier compares fixed allowlisted local regular files against pinned reference metadata, calculates local SHA-256 and GNU build ID, rejects unsafe paths/special files and detects selected read-time changes. No real firmware inputs were read by the verifier during Step 892 testing.",
+    "The reference Git blob SHA-1 and size are pinned from previous source evidence. SHA-256 and build ID reference values remain unpopulated. Local observations alone do not establish installed vendor equivalence."
+  ],
+  "limitations": [
+    "Linux O_PATH and a working /proc/self/fd are required. The caller must supply an authorized already-extracted offline directory and ensure it is not an untrusted or device-mounted filesystem.",
+    "Synthetic coverage is not proof of compatibility with every real vendor ELF or every filesystem condition, nor proof of installed firmware identity.",
+    "All runtime and phone gates remain closed."
+  ],
+  "next_step": "Step 893: independently derive SHA-256 and GNU ELF build IDs from the three pinned publicly accessible reference artifacts using read-only CI static parsing, cross-check against an independent ELF note reader, then add separately verified metadata for reference comparison. No private artifact acquisition, device access or vendor execution.",
+  "safety": {
+    "phone_operations": 0,
+    "adb": false,
+    "device_access": false,
+    "smem_read": false,
+    "smem_write": false,
+    "modem_activation": false,
+    "vendor_execution": false,
+    "flashing": false,
+    "merge": false,
+    "upstream_submission": false,
+    "private_vendor_upload": false,
+    "installed_vendor_equivalence_proven": false
+  }
+}

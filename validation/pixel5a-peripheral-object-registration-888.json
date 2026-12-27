@@ -1,0 +1,3613 @@
+{
+  "schema_version": 1,
+  "step": 888,
+  "status": "REVIEW_REQUIRED",
+  "checkpoint_ci_status": "PASS",
+  "scope": "Pinned public pm-service static object construction, bounded object-relative field initialization, list-node registration and connect/ack lookup layout. Decoded fields only.",
+  "source": {
+    "repository": "TheMuppets/proprietary_vendor_google_barbet",
+    "revision": "908d0c8a70a2e882ad8d30156daf5a633f32ac60",
+    "pm_service": {
+      "blob_sha1": "2bef07a3ab80a58b55156c9d6b419f62a92defc8",
+      "bytes": 58560,
+      "path": "proprietary/vendor/bin/pm-service"
+    },
+    "visibility": "public"
+  },
+  "ci": {
+    "test_commit": "cf3151f9dcb865f77d5cac5448e32bcd796dab06",
+    "workflow_commit": "725927eb6c8bb2d5bd14906bbde5363d98db405f",
+    "run_id": 52049174885,
+    "job_id": 160935891245,
+    "conclusion": "success",
+    "passed_steps": 107,
+    "total_steps": 107,
+    "script": "tests/pixel5a-peripheral-object-registration-888.py"
+  },
+  "verified": {
+    "allocation_candidate": {
+      "argument0_trace": {
+        "assumed_callee_saved_calls": [],
+        "call_clobber_sites": [],
+        "entry_candidate": false,
+        "exhaustive_dataflow_proven": false,
+        "register": 0,
+        "unclassified_count": 0,
+        "upstream_candidates": [],
+        "use": "0x6e18",
+        "writers": [
+          {
+            "dest": 0,
+            "imm": 360,
+            "op": "MOVE_WIDE",
+            "opc": 2,
+            "pc": "0x6e14",
+            "shift": 0,
+            "writes": [
+              0
+            ]
+          }
+        ]
+      },
+      "import_symbol": "_Znwm",
+      "op": "BL",
+      "pc": "0x6e18",
+      "target": "0xb410",
+      "writes": []
+    },
+    "allocation_to_object": {
+      "anchors": [
+        {
+          "base": 25,
+          "dest": 27,
+          "imm": 68,
+          "op": "ADD_IMM",
+          "pc": "0x6e1c",
+          "setflags": false,
+          "width": 64,
+          "writes": [
+            27
+          ]
+        },
+        {
+          "dest": 25,
+          "op": "ADRP",
+          "page": "0xe000",
+          "pc": "0x6e20",
+          "writes": [
+            25
+          ]
+        },
+        {
+          "base": 25,
+          "dest": 25,
+          "imm": 272,
+          "op": "ADD_IMM",
+          "pc": "0x6e24",
+          "setflags": false,
+          "width": 64,
+          "writes": [
+            25
+          ]
+        },
+        {
+          "dest": 20,
+          "op": "MOV_X",
+          "pc": "0x6e28",
+          "source": 0,
+          "writes": [
+            20
+          ]
+        }
+      ],
+      "local_return_value_trace": {
+        "assumed_callee_saved_calls": [],
+        "call_clobber_sites": [
+          "0x6e18"
+        ],
+        "entry_candidate": false,
+        "exhaustive_dataflow_proven": false,
+        "register": 0,
+        "unclassified_count": 0,
+        "upstream_candidates": [],
+        "use": "0x6e28",
+        "writers": []
+      }
+    },
+    "blob_verified": true,
+    "connect_ack_lookup_candidates": [
+      {
+        "entry": "0x6808",
+        "inner_head": {
+          "base": 20,
+          "offset": 72,
+          "op": "LDR",
+          "pc": "0x6874",
+          "register": 10,
+          "width": 8,
+          "writes": [
+            10
+          ]
+        },
+        "inner_payload": {
+          "base": 10,
+          "offset": 16,
+          "op": "LDR",
+          "pc": "0x6884",
+          "register": 11,
+          "width": 8,
+          "writes": [
+            11
+          ]
+        },
+        "inner_sentinel": {
+          "base": 20,
+          "dest": 24,
+          "imm": 64,
+          "op": "ADD_IMM",
+          "pc": "0x6878",
+          "setflags": false,
+          "width": 64,
+          "writes": [
+            24
+          ]
+        },
+        "outer_advance": {
+          "base": 8,
+          "offset": 8,
+          "op": "LDR",
+          "pc": "0x6864",
+          "register": 8,
+          "width": 8,
+          "writes": [
+            8
+          ]
+        },
+        "outer_head": {
+          "base": 0,
+          "offset": 40,
+          "op": "LDR",
+          "pc": "0x6834",
+          "register": 8,
+          "width": 8,
+          "writes": [
+            8
+          ]
+        },
+        "outer_node_trace": {
+          "assumed_callee_saved_calls": [],
+          "call_clobber_sites": [],
+          "entry_candidate": false,
+          "exhaustive_dataflow_proven": false,
+          "register": 8,
+          "unclassified_count": 0,
+          "upstream_candidates": [
+            {
+              "sources": [
+                {
+                  "assumed_callee_saved_calls": [],
+                  "call_clobber_sites": [],
+                  "entry_candidate": true,
+                  "exhaustive_dataflow_proven": false,
+                  "register": 0,
+                  "unclassified_count": 1,
+                  "upstream_candidates": [],
+                  "use": "0x6834",
+                  "writers": []
+                }
+              ],
+              "writer": "0x6834"
+            },
+            {
+              "sources": [
+                {
+                  "assumed_callee_saved_calls": [],
+                  "call_clobber_sites": [],
+                  "entry_candidate": false,
+                  "exhaustive_dataflow_proven": false,
+                  "register": 8,
+                  "unclassified_count": 0,
+                  "upstream_candidates": [
+                    {
+                      "sources": [
+                        {
+                          "assumed_callee_saved_calls": [],
+                          "call_clobber_sites": [],
+                          "entry_candidate": true,
+                          "exhaustive_dataflow_proven": false,
+                          "register": 0,
+                          "unclassified_count": 1,
+                          "use": "0x6834",
+                          "writers": []
+                        }
+                      ],
+                      "writer": "0x6834"
+                    },
+                    {
+                      "sources": [
+                        {
+                          "cycle": true,
+                          "register": 8,
+                          "use": "0x6864"
+                        }
+                      ],
+                      "writer": "0x6864"
+                    }
+                  ],
+                  "use": "0x6864",
+                  "writers": [
+                    {
+                      "base": 0,
+                      "offset": 40,
+                      "op": "LDR",
+                      "pc": "0x6834",
+                      "register": 8,
+                      "width": 8,
+                      "writes": [
+                        8
+                      ]
+                    },
+                    {
+                      "base": 8,
+                      "offset": 8,
+                      "op": "LDR",
+                      "pc": "0x6864",
+                      "register": 8,
+                      "width": 8,
+                      "writes": [
+                        8
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "writer": "0x6864"
+            }
+          ],
+          "use": "0x6870",
+          "writers": [
+            {
+              "base": 0,
+              "offset": 40,
+              "op": "LDR",
+              "pc": "0x6834",
+              "register": 8,
+              "width": 8,
+              "writes": [
+                8
+              ]
+            },
+            {
+              "base": 8,
+              "offset": 8,
+              "op": "LDR",
+              "pc": "0x6864",
+              "register": 8,
+              "width": 8,
+              "writes": [
+                8
+              ]
+            }
+          ]
+        },
+        "outer_payload": {
+          "base": 8,
+          "offset": 16,
+          "op": "LDR",
+          "pc": "0x6870",
+          "register": 20,
+          "width": 8,
+          "writes": [
+            20
+          ]
+        },
+        "outer_sentinel": {
+          "base": 0,
+          "dest": 9,
+          "imm": 32,
+          "op": "ADD_IMM",
+          "pc": "0x6828",
+          "setflags": false,
+          "width": 64,
+          "writes": [
+            9
+          ]
+        }
+      },
+      {
+        "entry": "0x6b88",
+        "inner_head": {
+          "base": 0,
+          "offset": 72,
+          "op": "LDR",
+          "pc": "0x6bd8",
+          "register": 10,
+          "width": 8,
+          "writes": [
+            10
+          ]
+        },
+        "inner_payload": {
+          "base": 10,
+          "offset": 16,
+          "op": "LDR",
+          "pc": "0x6be8",
+          "register": 12,
+          "width": 8,
+          "writes": [
+            12
+          ]
+        },
+        "inner_sentinel": {
+          "base": 0,
+          "dest": 11,
+          "imm": 64,
+          "op": "ADD_IMM",
+          "pc": "0x6bdc",
+          "setflags": false,
+          "width": 64,
+          "writes": [
+            11
+          ]
+        },
+        "outer_advance": {
+          "base": 8,
+          "offset": 8,
+          "op": "LDR",
+          "pc": "0x6bc8",
+          "register": 8,
+          "width": 8,
+          "writes": [
+            8
+          ]
+        },
+        "outer_head": {
+          "base": 0,
+          "offset": 40,
+          "op": "LDR",
+          "pc": "0x6b90",
+          "register": 8,
+          "width": 8,
+          "writes": [
+            8
+          ]
+        },
+        "outer_node_trace": {
+          "assumed_callee_saved_calls": [],
+          "call_clobber_sites": [],
+          "entry_candidate": false,
+          "exhaustive_dataflow_proven": false,
+          "register": 8,
+          "unclassified_count": 0,
+          "upstream_candidates": [
+            {
+              "sources": [
+                {
+                  "assumed_callee_saved_calls": [],
+                  "call_clobber_sites": [],
+                  "entry_candidate": true,
+                  "exhaustive_dataflow_proven": false,
+                  "register": 0,
+                  "unclassified_count": 0,
+                  "upstream_candidates": [],
+                  "use": "0x6b90",
+                  "writers": []
+                }
+              ],
+              "writer": "0x6b90"
+            },
+            {
+              "sources": [
+                {
+                  "assumed_callee_saved_calls": [],
+                  "call_clobber_sites": [],
+                  "entry_candidate": false,
+                  "exhaustive_dataflow_proven": false,
+                  "register": 8,
+                  "unclassified_count": 0,
+                  "upstream_candidates": [
+                    {
+                      "sources": [
+                        {
+                          "assumed_callee_saved_calls": [],
+                          "call_clobber_sites": [],
+                          "entry_candidate": true,
+                          "exhaustive_dataflow_proven": false,
+                          "register": 0,
+                          "unclassified_count": 0,
+                          "use": "0x6b90",
+                          "writers": []
+                        }
+                      ],
+                      "writer": "0x6b90"
+                    },
+                    {
+                      "sources": [
+                        {
+                          "cycle": true,
+                          "register": 8,
+                          "use": "0x6bc8"
+                        }
+                      ],
+                      "writer": "0x6bc8"
+                    }
+                  ],
+                  "use": "0x6bc8",
+                  "writers": [
+                    {
+                      "base": 0,
+                      "offset": 40,
+                      "op": "LDR",
+                      "pc": "0x6b90",
+                      "register": 8,
+                      "width": 8,
+                      "writes": [
+                        8
+                      ]
+                    },
+                    {
+                      "base": 8,
+                      "offset": 8,
+                      "op": "LDR",
+                      "pc": "0x6bc8",
+                      "register": 8,
+                      "width": 8,
+                      "writes": [
+                        8
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "writer": "0x6bc8"
+            }
+          ],
+          "use": "0x6bd4",
+          "writers": [
+            {
+              "base": 0,
+              "offset": 40,
+              "op": "LDR",
+              "pc": "0x6b90",
+              "register": 8,
+              "width": 8,
+              "writes": [
+                8
+              ]
+            },
+            {
+              "base": 8,
+              "offset": 8,
+              "op": "LDR",
+              "pc": "0x6bc8",
+              "register": 8,
+              "width": 8,
+              "writes": [
+                8
+              ]
+            }
+          ]
+        },
+        "outer_payload": {
+          "base": 8,
+          "offset": 16,
+          "op": "LDR",
+          "pc": "0x6bd4",
+          "register": 0,
+          "width": 8,
+          "writes": [
+            0
+          ]
+        },
+        "outer_sentinel": {
+          "base": 0,
+          "dest": 9,
+          "imm": 32,
+          "op": "ADD_IMM",
+          "pc": "0x6b94",
+          "setflags": false,
+          "width": 64,
+          "writes": [
+            9
+          ]
+        }
+      }
+    ],
+    "creator_direct_callers": [
+      {
+        "argument_traces": {
+          "0": {
+            "assumed_callee_saved_calls": [],
+            "call_clobber_sites": [],
+            "entry_candidate": false,
+            "exhaustive_dataflow_proven": false,
+            "register": 0,
+            "unclassified_count": 0,
+            "upstream_candidates": [
+              {
+                "sources": [
+                  {
+                    "assumed_callee_saved_calls": [
+                      "0x7ecc",
+                      "0x7ee0",
+                      "0x7ef0",
+                      "0x7f3c",
+                      "0x7f44",
+                      "0x80fc",
+                      "0x8118",
+                      "0x812c",
+                      "0x8140",
+                      "0x8154",
+                      "0x8168",
+                      "0x817c",
+                      "0x8190",
+                      "0x81a4",
+                      "0x81bc",
+                      "0x81d0",
+                      "0x81ec",
+                      "0x8200",
+                      "0x8258",
+                      "0x8280",
+                      "0x829c",
+                      "0x82cc"
+                    ],
+                    "call_clobber_sites": [],
+                    "entry_candidate": false,
+                    "exhaustive_dataflow_proven": false,
+                    "register": 19,
+                    "unclassified_count": 3,
+                    "upstream_candidates": [
+                      {
+                        "sources": [
+                          {
+                            "assumed_callee_saved_calls": [],
+                            "call_clobber_sites": [
+                              "0x7ec0"
+                            ],
+                            "entry_candidate": false,
+                            "exhaustive_dataflow_proven": false,
+                            "register": 0,
+                            "unclassified_count": 0,
+                            "use": "0x7ec4",
+                            "writers": []
+                          }
+                        ],
+                        "writer": "0x7ec4"
+                      }
+                    ],
+                    "use": "0x826c",
+                    "writers": [
+                      {
+                        "dest": 19,
+                        "op": "MOV_X",
+                        "pc": "0x7ec4",
+                        "source": 0,
+                        "writes": [
+                          19
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "writer": "0x826c"
+              }
+            ],
+            "use": "0x8280",
+            "writers": [
+              {
+                "dest": 0,
+                "op": "MOV_X",
+                "pc": "0x826c",
+                "source": 19,
+                "writes": [
+                  0
+                ]
+              }
+            ]
+          },
+          "1": {
+            "assumed_callee_saved_calls": [],
+            "call_clobber_sites": [],
+            "entry_candidate": false,
+            "exhaustive_dataflow_proven": false,
+            "register": 1,
+            "unclassified_count": 0,
+            "upstream_candidates": [
+              {
+                "sources": [
+                  {
+                    "assumed_callee_saved_calls": [
+                      "0x80fc",
+                      "0x8118",
+                      "0x812c",
+                      "0x8140",
+                      "0x8154",
+                      "0x8168",
+                      "0x817c",
+                      "0x8190",
+                      "0x81a4",
+                      "0x81bc",
+                      "0x81d0",
+                      "0x81ec",
+                      "0x8200",
+                      "0x8258",
+                      "0x82cc"
+                    ],
+                    "call_clobber_sites": [],
+                    "entry_candidate": false,
+                    "exhaustive_dataflow_proven": false,
+                    "register": 23,
+                    "unclassified_count": 1,
+                    "upstream_candidates": [
+                      {
+                        "sources": [
+                          {
+                            "assumed_callee_saved_calls": [],
+                            "call_clobber_sites": [],
+                            "entry_candidate": false,
+                            "exhaustive_dataflow_proven": false,
+                            "register": 8,
+                            "unclassified_count": 0,
+                            "use": "0x80c4",
+                            "writers": [
+                              {
+                                "base": 31,
+                                "dest": 8,
+                                "imm": 160,
+                                "op": "ADD_IMM",
+                                "pc": "0x80b0",
+                                "setflags": false,
+                                "width": 64,
+                                "writes": [
+                                  8
+                                ]
+                              }
+                            ]
+                          }
+                        ],
+                        "writer": "0x80c4"
+                      },
+                      {
+                        "sources": [
+                          {
+                            "assumed_callee_saved_calls": [
+                              "0x80fc",
+                              "0x8118",
+                              "0x812c",
+                              "0x8140",
+                              "0x8154",
+                              "0x8168",
+                              "0x817c",
+                              "0x8190",
+                              "0x81a4",
+                              "0x81bc",
+                              "0x81d0",
+                              "0x81ec",
+                              "0x8200",
+                              "0x8258",
+                              "0x8280",
+                              "0x829c",
+                              "0x82cc"
+                            ],
+                            "call_clobber_sites": [],
+                            "entry_candidate": false,
+                            "exhaustive_dataflow_proven": false,
+                            "register": 23,
+                            "unclassified_count": 1,
+                            "use": "0x80e0",
+                            "writers": [
+                              {
+                                "base": 8,
+                                "dest": 23,
+                                "imm": 8,
+                                "op": "ADD_IMM",
+                                "pc": "0x80c4",
+                                "setflags": false,
+                                "width": 64,
+                                "writes": [
+                                  23
+                                ]
+                              },
+                              {
+                                "base": 23,
+                                "dest": 23,
+                                "imm": 900,
+                                "op": "ADD_IMM",
+                                "pc": "0x80e0",
+                                "setflags": false,
+                                "width": 64,
+                                "writes": [
+                                  23
+                                ]
+                              }
+                            ]
+                          }
+                        ],
+                        "writer": "0x80e0"
+                      }
+                    ],
+                    "use": "0x8270",
+                    "writers": [
+                      {
+                        "base": 8,
+                        "dest": 23,
+                        "imm": 8,
+                        "op": "ADD_IMM",
+                        "pc": "0x80c4",
+                        "setflags": false,
+                        "width": 64,
+                        "writes": [
+                          23
+                        ]
+                      },
+                      {
+                        "base": 23,
+                        "dest": 23,
+                        "imm": 900,
+                        "op": "ADD_IMM",
+                        "pc": "0x80e0",
+                        "setflags": false,
+                        "width": 64,
+                        "writes": [
+                          23
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "writer": "0x8270"
+              }
+            ],
+            "use": "0x8280",
+            "writers": [
+              {
+                "dest": 1,
+                "op": "MOV_X",
+                "pc": "0x8270",
+                "source": 23,
+                "writes": [
+                  1
+                ]
+              }
+            ]
+          },
+          "2": {
+            "assumed_callee_saved_calls": [],
+            "call_clobber_sites": [],
+            "entry_candidate": false,
+            "exhaustive_dataflow_proven": false,
+            "register": 2,
+            "unclassified_count": 0,
+            "upstream_candidates": [
+              {
+                "sources": [
+                  {
+                    "assumed_callee_saved_calls": [
+                      "0x80fc",
+                      "0x8118",
+                      "0x812c",
+                      "0x8140",
+                      "0x8154",
+                      "0x8168",
+                      "0x817c",
+                      "0x8190",
+                      "0x81a4",
+                      "0x81bc",
+                      "0x81d0",
+                      "0x81ec",
+                      "0x8200",
+                      "0x8258",
+                      "0x8280",
+                      "0x829c",
+                      "0x82cc"
+                    ],
+                    "call_clobber_sites": [],
+                    "entry_candidate": false,
+                    "exhaustive_dataflow_proven": false,
+                    "register": 25,
+                    "unclassified_count": 0,
+                    "upstream_candidates": [
+                      {
+                        "sources": [
+                          {
+                            "assumed_callee_saved_calls": [
+                              "0x7e58",
+                              "0x7e98",
+                              "0x7eb4",
+                              "0x7ec0",
+                              "0x7ecc",
+                              "0x7ee0",
+                              "0x7ef0",
+                              "0x7f3c",
+                              "0x7f44"
+                            ],
+                            "call_clobber_sites": [],
+                            "entry_candidate": false,
+                            "exhaustive_dataflow_proven": false,
+                            "register": 27,
+                            "unclassified_count": 2,
+                            "use": "0x80c8",
+                            "writers": [
+                              {
+                                "dest": 27,
+                                "imm": 500,
+                                "op": "MOVE_WIDE",
+                                "opc": 2,
+                                "pc": "0x7e34",
+                                "shift": 0,
+                                "writes": [
+                                  27
+                                ]
+                              },
+                              {
+                                "dest": 27,
+                                "op": "MOV_X",
+                                "pc": "0x7e88",
+                                "source": 0,
+                                "writes": [
+                                  27
+                                ]
+                              }
+                            ]
+                          }
+                        ],
+                        "writer": "0x80c8"
+                      },
+                      {
+                        "sources": [
+                          {
+                            "assumed_callee_saved_calls": [],
+                            "call_clobber_sites": [],
+                            "entry_candidate": false,
+                            "exhaustive_dataflow_proven": false,
+                            "register": 9,
+                            "unclassified_count": 0,
+                            "use": "0x8230",
+                            "writers": [
+                              {
+                                "base": 8,
+                                "mode": "offset",
+                                "offset": 124,
+                                "op": "LDP",
+                                "pc": "0x8228",
+                                "registers": [
+                                  9,
+                                  8
+                                ],
+                                "width": 4,
+                                "writes": [
+                                  8,
+                                  9
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "assumed_callee_saved_calls": [
+                              "0x80fc",
+                              "0x8118",
+                              "0x812c",
+                              "0x8140",
+                              "0x8154",
+                              "0x8168",
+                              "0x817c",
+                              "0x8190",
+                              "0x81a4",
+                              "0x81bc",
+                              "0x81d0",
+                              "0x81ec",
+                              "0x8200",
+                              "0x8258",
+                              "0x8280",
+                              "0x829c",
+                              "0x82cc"
+                            ],
+                            "call_clobber_sites": [],
+                            "entry_candidate": false,
+                            "exhaustive_dataflow_proven": false,
+                            "register": 25,
+                            "unclassified_count": 1,
+                            "use": "0x8230",
+                            "writers": [
+                              {
+                                "dest": 25,
+                                "op": "MOV_W",
+                                "pc": "0x80c8",
+                                "source": 27,
+                                "writes": [
+                                  25
+                                ]
+                              },
+                              {
+                                "base": 9,
+                                "dest": 25,
+                                "op": "CONDITIONAL_SELECT",
+                                "pc": "0x8230",
+                                "source": 25,
+                                "writes": [
+                                  25
+                                ]
+                              }
+                            ]
+                          }
+                        ],
+                        "writer": "0x8230"
+                      }
+                    ],
+                    "use": "0x8274",
+                    "writers": [
+                      {
+                        "dest": 25,
+                        "op": "MOV_W",
+                        "pc": "0x80c8",
+                        "source": 27,
+                        "writes": [
+                          25
+                        ]
+                      },
+                      {
+                        "base": 9,
+                        "dest": 25,
+                        "op": "CONDITIONAL_SELECT",
+                        "pc": "0x8230",
+                        "source": 25,
+                        "writes": [
+                          25
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "writer": "0x8274"
+              }
+            ],
+            "use": "0x8280",
+            "writers": [
+              {
+                "dest": 2,
+                "op": "MOV_W",
+                "pc": "0x8274",
+                "source": 25,
+                "writes": [
+                  2
+                ]
+              }
+            ]
+          }
+        },
+        "kind": "BL",
+        "owner_fdes": [
+          "0x7dbc"
+        ],
+        "site": "0x8280"
+      },
+      {
+        "argument_traces": {
+          "0": {
+            "assumed_callee_saved_calls": [],
+            "call_clobber_sites": [],
+            "entry_candidate": false,
+            "exhaustive_dataflow_proven": false,
+            "register": 0,
+            "unclassified_count": 0,
+            "upstream_candidates": [
+              {
+                "sources": [
+                  {
+                    "assumed_callee_saved_calls": [
+                      "0x7ecc",
+                      "0x7ee0",
+                      "0x7ef0",
+                      "0x7f3c",
+                      "0x7f44",
+                      "0x80fc",
+                      "0x8118",
+                      "0x812c",
+                      "0x8140",
+                      "0x8154",
+                      "0x8168",
+                      "0x817c",
+                      "0x8190",
+                      "0x81a4",
+                      "0x81bc",
+                      "0x81d0",
+                      "0x81ec",
+                      "0x8200",
+                      "0x8258",
+                      "0x8280",
+                      "0x829c",
+                      "0x82cc",
+                      "0x8330",
+                      "0x8348",
+                      "0x835c",
+                      "0x8370",
+                      "0x8384",
+                      "0x8398",
+                      "0x83ac",
+                      "0x83c0",
+                      "0x83d4",
+                      "0x83e8",
+                      "0x83fc",
+                      "0x8418",
+                      "0x842c",
+                      "0x8498",
+                      "0x84c0",
+                      "0x84dc",
+                      "0x84f4"
+                    ],
+                    "call_clobber_sites": [],
+                    "entry_candidate": false,
+                    "exhaustive_dataflow_proven": false,
+                    "register": 19,
+                    "unclassified_count": 4,
+                    "upstream_candidates": [
+                      {
+                        "sources": [
+                          {
+                            "assumed_callee_saved_calls": [],
+                            "call_clobber_sites": [
+                              "0x7ec0"
+                            ],
+                            "entry_candidate": false,
+                            "exhaustive_dataflow_proven": false,
+                            "register": 0,
+                            "unclassified_count": 0,
+                            "use": "0x7ec4",
+                            "writers": []
+                          }
+                        ],
+                        "writer": "0x7ec4"
+                      }
+                    ],
+                    "use": "0x84ac",
+                    "writers": [
+                      {
+                        "dest": 19,
+                        "op": "MOV_X",
+                        "pc": "0x7ec4",
+                        "source": 0,
+                        "writes": [
+                          19
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "writer": "0x84ac"
+              }
+            ],
+            "use": "0x84c0",
+            "writers": [
+              {
+                "dest": 0,
+                "op": "MOV_X",
+                "pc": "0x84ac",
+                "source": 19,
+                "writes": [
+                  0
+                ]
+              }
+            ]
+          },
+          "1": {
+            "assumed_callee_saved_calls": [],
+            "call_clobber_sites": [],
+            "entry_candidate": false,
+            "exhaustive_dataflow_proven": false,
+            "register": 1,
+            "unclassified_count": 0,
+            "upstream_candidates": [
+              {
+                "sources": [
+                  {
+                    "assumed_callee_saved_calls": [
+                      "0x8330",
+                      "0x8348",
+                      "0x835c",
+                      "0x8370",
+                      "0x8384",
+                      "0x8398",
+                      "0x83ac",
+                      "0x83c0",
+                      "0x83d4",
+                      "0x83e8",
+                      "0x83fc",
+                      "0x8418",
+                      "0x842c",
+                      "0x8498",
+                      "0x84f4"
+                    ],
+                    "call_clobber_sites": [],
+                    "entry_candidate": false,
+                    "exhaustive_dataflow_proven": false,
+                    "register": 23,
+                    "unclassified_count": 1,
+                    "upstream_candidates": [
+                      {
+                        "sources": [
+                          {
+                            "assumed_callee_saved_calls": [],
+                            "call_clobber_sites": [],
+                            "entry_candidate": false,
+                            "exhaustive_dataflow_proven": false,
+                            "register": 8,
+                            "unclassified_count": 0,
+                            "use": "0x8300",
+                            "writers": [
+                              {
+                                "base": 31,
+                                "dest": 8,
+                                "imm": 160,
+                                "op": "ADD_IMM",
+                                "pc": "0x82e8",
+                                "setflags": false,
+                                "width": 64,
+                                "writes": [
+                                  8
+                                ]
+                              }
+                            ]
+                          }
+                        ],
+                        "writer": "0x8300"
+                      },
+                      {
+                        "sources": [
+                          {
+                            "assumed_callee_saved_calls": [
+                              "0x8330",
+                              "0x8348",
+                              "0x835c",
+                              "0x8370",
+                              "0x8384",
+                              "0x8398",
+                              "0x83ac",
+                              "0x83c0",
+                              "0x83d4",
+                              "0x83e8",
+                              "0x83fc",
+                              "0x8418",
+                              "0x842c",
+                              "0x8498",
+                              "0x84c0",
+                              "0x84dc",
+                              "0x84f4"
+                            ],
+                            "call_clobber_sites": [],
+                            "entry_candidate": false,
+                            "exhaustive_dataflow_proven": false,
+                            "register": 23,
+                            "unclassified_count": 1,
+                            "use": "0x8314",
+                            "writers": [
+                              {
+                                "base": 8,
+                                "dest": 23,
+                                "imm": 3608,
+                                "op": "ADD_IMM",
+                                "pc": "0x8300",
+                                "setflags": false,
+                                "width": 64,
+                                "writes": [
+                                  23
+                                ]
+                              },
+                              {
+                                "base": 23,
+                                "dest": 23,
+                                "imm": 900,
+                                "op": "ADD_IMM",
+                                "pc": "0x8314",
+                                "setflags": false,
+                                "width": 64,
+                                "writes": [
+                                  23
+                                ]
+                              }
+                            ]
+                          }
+                        ],
+                        "writer": "0x8314"
+                      }
+                    ],
+                    "use": "0x84b0",
+                    "writers": [
+                      {
+                        "base": 8,
+                        "dest": 23,
+                        "imm": 3608,
+                        "op": "ADD_IMM",
+                        "pc": "0x8300",
+                        "setflags": false,
+                        "width": 64,
+                        "writes": [
+                          23
+                        ]
+                      },
+                      {
+                        "base": 23,
+                        "dest": 23,
+                        "imm": 900,
+                        "op": "ADD_IMM",
+                        "pc": "0x8314",
+                        "setflags": false,
+                        "width": 64,
+                        "writes": [
+                          23
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "writer": "0x84b0"
+              }
+            ],
+            "use": "0x84c0",
+            "writers": [
+              {
+                "dest": 1,
+                "op": "MOV_X",
+                "pc": "0x84b0",
+                "source": 23,
+                "writes": [
+                  1
+                ]
+              }
+            ]
+          },
+          "2": {
+            "assumed_callee_saved_calls": [],
+            "call_clobber_sites": [],
+            "entry_candidate": false,
+            "exhaustive_dataflow_proven": false,
+            "register": 2,
+            "unclassified_count": 0,
+            "upstream_candidates": [
+              {
+                "sources": [
+                  {
+                    "assumed_callee_saved_calls": [
+                      "0x80fc",
+                      "0x8118",
+                      "0x812c",
+                      "0x8140",
+                      "0x8154",
+                      "0x8168",
+                      "0x817c",
+                      "0x8190",
+                      "0x81a4",
+                      "0x81bc",
+                      "0x81d0",
+                      "0x81ec",
+                      "0x8200",
+                      "0x8258",
+                      "0x8280",
+                      "0x829c",
+                      "0x82cc",
+                      "0x8330",
+                      "0x8348",
+                      "0x835c",
+                      "0x8370",
+                      "0x8384",
+                      "0x8398",
+                      "0x83ac",
+                      "0x83c0",
+                      "0x83d4",
+                      "0x83e8",
+                      "0x83fc",
+                      "0x8418",
+                      "0x842c",
+                      "0x8498",
+                      "0x84c0",
+                      "0x84dc",
+                      "0x84f4"
+                    ],
+                    "call_clobber_sites": [],
+                    "entry_candidate": false,
+                    "exhaustive_dataflow_proven": false,
+                    "register": 25,
+                    "unclassified_count": 0,
+                    "upstream_candidates": [
+                      {
+                        "sources": [
+                          {
+                            "assumed_callee_saved_calls": [
+                              "0x7e58",
+                              "0x7e98",
+                              "0x7eb4",
+                              "0x7ec0",
+                              "0x7ecc",
+                              "0x7ee0",
+                              "0x7ef0",
+                              "0x7f3c",
+                              "0x7f44"
+                            ],
+                            "call_clobber_sites": [],
+                            "entry_candidate": false,
+                            "exhaustive_dataflow_proven": false,
+                            "register": 27,
+                            "unclassified_count": 2,
+                            "use": "0x80c8",
+                            "writers": [
+                              {
+                                "dest": 27,
+                                "imm": 500,
+                                "op": "MOVE_WIDE",
+                                "opc": 2,
+                                "pc": "0x7e34",
+                                "shift": 0,
+                                "writes": [
+                                  27
+                                ]
+                              },
+                              {
+                                "dest": 27,
+                                "op": "MOV_X",
+                                "pc": "0x7e88",
+                                "source": 0,
+                                "writes": [
+                                  27
+                                ]
+                              }
+                            ]
+                          }
+                        ],
+                        "writer": "0x80c8"
+                      },
+                      {
+                        "sources": [
+                          {
+                            "assumed_callee_saved_calls": [],
+                            "call_clobber_sites": [],
+                            "entry_candidate": false,
+                            "exhaustive_dataflow_proven": false,
+                            "register": 9,
+                            "unclassified_count": 0,
+                            "use": "0x8230",
+                            "writers": [
+                              {
+                                "base": 8,
+                                "mode": "offset",
+                                "offset": 124,
+                                "op": "LDP",
+                                "pc": "0x8228",
+                                "registers": [
+                                  9,
+                                  8
+                                ],
+                                "width": 4,
+                                "writes": [
+                                  8,
+                                  9
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "assumed_callee_saved_calls": [
+                              "0x80fc",
+                              "0x8118",
+                              "0x812c",
+                              "0x8140",
+                              "0x8154",
+                              "0x8168",
+                              "0x817c",
+                              "0x8190",
+                              "0x81a4",
+                              "0x81bc",
+                              "0x81d0",
+                              "0x81ec",
+                              "0x8200",
+                              "0x8258",
+                              "0x8280",
+                              "0x829c",
+                              "0x82cc"
+                            ],
+                            "call_clobber_sites": [],
+                            "entry_candidate": false,
+                            "exhaustive_dataflow_proven": false,
+                            "register": 25,
+                            "unclassified_count": 1,
+                            "use": "0x8230",
+                            "writers": [
+                              {
+                                "dest": 25,
+                                "op": "MOV_W",
+                                "pc": "0x80c8",
+                                "source": 27,
+                                "writes": [
+                                  25
+                                ]
+                              },
+                              {
+                                "base": 9,
+                                "dest": 25,
+                                "op": "CONDITIONAL_SELECT",
+                                "pc": "0x8230",
+                                "source": 25,
+                                "writes": [
+                                  25
+                                ]
+                              }
+                            ]
+                          }
+                        ],
+                        "writer": "0x8230"
+                      },
+                      {
+                        "sources": [
+                          {
+                            "assumed_callee_saved_calls": [
+                              "0x7e58",
+                              "0x7e98",
+                              "0x7eb4",
+                              "0x7ec0",
+                              "0x7ecc",
+                              "0x7ee0",
+                              "0x7ef0",
+                              "0x7f3c",
+                              "0x7f44"
+                            ],
+                            "call_clobber_sites": [],
+                            "entry_candidate": false,
+                            "exhaustive_dataflow_proven": false,
+                            "register": 27,
+                            "unclassified_count": 2,
+                            "use": "0x82d4",
+                            "writers": [
+                              {
+                                "dest": 27,
+                                "imm": 500,
+                                "op": "MOVE_WIDE",
+                                "opc": 2,
+                                "pc": "0x7e34",
+                                "shift": 0,
+                                "writes": [
+                                  27
+                                ]
+                              },
+                              {
+                                "dest": 27,
+                                "op": "MOV_X",
+                                "pc": "0x7e88",
+                                "source": 0,
+                                "writes": [
+                                  27
+                                ]
+                              }
+                            ]
+                          }
+                        ],
+                        "writer": "0x82d4"
+                      },
+                      {
+                        "sources": [
+                          {
+                            "assumed_callee_saved_calls": [],
+                            "call_clobber_sites": [],
+                            "entry_candidate": false,
+                            "exhaustive_dataflow_proven": false,
+                            "register": 9,
+                            "unclassified_count": 0,
+                            "use": "0x8470",
+                            "writers": [
+                              {
+                                "base": 8,
+                                "mode": "offset",
+                                "offset": 124,
+                                "op": "LDP",
+                                "pc": "0x8468",
+                                "registers": [
+                                  9,
+                                  8
+                                ],
+                                "width": 4,
+                                "writes": [
+                                  8,
+                                  9
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "assumed_callee_saved_calls": [
+                              "0x80fc",
+                              "0x8118",
+                              "0x812c",
+                              "0x8140",
+                              "0x8154",
+                              "0x8168",
+                              "0x817c",
+                              "0x8190",
+                              "0x81a4",
+                              "0x81bc",
+                              "0x81d0",
+                              "0x81ec",
+                              "0x8200",
+                              "0x8258",
+                              "0x8280",
+                              "0x829c",
+                              "0x82cc",
+                              "0x8330",
+                              "0x8348",
+                              "0x835c",
+                              "0x8370",
+                              "0x8384",
+                              "0x8398",
+                              "0x83ac",
+                              "0x83c0",
+                              "0x83d4",
+                              "0x83e8",
+                              "0x83fc",
+                              "0x8418",
+                              "0x842c",
+                              "0x8498",
+                              "0x84c0",
+                              "0x84dc",
+                              "0x84f4"
+                            ],
+                            "call_clobber_sites": [],
+                            "entry_candidate": false,
+                            "exhaustive_dataflow_proven": false,
+                            "register": 25,
+                            "unclassified_count": 1,
+                            "use": "0x8470",
+                            "writers": [
+                              {
+                                "dest": 25,
+                                "op": "MOV_W",
+                                "pc": "0x80c8",
+                                "source": 27,
+                                "writes": [
+                                  25
+                                ]
+                              },
+                              {
+                                "base": 9,
+                                "dest": 25,
+                                "op": "CONDITIONAL_SELECT",
+                                "pc": "0x8230",
+                                "source": 25,
+                                "writes": [
+                                  25
+                                ]
+                              },
+                              {
+                                "dest": 25,
+                                "op": "MOV_W",
+                                "pc": "0x82d4",
+                                "source": 27,
+                                "writes": [
+                                  25
+                                ]
+                              },
+                              {
+                                "base": 9,
+                                "dest": 25,
+                                "op": "CONDITIONAL_SELECT",
+                                "pc": "0x8470",
+                                "source": 25,
+                                "writes": [
+                                  25
+                                ]
+                              }
+                            ]
+                          }
+                        ],
+                        "writer": "0x8470"
+                      }
+                    ],
+                    "use": "0x84b4",
+                    "writers": [
+                      {
+                        "dest": 25,
+                        "op": "MOV_W",
+                        "pc": "0x80c8",
+                        "source": 27,
+                        "writes": [
+                          25
+                        ]
+                      },
+                      {
+                        "base": 9,
+                        "dest": 25,
+                        "op": "CONDITIONAL_SELECT",
+                        "pc": "0x8230",
+                        "source": 25,
+                        "writes": [
+                          25
+                        ]
+                      },
+                      {
+                        "dest": 25,
+                        "op": "MOV_W",
+                        "pc": "0x82d4",
+                        "source": 27,
+                        "writes": [
+                          25
+                        ]
+                      },
+                      {
+                        "base": 9,
+                        "dest": 25,
+                        "op": "CONDITIONAL_SELECT",
+                        "pc": "0x8470",
+                        "source": 25,
+                        "writes": [
+                          25
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "writer": "0x84b4"
+              }
+            ],
+            "use": "0x84c0",
+            "writers": [
+              {
+                "dest": 2,
+                "op": "MOV_W",
+                "pc": "0x84b4",
+                "source": 25,
+                "writes": [
+                  2
+                ]
+              }
+            ]
+          }
+        },
+        "kind": "BL",
+        "owner_fdes": [
+          "0x7dbc"
+        ],
+        "site": "0x84c0"
+      }
+    ],
+    "field_store_coverage": {
+      "16": [],
+      "176": [
+        {
+          "alias_exhaustive": false,
+          "base_offset_candidates": [
+            0
+          ],
+          "byte_intervals": [
+            [
+              176,
+              184
+            ]
+          ],
+          "instruction": {
+            "base": 28,
+            "mode": "pre-index",
+            "offset": 176,
+            "op": "STR_INDEXED",
+            "opc": 0,
+            "pc": "0x6fa4",
+            "register": 31,
+            "width": 8,
+            "writes": [
+              28
+            ]
+          },
+          "overlap_fields": [
+            176
+          ]
+        }
+      ]
+    },
+    "first_modem_start_proven": false,
+    "live_registration_proven": false,
+    "object_alias_proven": false,
+    "object_base_assignment": {
+      "dest": 20,
+      "op": "MOV_X",
+      "pc": "0x6e28",
+      "source": 0,
+      "writes": [
+        20
+      ]
+    },
+    "object_relative_call_candidates": [
+      {
+        "import_symbol": "_ZN7android7String8C1Ev",
+        "object_relative_argument_candidates": {
+          "0": [
+            0
+          ]
+        },
+        "site": "0x6f18",
+        "target": "0xb420"
+      },
+      {
+        "import_symbol": "_ZN7android7String8C1Ev",
+        "object_relative_argument_candidates": {
+          "0": [
+            16
+          ]
+        },
+        "site": "0x6f24",
+        "target": "0xb420"
+      },
+      {
+        "import_symbol": "pthread_mutex_init",
+        "object_relative_argument_candidates": {
+          "0": [
+            24
+          ]
+        },
+        "site": "0x6f34",
+        "target": "0xb530"
+      },
+      {
+        "import_symbol": "pthread_mutex_init",
+        "object_relative_argument_candidates": {
+          "0": [
+            100
+          ]
+        },
+        "site": "0x6f50",
+        "target": "0xb530"
+      },
+      {
+        "import_symbol": "_ZN7android7String85setToEPKc",
+        "object_relative_argument_candidates": {
+          "0": [
+            0
+          ]
+        },
+        "site": "0x6f84",
+        "target": "0xb540"
+      },
+      {
+        "import_symbol": "_ZN7android7String85setToEPKc",
+        "object_relative_argument_candidates": {
+          "0": [
+            16
+          ]
+        },
+        "site": "0x6f90",
+        "target": "0xb540"
+      },
+      {
+        "import_symbol": "_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc",
+        "object_relative_argument_candidates": {
+          "0": [
+            336
+          ]
+        },
+        "site": "0x6ff0",
+        "target": "0xb560"
+      },
+      {
+        "import_symbol": "_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKc",
+        "object_relative_argument_candidates": {
+          "0": [
+            336
+          ]
+        },
+        "site": "0x6ffc",
+        "target": "0xb570"
+      },
+      {
+        "import_symbol": "_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKc",
+        "object_relative_argument_candidates": {
+          "0": [
+            336
+          ]
+        },
+        "site": "0x700c",
+        "target": "0xb570"
+      },
+      {
+        "import_symbol": "property_set",
+        "object_relative_argument_candidates": {
+          "0": [
+            337
+          ]
+        },
+        "site": "0x7034",
+        "target": "0xb580"
+      },
+      {
+        "import_symbol": "_ZNSt3__15mutexD1Ev",
+        "object_relative_argument_candidates": {
+          "0": [
+            280
+          ]
+        },
+        "site": "0x70c4",
+        "target": "0xb5b0"
+      },
+      {
+        "import_symbol": "_ZNSt3__118condition_variableD1Ev",
+        "object_relative_argument_candidates": {
+          "0": [
+            232
+          ]
+        },
+        "site": "0x70cc",
+        "target": "0xb5c0"
+      },
+      {
+        "import_symbol": "_ZN7android7String8D1Ev",
+        "object_relative_argument_candidates": {
+          "0": [
+            16
+          ]
+        },
+        "site": "0x7170",
+        "target": "0xb5e0"
+      },
+      {
+        "import_symbol": "_ZN7android7String8D1Ev",
+        "object_relative_argument_candidates": {
+          "0": [
+            0
+          ]
+        },
+        "site": "0x7178",
+        "target": "0xb5e0"
+      },
+      {
+        "import_symbol": "_ZdlPv",
+        "object_relative_argument_candidates": {
+          "0": [
+            0
+          ]
+        },
+        "site": "0x7180",
+        "target": "0xb5a0"
+      },
+      {
+        "import_symbol": "timer_create",
+        "object_relative_argument_candidates": {
+          "2": [
+            176
+          ]
+        },
+        "site": "0x71c4",
+        "target": "0xb5f0"
+      }
+    ],
+    "object_store_candidates": [
+      {
+        "alias_exhaustive": false,
+        "base_offset_candidates": [
+          0
+        ],
+        "byte_intervals": [
+          [
+            72,
+            88
+          ]
+        ],
+        "instruction": {
+          "base": 20,
+          "mode": "offset",
+          "offset": 72,
+          "op": "STP",
+          "pc": "0x6f44",
+          "registers": [
+            26,
+            31
+          ],
+          "width": 8,
+          "writes": []
+        },
+        "overlap_fields": []
+      },
+      {
+        "alias_exhaustive": false,
+        "base_offset_candidates": [
+          0
+        ],
+        "byte_intervals": [
+          [
+            64,
+            72
+          ]
+        ],
+        "instruction": {
+          "base": 20,
+          "offset": 64,
+          "op": "STR",
+          "pc": "0x6f48",
+          "register": 26,
+          "width": 8,
+          "writes": []
+        },
+        "overlap_fields": []
+      },
+      {
+        "alias_exhaustive": false,
+        "base_offset_candidates": [
+          0
+        ],
+        "byte_intervals": [
+          [
+            208,
+            224
+          ]
+        ],
+        "instruction": {
+          "base": 20,
+          "mode": "offset",
+          "offset": 208,
+          "op": "STP",
+          "pc": "0x6f68",
+          "registers": [
+            24,
+            24
+          ],
+          "width": 8,
+          "writes": []
+        },
+        "overlap_fields": []
+      },
+      {
+        "alias_exhaustive": false,
+        "base_offset_candidates": [
+          0
+        ],
+        "byte_intervals": [
+          [
+            224,
+            240
+          ]
+        ],
+        "instruction": {
+          "base": 22,
+          "mode": "pre-index",
+          "offset": 224,
+          "op": "SIMD_STR",
+          "pc": "0x6f6c",
+          "register": 0,
+          "width": 16
+        },
+        "overlap_fields": []
+      },
+      {
+        "alias_exhaustive": false,
+        "base_offset_candidates": [
+          0
+        ],
+        "byte_intervals": [
+          [
+            240,
+            272
+          ]
+        ],
+        "instruction": {
+          "base": 20,
+          "mode": "offset",
+          "offset": 240,
+          "op": "SIMD_STP",
+          "pc": "0x6f70",
+          "registers": [
+            0,
+            0
+          ],
+          "width": 16
+        },
+        "overlap_fields": []
+      },
+      {
+        "alias_exhaustive": false,
+        "base_offset_candidates": [
+          0
+        ],
+        "byte_intervals": [
+          [
+            272,
+            304
+          ]
+        ],
+        "instruction": {
+          "base": 20,
+          "mode": "offset",
+          "offset": 272,
+          "op": "SIMD_STP",
+          "pc": "0x6f74",
+          "registers": [
+            0,
+            0
+          ],
+          "width": 16
+        },
+        "overlap_fields": []
+      },
+      {
+        "alias_exhaustive": false,
+        "base_offset_candidates": [
+          0
+        ],
+        "byte_intervals": [
+          [
+            304,
+            320
+          ]
+        ],
+        "instruction": {
+          "base": 20,
+          "mode": "offset",
+          "offset": 304,
+          "op": "SIMD_STR",
+          "pc": "0x6f78",
+          "register": 0,
+          "width": 16
+        },
+        "overlap_fields": []
+      },
+      {
+        "alias_exhaustive": false,
+        "base_offset_candidates": [
+          0
+        ],
+        "byte_intervals": [
+          [
+            344,
+            360
+          ]
+        ],
+        "instruction": {
+          "base": 20,
+          "mode": "offset",
+          "offset": 344,
+          "op": "STP",
+          "pc": "0x6f7c",
+          "registers": [
+            31,
+            31
+          ],
+          "width": 8,
+          "writes": []
+        },
+        "overlap_fields": []
+      },
+      {
+        "alias_exhaustive": false,
+        "base_offset_candidates": [
+          0
+        ],
+        "byte_intervals": [
+          [
+            336,
+            344
+          ]
+        ],
+        "instruction": {
+          "base": 20,
+          "offset": 336,
+          "op": "STR",
+          "pc": "0x6f80",
+          "register": 31,
+          "width": 8,
+          "writes": []
+        },
+        "overlap_fields": []
+      },
+      {
+        "alias_exhaustive": false,
+        "base_offset_candidates": [
+          0
+        ],
+        "byte_intervals": [
+          [
+            176,
+            184
+          ]
+        ],
+        "instruction": {
+          "base": 28,
+          "mode": "pre-index",
+          "offset": 176,
+          "op": "STR_INDEXED",
+          "opc": 0,
+          "pc": "0x6fa4",
+          "register": 31,
+          "width": 8,
+          "writes": [
+            28
+          ]
+        },
+        "overlap_fields": [
+          176
+        ]
+      },
+      {
+        "alias_exhaustive": false,
+        "base_offset_candidates": [
+          176
+        ],
+        "byte_intervals": [
+          [
+            184,
+            188
+          ]
+        ],
+        "instruction": {
+          "base": 28,
+          "offset": 8,
+          "op": "STR",
+          "pc": "0x6fac",
+          "register": 8,
+          "width": 4,
+          "writes": []
+        },
+        "overlap_fields": []
+      },
+      {
+        "alias_exhaustive": false,
+        "base_offset_candidates": [
+          176
+        ],
+        "byte_intervals": [
+          [
+            8,
+            12
+          ]
+        ],
+        "instruction": {
+          "base": 28,
+          "mode": "unscaled",
+          "offset": -168,
+          "op": "STR_INDEXED",
+          "opc": 0,
+          "pc": "0x6fb8",
+          "register": 23,
+          "width": 4,
+          "writes": []
+        },
+        "overlap_fields": []
+      },
+      {
+        "alias_exhaustive": false,
+        "base_offset_candidates": [
+          176
+        ],
+        "byte_intervals": [
+          [
+            192,
+            193
+          ]
+        ],
+        "instruction": {
+          "base": 28,
+          "offset": 16,
+          "op": "STR_UNSIGNED_VARIANT",
+          "opc": 0,
+          "pc": "0x6fbc",
+          "register": 19,
+          "width": 1,
+          "writes": []
+        },
+        "overlap_fields": []
+      },
+      {
+        "alias_exhaustive": false,
+        "base_offset_candidates": [
+          176
+        ],
+        "byte_intervals": [
+          [
+            188,
+            192
+          ]
+        ],
+        "instruction": {
+          "base": 28,
+          "offset": 12,
+          "op": "STR",
+          "pc": "0x6fc0",
+          "register": 8,
+          "width": 4,
+          "writes": []
+        },
+        "overlap_fields": []
+      },
+      {
+        "alias_exhaustive": false,
+        "base_offset_candidates": [
+          176
+        ],
+        "byte_intervals": [
+          [
+            200,
+            208
+          ]
+        ],
+        "instruction": {
+          "base": 28,
+          "offset": 24,
+          "op": "STR",
+          "pc": "0x6fc4",
+          "register": 31,
+          "width": 8,
+          "writes": []
+        },
+        "overlap_fields": []
+      },
+      {
+        "alias_exhaustive": false,
+        "base_offset_candidates": [
+          176
+        ],
+        "byte_intervals": [
+          [
+            92,
+            96
+          ]
+        ],
+        "instruction": {
+          "base": 28,
+          "mode": "unscaled",
+          "offset": -84,
+          "op": "STR_INDEXED",
+          "opc": 0,
+          "pc": "0x6fc8",
+          "register": 31,
+          "width": 4,
+          "writes": []
+        },
+        "overlap_fields": []
+      },
+      {
+        "alias_exhaustive": false,
+        "base_offset_candidates": [
+          176
+        ],
+        "byte_intervals": [
+          [
+            88,
+            89
+          ]
+        ],
+        "instruction": {
+          "base": 28,
+          "mode": "unscaled",
+          "offset": -88,
+          "op": "STR_INDEXED",
+          "opc": 0,
+          "pc": "0x6fcc",
+          "register": 31,
+          "width": 1,
+          "writes": []
+        },
+        "overlap_fields": []
+      },
+      {
+        "alias_exhaustive": false,
+        "base_offset_candidates": [
+          176
+        ],
+        "byte_intervals": [
+          [
+            96,
+            97
+          ]
+        ],
+        "instruction": {
+          "base": 28,
+          "mode": "unscaled",
+          "offset": -80,
+          "op": "STR_INDEXED",
+          "opc": 0,
+          "pc": "0x6fd0",
+          "register": 31,
+          "width": 1,
+          "writes": []
+        },
+        "overlap_fields": []
+      },
+      {
+        "alias_exhaustive": false,
+        "base_offset_candidates": [
+          176
+        ],
+        "byte_intervals": [
+          [
+            140,
+            148
+          ]
+        ],
+        "instruction": {
+          "base": 28,
+          "mode": "unscaled",
+          "offset": -36,
+          "op": "SIMD_STR",
+          "pc": "0x6fd4",
+          "register": 0,
+          "width": 8
+        },
+        "overlap_fields": []
+      },
+      {
+        "alias_exhaustive": false,
+        "base_offset_candidates": [
+          176
+        ],
+        "byte_intervals": [
+          [
+            152,
+            160
+          ]
+        ],
+        "instruction": {
+          "base": 28,
+          "mode": "unscaled",
+          "offset": -24,
+          "op": "STR_INDEXED",
+          "opc": 0,
+          "pc": "0x6fe0",
+          "register": 0,
+          "width": 8,
+          "writes": []
+        },
+        "overlap_fields": []
+      },
+      {
+        "alias_exhaustive": false,
+        "base_offset_candidates": [
+          176
+        ],
+        "byte_intervals": [
+          [
+            160,
+            176
+          ]
+        ],
+        "instruction": {
+          "base": 28,
+          "mode": "offset",
+          "offset": -16,
+          "op": "STP",
+          "pc": "0x6fec",
+          "registers": [
+            31,
+            31
+          ],
+          "width": 8,
+          "writes": []
+        },
+        "overlap_fields": []
+      },
+      {
+        "alias_exhaustive": false,
+        "base_offset_candidates": [
+          176
+        ],
+        "byte_intervals": [
+          [
+            320,
+            321
+          ]
+        ],
+        "instruction": {
+          "base": 28,
+          "offset": 144,
+          "op": "STR_UNSIGNED_VARIANT",
+          "opc": 0,
+          "pc": "0x7010",
+          "register": 31,
+          "width": 1,
+          "writes": []
+        },
+        "overlap_fields": []
+      },
+      {
+        "alias_exhaustive": false,
+        "base_offset_candidates": [
+          176
+        ],
+        "byte_intervals": [
+          [
+            328,
+            336
+          ]
+        ],
+        "instruction": {
+          "base": 28,
+          "offset": 152,
+          "op": "STR",
+          "pc": "0x7014",
+          "register": 31,
+          "width": 8,
+          "writes": []
+        },
+        "overlap_fields": []
+      },
+      {
+        "alias_exhaustive": false,
+        "base_offset_candidates": [
+          0
+        ],
+        "byte_intervals": [
+          [
+            224,
+            232
+          ]
+        ],
+        "instruction": {
+          "base": 20,
+          "offset": 224,
+          "op": "STR",
+          "pc": "0x70fc",
+          "register": 31,
+          "width": 8,
+          "writes": []
+        },
+        "overlap_fields": []
+      },
+      {
+        "alias_exhaustive": false,
+        "base_offset_candidates": [
+          0
+        ],
+        "byte_intervals": [
+          [
+            80,
+            88
+          ]
+        ],
+        "instruction": {
+          "base": 20,
+          "offset": 80,
+          "op": "STR",
+          "pc": "0x7148",
+          "register": 31,
+          "width": 8,
+          "writes": []
+        },
+        "overlap_fields": []
+      },
+      {
+        "alias_exhaustive": false,
+        "base_offset_candidates": [
+          208
+        ],
+        "byte_intervals": [
+          [
+            208,
+            216
+          ]
+        ],
+        "instruction": {
+          "base": 24,
+          "offset": 0,
+          "op": "STR",
+          "pc": "0x72c0",
+          "register": 0,
+          "width": 8,
+          "writes": []
+        },
+        "overlap_fields": []
+      },
+      {
+        "alias_exhaustive": false,
+        "base_offset_candidates": [
+          0
+        ],
+        "byte_intervals": [
+          [
+            0,
+            8
+          ]
+        ],
+        "instruction": {
+          "base": 22,
+          "offset": 0,
+          "op": "STR",
+          "pc": "0x72d0",
+          "register": 8,
+          "width": 8,
+          "writes": []
+        },
+        "overlap_fields": []
+      },
+      {
+        "alias_exhaustive": false,
+        "base_offset_candidates": [
+          208
+        ],
+        "byte_intervals": [
+          [
+            208,
+            216
+          ]
+        ],
+        "instruction": {
+          "base": 24,
+          "offset": 0,
+          "op": "STR",
+          "pc": "0x7398",
+          "register": 0,
+          "width": 8,
+          "writes": []
+        },
+        "overlap_fields": []
+      },
+      {
+        "alias_exhaustive": false,
+        "base_offset_candidates": [
+          0
+        ],
+        "byte_intervals": [
+          [
+            0,
+            8
+          ]
+        ],
+        "instruction": {
+          "base": 22,
+          "offset": 0,
+          "op": "STR",
+          "pc": "0x73a4",
+          "register": 8,
+          "width": 8,
+          "writes": []
+        },
+        "overlap_fields": []
+      }
+    ],
+    "pathname_loads": [
+      {
+        "base": 20,
+        "offset": 16,
+        "op": "LDR",
+        "pc": "0x7058",
+        "register": 23,
+        "width": 8,
+        "writes": [
+          23
+        ]
+      },
+      {
+        "base": 20,
+        "offset": 16,
+        "op": "LDR",
+        "pc": "0xa7e8",
+        "register": 22,
+        "width": 8,
+        "writes": [
+          22
+        ]
+      },
+      {
+        "base": 20,
+        "offset": 16,
+        "op": "LDR",
+        "pc": "0xaad0",
+        "register": 22,
+        "width": 8,
+        "writes": [
+          22
+        ]
+      },
+      {
+        "base": 20,
+        "offset": 16,
+        "op": "LDR",
+        "pc": "0xab14",
+        "register": 0,
+        "width": 8,
+        "writes": [
+          0
+        ]
+      }
+    ],
+    "pathname_next_call_candidates": [
+      {
+        "call_arg_traces": {
+          "0": {
+            "assumed_callee_saved_calls": [],
+            "call_clobber_sites": [
+              "0x704c"
+            ],
+            "entry_candidate": false,
+            "exhaustive_dataflow_proven": false,
+            "register": 0,
+            "unclassified_count": 0,
+            "upstream_candidates": [],
+            "use": "0x705c",
+            "writers": []
+          },
+          "1": {
+            "assumed_callee_saved_calls": [],
+            "call_clobber_sites": [
+              "0x704c"
+            ],
+            "entry_candidate": false,
+            "exhaustive_dataflow_proven": false,
+            "register": 1,
+            "unclassified_count": 0,
+            "upstream_candidates": [],
+            "use": "0x705c",
+            "writers": []
+          },
+          "2": {
+            "assumed_callee_saved_calls": [],
+            "call_clobber_sites": [
+              "0x704c"
+            ],
+            "entry_candidate": false,
+            "exhaustive_dataflow_proven": false,
+            "register": 2,
+            "unclassified_count": 0,
+            "upstream_candidates": [],
+            "use": "0x705c",
+            "writers": []
+          }
+        },
+        "load": "0x7058",
+        "next_call": "0x705c",
+        "symbol": "__errno"
+      },
+      {
+        "call_arg_traces": {
+          "0": {
+            "assumed_callee_saved_calls": [],
+            "call_clobber_sites": [],
+            "entry_candidate": false,
+            "exhaustive_dataflow_proven": false,
+            "register": 0,
+            "unclassified_count": 0,
+            "upstream_candidates": [
+              {
+                "sources": [],
+                "writer": "0xa7e0"
+              },
+              {
+                "sources": [
+                  {
+                    "assumed_callee_saved_calls": [],
+                    "call_clobber_sites": [
+                      "0xab28"
+                    ],
+                    "entry_candidate": false,
+                    "exhaustive_dataflow_proven": false,
+                    "register": 0,
+                    "unclassified_count": 0,
+                    "use": "0xab9c",
+                    "writers": []
+                  }
+                ],
+                "writer": "0xab9c"
+              }
+            ],
+            "use": "0xa7ec",
+            "writers": [
+              {
+                "dest": 0,
+                "op": "MOV_W",
+                "pc": "0xa7e0",
+                "source": 31,
+                "writes": [
+                  0
+                ]
+              },
+              {
+                "base": 0,
+                "offset": 0,
+                "op": "LDR",
+                "pc": "0xab9c",
+                "register": 0,
+                "width": 4,
+                "writes": [
+                  0
+                ]
+              }
+            ]
+          },
+          "1": {
+            "assumed_callee_saved_calls": [],
+            "call_clobber_sites": [
+              "0xa70c",
+              "0xa750",
+              "0xa774",
+              "0xa7cc",
+              "0xa850",
+              "0xab28"
+            ],
+            "entry_candidate": false,
+            "exhaustive_dataflow_proven": false,
+            "register": 1,
+            "unclassified_count": 0,
+            "upstream_candidates": [],
+            "use": "0xa7ec",
+            "writers": []
+          },
+          "2": {
+            "assumed_callee_saved_calls": [],
+            "call_clobber_sites": [
+              "0xa70c",
+              "0xa750",
+              "0xa774",
+              "0xa7cc",
+              "0xa850",
+              "0xab28"
+            ],
+            "entry_candidate": false,
+            "exhaustive_dataflow_proven": false,
+            "register": 2,
+            "unclassified_count": 0,
+            "upstream_candidates": [],
+            "use": "0xa7ec",
+            "writers": []
+          }
+        },
+        "load": "0xa7e8",
+        "next_call": "0xa7ec",
+        "symbol": "strerror"
+      },
+      {
+        "call_arg_traces": {
+          "0": {
+            "assumed_callee_saved_calls": [],
+            "call_clobber_sites": [],
+            "entry_candidate": false,
+            "exhaustive_dataflow_proven": false,
+            "register": 0,
+            "unclassified_count": 0,
+            "upstream_candidates": [
+              {
+                "sources": [
+                  {
+                    "assumed_callee_saved_calls": [],
+                    "call_clobber_sites": [
+                      "0xaac4"
+                    ],
+                    "entry_candidate": false,
+                    "exhaustive_dataflow_proven": false,
+                    "register": 0,
+                    "unclassified_count": 0,
+                    "use": "0xaac8",
+                    "writers": []
+                  }
+                ],
+                "writer": "0xaac8"
+              }
+            ],
+            "use": "0xaad4",
+            "writers": [
+              {
+                "base": 0,
+                "offset": 0,
+                "op": "LDR",
+                "pc": "0xaac8",
+                "register": 0,
+                "width": 4,
+                "writes": [
+                  0
+                ]
+              }
+            ]
+          },
+          "1": {
+            "assumed_callee_saved_calls": [],
+            "call_clobber_sites": [
+              "0xaac4"
+            ],
+            "entry_candidate": false,
+            "exhaustive_dataflow_proven": false,
+            "register": 1,
+            "unclassified_count": 0,
+            "upstream_candidates": [],
+            "use": "0xaad4",
+            "writers": []
+          },
+          "2": {
+            "assumed_callee_saved_calls": [],
+            "call_clobber_sites": [
+              "0xaac4"
+            ],
+            "entry_candidate": false,
+            "exhaustive_dataflow_proven": false,
+            "register": 2,
+            "unclassified_count": 0,
+            "upstream_candidates": [],
+            "use": "0xaad4",
+            "writers": []
+          }
+        },
+        "load": "0xaad0",
+        "next_call": "0xaad4",
+        "symbol": "strerror"
+      },
+      {
+        "call_arg_traces": {
+          "0": {
+            "assumed_callee_saved_calls": [],
+            "call_clobber_sites": [],
+            "entry_candidate": false,
+            "exhaustive_dataflow_proven": false,
+            "register": 0,
+            "unclassified_count": 0,
+            "upstream_candidates": [
+              {
+                "sources": [
+                  {
+                    "assumed_callee_saved_calls": [
+                      "0xa604",
+                      "0xa70c",
+                      "0xa744",
+                      "0xa750",
+                      "0xa768",
+                      "0xa774",
+                      "0xa798",
+                      "0xa7a0",
+                      "0xa7c0",
+                      "0xa7cc",
+                      "0xa828",
+                      "0xa830",
+                      "0xa850"
+                    ],
+                    "call_clobber_sites": [],
+                    "entry_candidate": false,
+                    "exhaustive_dataflow_proven": false,
+                    "register": 20,
+                    "unclassified_count": 3,
+                    "use": "0xab14",
+                    "writers": [
+                      {
+                        "dest": 20,
+                        "op": "MOV_X",
+                        "pc": "0xa5f0",
+                        "source": 0,
+                        "writes": [
+                          20
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "writer": "0xab14"
+              }
+            ],
+            "use": "0xab1c",
+            "writers": [
+              {
+                "base": 20,
+                "offset": 16,
+                "op": "LDR",
+                "pc": "0xab14",
+                "register": 0,
+                "width": 8,
+                "writes": [
+                  0
+                ]
+              }
+            ]
+          },
+          "1": {
+            "assumed_callee_saved_calls": [],
+            "call_clobber_sites": [],
+            "entry_candidate": false,
+            "exhaustive_dataflow_proven": false,
+            "register": 1,
+            "unclassified_count": 0,
+            "upstream_candidates": [
+              {
+                "sources": [],
+                "writer": "0xab18"
+              }
+            ],
+            "use": "0xab1c",
+            "writers": [
+              {
+                "dest": 1,
+                "op": "MOV_W",
+                "pc": "0xab18",
+                "source": 31,
+                "writes": [
+                  1
+                ]
+              }
+            ]
+          },
+          "2": {
+            "assumed_callee_saved_calls": [],
+            "call_clobber_sites": [
+              "0xa70c",
+              "0xa750",
+              "0xa774",
+              "0xa7cc",
+              "0xa850"
+            ],
+            "entry_candidate": false,
+            "exhaustive_dataflow_proven": false,
+            "register": 2,
+            "unclassified_count": 0,
+            "upstream_candidates": [],
+            "use": "0xab1c",
+            "writers": []
+          }
+        },
+        "load": "0xab14",
+        "next_call": "0xab1c",
+        "symbol": "__open_2"
+      }
+    ],
+    "pathname_proven": false,
+    "phone_operations": 0,
+    "registration_argument_traces": {
+      "0x741c": {
+        "8": {
+          "assumed_callee_saved_calls": [],
+          "call_clobber_sites": [],
+          "entry_candidate": false,
+          "exhaustive_dataflow_proven": false,
+          "register": 8,
+          "unclassified_count": 0,
+          "upstream_candidates": [
+            {
+              "sources": [
+                {
+                  "assumed_callee_saved_calls": [],
+                  "call_clobber_sites": [
+                    "0x7414"
+                  ],
+                  "entry_candidate": false,
+                  "exhaustive_dataflow_proven": false,
+                  "register": 0,
+                  "unclassified_count": 0,
+                  "upstream_candidates": [],
+                  "use": "0x7418",
+                  "writers": []
+                }
+              ],
+              "writer": "0x7418"
+            }
+          ],
+          "use": "0x741c",
+          "writers": [
+            {
+              "dest": 8,
+              "op": "MOV_X",
+              "pc": "0x7418",
+              "source": 0,
+              "writes": [
+                8
+              ]
+            }
+          ]
+        },
+        "19": {
+          "assumed_callee_saved_calls": [
+            "0x7414"
+          ],
+          "call_clobber_sites": [],
+          "entry_candidate": false,
+          "exhaustive_dataflow_proven": false,
+          "register": 19,
+          "unclassified_count": 0,
+          "upstream_candidates": [
+            {
+              "sources": [
+                {
+                  "assumed_callee_saved_calls": [
+                    "0x73d8",
+                    "0x73e8",
+                    "0x7408"
+                  ],
+                  "call_clobber_sites": [],
+                  "entry_candidate": false,
+                  "exhaustive_dataflow_proven": false,
+                  "register": 22,
+                  "unclassified_count": 0,
+                  "upstream_candidates": [
+                    {
+                      "sources": [],
+                      "writer": "0x72dc"
+                    },
+                    {
+                      "sources": [],
+                      "writer": "0x73c4"
+                    }
+                  ],
+                  "use": "0x7410",
+                  "writers": [
+                    {
+                      "base": 31,
+                      "offset": 0,
+                      "op": "LDR",
+                      "pc": "0x72dc",
+                      "register": 22,
+                      "width": 8,
+                      "writes": [
+                        22
+                      ]
+                    },
+                    {
+                      "base": 31,
+                      "offset": 0,
+                      "op": "LDR",
+                      "pc": "0x73c4",
+                      "register": 22,
+                      "width": 8,
+                      "writes": [
+                        22
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "writer": "0x7410"
+            }
+          ],
+          "use": "0x741c",
+          "writers": [
+            {
+              "base": 22,
+              "dest": 19,
+              "imm": 32,
+              "op": "ADD_IMM",
+              "pc": "0x7410",
+              "setflags": false,
+              "width": 64,
+              "writes": [
+                19
+              ]
+            }
+          ]
+        },
+        "20": {
+          "assumed_callee_saved_calls": [
+            "0x6e38",
+            "0x6e58",
+            "0x6e6c",
+            "0x6e80",
+            "0x6e94",
+            "0x6ea8",
+            "0x6ec8",
+            "0x6f18",
+            "0x6f24",
+            "0x6f34",
+            "0x6f50",
+            "0x6f84",
+            "0x6f90",
+            "0x6fd8",
+            "0x6ff0",
+            "0x6ffc",
+            "0x700c",
+            "0x7034",
+            "0x704c",
+            "0x71c4",
+            "0x71e0",
+            "0x71f8",
+            "0x7214",
+            "0x722c",
+            "0x7244",
+            "0x725c",
+            "0x7280",
+            "0x7298",
+            "0x72a0",
+            "0x72a8",
+            "0x72d4",
+            "0x735c",
+            "0x7378",
+            "0x73b0",
+            "0x73d8",
+            "0x73e8",
+            "0x7408",
+            "0x7414"
+          ],
+          "call_clobber_sites": [],
+          "entry_candidate": false,
+          "exhaustive_dataflow_proven": false,
+          "register": 20,
+          "unclassified_count": 18,
+          "upstream_candidates": [
+            {
+              "sources": [
+                {
+                  "assumed_callee_saved_calls": [],
+                  "call_clobber_sites": [
+                    "0x6e18"
+                  ],
+                  "entry_candidate": false,
+                  "exhaustive_dataflow_proven": false,
+                  "register": 0,
+                  "unclassified_count": 0,
+                  "upstream_candidates": [],
+                  "use": "0x6e28",
+                  "writers": []
+                }
+              ],
+              "writer": "0x6e28"
+            }
+          ],
+          "use": "0x741c",
+          "writers": [
+            {
+              "dest": 20,
+              "op": "MOV_X",
+              "pc": "0x6e28",
+              "source": 0,
+              "writes": [
+                20
+              ]
+            }
+          ]
+        }
+      },
+      "0x7428": {
+        "8": {
+          "assumed_callee_saved_calls": [],
+          "call_clobber_sites": [],
+          "entry_candidate": false,
+          "exhaustive_dataflow_proven": false,
+          "register": 8,
+          "unclassified_count": 0,
+          "upstream_candidates": [
+            {
+              "sources": [
+                {
+                  "assumed_callee_saved_calls": [],
+                  "call_clobber_sites": [
+                    "0x7414"
+                  ],
+                  "entry_candidate": false,
+                  "exhaustive_dataflow_proven": false,
+                  "register": 0,
+                  "unclassified_count": 0,
+                  "upstream_candidates": [],
+                  "use": "0x7418",
+                  "writers": []
+                }
+              ],
+              "writer": "0x7418"
+            }
+          ],
+          "use": "0x7428",
+          "writers": [
+            {
+              "dest": 8,
+              "op": "MOV_X",
+              "pc": "0x7418",
+              "source": 0,
+              "writes": [
+                8
+              ]
+            }
+          ]
+        },
+        "9": {
+          "assumed_callee_saved_calls": [],
+          "call_clobber_sites": [],
+          "entry_candidate": false,
+          "exhaustive_dataflow_proven": false,
+          "register": 9,
+          "unclassified_count": 0,
+          "upstream_candidates": [
+            {
+              "sources": [
+                {
+                  "assumed_callee_saved_calls": [
+                    "0x73d8",
+                    "0x73e8",
+                    "0x7408",
+                    "0x7414"
+                  ],
+                  "call_clobber_sites": [],
+                  "entry_candidate": false,
+                  "exhaustive_dataflow_proven": false,
+                  "register": 22,
+                  "unclassified_count": 0,
+                  "upstream_candidates": [
+                    {
+                      "sources": [],
+                      "writer": "0x72dc"
+                    },
+                    {
+                      "sources": [],
+                      "writer": "0x73c4"
+                    }
+                  ],
+                  "use": "0x7420",
+                  "writers": [
+                    {
+                      "base": 31,
+                      "offset": 0,
+                      "op": "LDR",
+                      "pc": "0x72dc",
+                      "register": 22,
+                      "width": 8,
+                      "writes": [
+                        22
+                      ]
+                    },
+                    {
+                      "base": 31,
+                      "offset": 0,
+                      "op": "LDR",
+                      "pc": "0x73c4",
+                      "register": 22,
+                      "width": 8,
+                      "writes": [
+                        22
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "writer": "0x7420"
+            }
+          ],
+          "use": "0x7428",
+          "writers": [
+            {
+              "base": 22,
+              "offset": 32,
+              "op": "LDR",
+              "pc": "0x7420",
+              "register": 9,
+              "width": 8,
+              "writes": [
+                9
+              ]
+            }
+          ]
+        }
+      },
+      "0x7434": {
+        "8": {
+          "assumed_callee_saved_calls": [],
+          "call_clobber_sites": [],
+          "entry_candidate": false,
+          "exhaustive_dataflow_proven": false,
+          "register": 8,
+          "unclassified_count": 0,
+          "upstream_candidates": [
+            {
+              "sources": [
+                {
+                  "assumed_callee_saved_calls": [],
+                  "call_clobber_sites": [
+                    "0x7414"
+                  ],
+                  "entry_candidate": false,
+                  "exhaustive_dataflow_proven": false,
+                  "register": 0,
+                  "unclassified_count": 0,
+                  "upstream_candidates": [],
+                  "use": "0x7418",
+                  "writers": []
+                }
+              ],
+              "writer": "0x7418"
+            }
+          ],
+          "use": "0x7434",
+          "writers": [
+            {
+              "dest": 8,
+              "op": "MOV_X",
+              "pc": "0x7418",
+              "source": 0,
+              "writes": [
+                8
+              ]
+            }
+          ]
+        },
+        "22": {
+          "assumed_callee_saved_calls": [
+            "0x73d8",
+            "0x73e8",
+            "0x7408",
+            "0x7414"
+          ],
+          "call_clobber_sites": [],
+          "entry_candidate": false,
+          "exhaustive_dataflow_proven": false,
+          "register": 22,
+          "unclassified_count": 0,
+          "upstream_candidates": [
+            {
+              "sources": [],
+              "writer": "0x72dc"
+            },
+            {
+              "sources": [],
+              "writer": "0x73c4"
+            }
+          ],
+          "use": "0x7434",
+          "writers": [
+            {
+              "base": 31,
+              "offset": 0,
+              "op": "LDR",
+              "pc": "0x72dc",
+              "register": 22,
+              "width": 8,
+              "writes": [
+                22
+              ]
+            },
+            {
+              "base": 31,
+              "offset": 0,
+              "op": "LDR",
+              "pc": "0x73c4",
+              "register": 22,
+              "width": 8,
+              "writes": [
+                22
+              ]
+            }
+          ]
+        }
+      },
+      "0x743c": {
+        "8": {
+          "assumed_callee_saved_calls": [],
+          "call_clobber_sites": [],
+          "entry_candidate": false,
+          "exhaustive_dataflow_proven": false,
+          "register": 8,
+          "unclassified_count": 0,
+          "upstream_candidates": [
+            {
+              "sources": [
+                {
+                  "assumed_callee_saved_calls": [],
+                  "call_clobber_sites": [],
+                  "entry_candidate": false,
+                  "exhaustive_dataflow_proven": false,
+                  "register": 9,
+                  "unclassified_count": 0,
+                  "upstream_candidates": [
+                    {
+                      "sources": [
+                        {
+                          "assumed_callee_saved_calls": [
+                            "0x73d8",
+                            "0x73e8",
+                            "0x7408",
+                            "0x7414"
+                          ],
+                          "call_clobber_sites": [],
+                          "entry_candidate": false,
+                          "exhaustive_dataflow_proven": false,
+                          "register": 22,
+                          "unclassified_count": 0,
+                          "upstream_candidates": [
+                            {
+                              "sources": [],
+                              "writer": "0x72dc"
+                            },
+                            {
+                              "sources": [],
+                              "writer": "0x73c4"
+                            }
+                          ],
+                          "use": "0x7430",
+                          "writers": [
+                            {
+                              "base": 31,
+                              "offset": 0,
+                              "op": "LDR",
+                              "pc": "0x72dc",
+                              "register": 22,
+                              "width": 8,
+                              "writes": [
+                                22
+                              ]
+                            },
+                            {
+                              "base": 31,
+                              "offset": 0,
+                              "op": "LDR",
+                              "pc": "0x73c4",
+                              "register": 22,
+                              "width": 8,
+                              "writes": [
+                                22
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "writer": "0x7430"
+                    }
+                  ],
+                  "use": "0x7438",
+                  "writers": [
+                    {
+                      "base": 22,
+                      "offset": 48,
+                      "op": "LDR",
+                      "pc": "0x7430",
+                      "register": 9,
+                      "width": 8,
+                      "writes": [
+                        9
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "writer": "0x7438"
+            }
+          ],
+          "use": "0x743c",
+          "writers": [
+            {
+              "base": 9,
+              "dest": 8,
+              "imm": 1,
+              "op": "ADD_IMM",
+              "pc": "0x7438",
+              "setflags": false,
+              "width": 64,
+              "writes": [
+                8
+              ]
+            }
+          ]
+        },
+        "22": {
+          "assumed_callee_saved_calls": [
+            "0x73d8",
+            "0x73e8",
+            "0x7408",
+            "0x7414"
+          ],
+          "call_clobber_sites": [],
+          "entry_candidate": false,
+          "exhaustive_dataflow_proven": false,
+          "register": 22,
+          "unclassified_count": 0,
+          "upstream_candidates": [
+            {
+              "sources": [],
+              "writer": "0x72dc"
+            },
+            {
+              "sources": [],
+              "writer": "0x73c4"
+            }
+          ],
+          "use": "0x743c",
+          "writers": [
+            {
+              "base": 31,
+              "offset": 0,
+              "op": "LDR",
+              "pc": "0x72dc",
+              "register": 22,
+              "width": 8,
+              "writes": [
+                22
+              ]
+            },
+            {
+              "base": 31,
+              "offset": 0,
+              "op": "LDR",
+              "pc": "0x73c4",
+              "register": 22,
+              "width": 8,
+              "writes": [
+                22
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "registration_insertion_candidates": [
+      {
+        "base": 8,
+        "mode": "offset",
+        "offset": 8,
+        "op": "STP",
+        "pc": "0x741c",
+        "registers": [
+          19,
+          20
+        ],
+        "width": 8,
+        "writes": []
+      },
+      {
+        "base": 8,
+        "offset": 0,
+        "op": "STR",
+        "pc": "0x7428",
+        "register": 9,
+        "width": 8,
+        "writes": []
+      },
+      {
+        "base": 9,
+        "offset": 8,
+        "op": "STR",
+        "pc": "0x742c",
+        "register": 8,
+        "width": 8,
+        "writes": []
+      },
+      {
+        "base": 22,
+        "offset": 32,
+        "op": "STR",
+        "pc": "0x7434",
+        "register": 8,
+        "width": 8,
+        "writes": []
+      },
+      {
+        "base": 22,
+        "offset": 48,
+        "op": "STR",
+        "pc": "0x743c",
+        "register": 8,
+        "width": 8,
+        "writes": []
+      }
+    ],
+    "registration_payload_base_offsets": [
+      0
+    ],
+    "smem_item134_order_proven": false,
+    "source": {
+      "blob_sha1": "2bef07a3ab80a58b55156c9d6b419f62a92defc8",
+      "bytes": 58560,
+      "path": "proprietary/vendor/bin/pm-service"
+    },
+    "step": 888,
+    "unresolved_indirect_branches": [],
+    "unresolved_store_candidates": [
+      {
+        "base": 0,
+        "offset": 16,
+        "op": "STR",
+        "pc": "0x72b4",
+        "register": 8,
+        "width": 4,
+        "writes": []
+      },
+      {
+        "base": 0,
+        "offset": 16,
+        "op": "STR",
+        "pc": "0x738c",
+        "register": 8,
+        "width": 4,
+        "writes": []
+      }
+    ],
+    "vendor_execution": false
+  },
+  "interpretation": [
+    "Local construction candidate at 0x6e18 calls imported _Znwm (operator new(unsigned long)), with recognized x0 constant 360 at 0x6e14. Its returning x0 is assigned to x20 at 0x6e28; no recognized intervening x0 writer or call. This is static allocation provenance, not a live allocation observation.",
+    "Bounded tracked aliases yielded 29 object-relative store candidates and 16 call candidates. No direct tracked scalar/paired/SIMD store overlaps the pointer-width field at offset 16 in this routine. Crucially, object+16 is passed to android::String8::String8() at 0x6f24 and android::String8::setTo(char const*) at 0x6f90; object+0 separately has the same constructor/setTo calls at 0x6f18 and 0x6f84. This identifies candidate initialization through calls rather than a local direct store. The char-pointer input, actual String8 representation, string contents and installed ABI are not established by the offset match.",
+    "Tracked object+176 is zero-initialized by the pre-index store at 0x6fa4 and passed as the candidate timer_create output pointer at 0x71c4. The same field displacement was identified in earlier connect/open/helper timer_settime loads. This is layout correspondence, not runtime alias proof.",
+    "Registration candidate 0x741c stores x19 and x20 in a node at +8/+16; x20 traces to the local allocation result, x19 to x22+32, and x8 to return-value candidate of the call at 0x7414. Link updates at 0x7428, 0x742c, 0x7434 involve node+0, neighbor+8, and container+32. At 0x743c, a recognized increment of [x22+48] is stored back. The x22 origins at these uses are stack reloads; the exact stack provenance, container identity and registration success remain unresolved.",
+    "Connect and acknowledgement routines each read a container candidate at entry x0+40; sentinel is entry x0+32, next link node+8, payload node+16. Each payload provides nested-list head at +72, sentinel +64 and inner-node payload +16. This matches the node payload and container layout candidate from the creation routine, without proving that a particular allocation was selected or that container identity is equal at runtime.",
+    "Two recognized direct creator references at 0x8280 and 0x84c0 belong to FDE 0x7dbc. Both trace their x0 argument to x19 from call-return candidate 0x7ec0; x1 has stack-derived/record-stride candidates. The relationship to data supplied to String8::setTo remains the next bounded static investigation.",
+    "All prior confirmed x20+16 direct loads remain present; the conditional open site 0xab1c receives x0 from the load at 0xab14. A pathname-bearing field is therefore a useful candidate, not a proof of the pathname or successful open."
+  ],
+  "limitations": [
+    "Bounded decoded alias tracking does not establish exhaustive dataflow; calls and unclassified instructions limit register/memory analysis.",
+    "No direct local tracked +16 store is not evidence of no write; String8 calls and unsupported write mechanisms need further analysis.",
+    "Exact String8 input, Bionic/Android vendor equivalence, live allocation/registration and container aliasing remain unresolved.",
+    "No actual callback or acknowledgement, pathname, successful open, first modem startup, SMEM item 134 ordering, radio/call/SMS/data operation or phone readiness proven."
+  ],
+  "next_step": "Step 889: recover the input char-pointer provenance at the object+16 String8::setTo call 0x6f90, comparing it with object+0 setTo at 0x6f84, and trace creator inputs from the two direct callers in 0x7dbc. Correlate record-field sources with earlier get_system_info evidence while keeping actual pathname and runtime aliases unproven.",
+  "safety": {
+    "phone_operations": 0,
+    "adb": false,
+    "smem_read": false,
+    "smem_write": false,
+    "vendor_execution": false,
+    "modem_activation": false,
+    "flashing": false,
+    "merge": false,
+    "upstream_submission": false
+  }
+}

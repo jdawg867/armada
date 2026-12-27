@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "step": 891,
+  "status": "REVIEW_REQUIRED",
+  "checkpoint_ci_status": "PASS",
+  "scope": "source_only_static_first_start_consolidation_and_read_only_observation_plan",
+  "contract": {
+    "path": "validation/pixel5a-static-first-start-evidence-contract-891.json",
+    "git_blob_sha1": "18e35edf2b1ae8fab775e9cc46a18599c989bb82",
+    "commit": "b1573b9e89ffa2c33f09f63bb65e8ee90f3ca8f6"
+  },
+  "ci": {
+    "test_commit": "a38acce52bb13fcff59254fdfc96c710c5d20c97",
+    "workflow_commit": "4f4c09d60fd37a4ae9c2582d68b01db3d72ef0e2",
+    "run_id": 52073474515,
+    "job_id": 161013390136,
+    "conclusion": "success",
+    "passed_steps": 110,
+    "total_steps": 110,
+    "script": "tests/pixel5a-static-first-start-evidence-contract-891-test.py"
+  },
+  "verified": {
+    "first_modem_start_proven": false,
+    "negative_test_count": 13,
+    "observation_plan_authorized": false,
+    "phone_operations": 0,
+    "phone_ready": false,
+    "plan_stages": 4,
+    "remaining_blockers": 13,
+    "source_records": 14,
+    "static_chain_stages": 6,
+    "step": 891,
+    "tests_passed": 14,
+    "tests_run": 14,
+    "vendor_execution": false
+  },
+  "interpretation": [
+    "All 14 evidence-contract tests passed, including 13 fail-closed negative tests; all 110 workflow steps passed.",
+    "The contract references 14 exact committed Git blobs, summarizes six static chain stages, preserves 13 blockers and specifies four plan-only observation stages. Earlier source-only and phone-readiness flags remain unchanged.",
+    "This is a planning and metadata regression test, not independent execution of the underlying device behavior or authorization for runtime observation."
+  ],
+  "limitations": [
+    "Pinned-source consolidation is not proof of actual stock Android vendor equivalence, modem startup, ownership/visibility/acknowledgement of item 134 or phone readiness.",
+    "The pinned evidence contract must be deliberately revised and revalidated before future evidence/authorization changes. The observation plan does not confer permission."
+  ],
+  "next_step": "Step 892: build a source-only local artifact identity/intake verifier with synthetic fixtures for matching, mismatched and missing files. Do not touch a phone, acquire private artifacts, execute vendor code or upload raw images; wait for separate approval before any passive device observation.",
+  "safety": {
+    "phone_operations": 0,
+    "adb": false,
+    "device_access": false,
+    "smem_read": false,
+    "smem_write": false,
+    "vendor_execution": false,
+    "modem_activation": false,
+    "flashing": false,
+    "merge": false,
+    "upstream_submission": false,
+    "observation_plan_authorized": false
+  }
+}

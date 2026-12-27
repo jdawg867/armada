@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "step": 893,
+  "scope": "ci_verified_pinned_public_research_artifact_reference_metadata",
+  "target": {
+    "codename": "barbet",
+    "soc": "SM7250",
+    "device": "Google Pixel 5a"
+  },
+  "source": {
+    "repository": "TheMuppets/proprietary_vendor_google_barbet",
+    "revision": "908d0c8a70a2e882ad8d30156daf5a633f32ac60",
+    "source_evidence": [
+      {
+        "path": "validation/pixel5a-peripheral-client-api-transaction-map-885.json",
+        "git_blob_sha1": "69be4c9215035c50dbda3d0e0e6594b1582a117a"
+      },
+      {
+        "path": "validation/pixel5a-discovery-record-layout-890.json",
+        "git_blob_sha1": "4b232a0ae87771c6f3a9dceb2dfa3abcb8d6f615"
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "id": "pm_service",
+      "local_path": "vendor/bin/pm-service",
+      "public_source_path": "proprietary/vendor/bin/pm-service",
+      "expected_bytes": 58560,
+      "expected_git_blob_sha1": "2bef07a3ab80a58b55156c9d6b419f62a92defc8",
+      "expected_sha256": "6e86f84ff1089f9340548a45393df4ede3b3a4d7a0494799b92e61ad93fe6813",
+      "expected_gnu_build_id": "b341dd20f19abef008e6a90d8ddec78b",
+      "expected_elf": {
+        "class": 64,
+        "endianness": "little",
+        "machine": 183,
+        "types": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "mdmdetect",
+      "local_path": "vendor/lib64/libmdmdetect.so",
+      "public_source_path": "proprietary/vendor/lib64/libmdmdetect.so",
+      "expected_bytes": 19456,
+      "expected_git_blob_sha1": "177f26d5f27dfdc214056e9b26809657dbef7286",
+      "expected_sha256": "6272d77df86f2b0476c55c8d08ceb879d6cf0e94fdfc5f18cf4cc79f14fc841a",
+      "expected_gnu_build_id": "d1544bf5996913a5653de950eef0ca9a",
+      "expected_elf": {
+        "class": 64,
+        "endianness": "little",
+        "machine": 183,
+        "types": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "peripheral_client",
+      "local_path": "vendor/lib64/libperipheral_client.so",
+      "public_source_path": "proprietary/vendor/lib64/libperipheral_client.so",
+      "expected_bytes": 81320,
+      "expected_git_blob_sha1": "f7f89cfca6fc660150ff403bde3531885635b2d4",
+      "expected_sha256": "cc257de5f5be577dc8e78fb317e17b386adb0d6c658a44087a503ee787a42b5e",
+      "expected_gnu_build_id": "6e1d40aff8a2b039bd46314d04562a71",
+      "expected_elf": {
+        "class": 64,
+        "endianness": "little",
+        "machine": 183,
+        "types": [
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "comparison_scope": "Local bytes versus pinned public research bytes; matching does not verify installed phone contents, firmware ABI, first modem start, or readiness.",
+  "reference_sha256_and_build_id": "Independently derived using Python hashlib and sha256sum, the Step 892 ELF parser and GNU readelf, and git hash-object versus pinned Git blob SHA-1. All 15 comparison checks succeeded on the three actual public reference artifacts. This does not prove installed vendor equivalence.",
+  "authorization": {
+    "device_access": false,
+    "adb": false,
+    "vendor_execution": false,
+    "smem_read": false,
+    "smem_write": false,
+    "modem_start": false,
+    "flash": false,
+    "upload_private_files": false
+  },
+  "status": "REVIEW_REQUIRED",
+  "checkpoint_ci_status": "PASS",
+  "ci": {
+    "workflow_commit": "70ef5255e660f78d8fc4e74bc7445283f767b04a",
+    "run_id": 52129957238,
+    "job_id": 161194222761,
+    "conclusion": "success",
+    "passed_steps": 112,
+    "total_steps": 112,
+    "verified_repository_files": [
+      {
+        "path": "validation/pixel5a-offline-artifact-reference-892.json",
+        "git_blob_sha1": "c6af0592de5c823d94664ed4af26951cac16d25a"
+      },
+      {
+        "path": "validation/pixel5a-offline-artifact-identity-892-ci.json",
+        "git_blob_sha1": "32277c7e5c4b622ec45ba2f633fa1dc4b6b37b99"
+      },
+      {
+        "path": "tools/pixel5a-offline-artifact-identity-892.py",
+        "git_blob_sha1": "cdd1c2b4497e34a61da3e49012143a79b7b75a2d"
+      },
+      {
+        "path": "tests/pixel5a-public-reference-identity-893.py",
+        "git_blob_sha1": "59a09d51a4f8235d74d40183dfbb2e494bf32961"
+      },
+      {
+        "path": ".github/workflows/android-phone-validation.yml",
+        "git_blob_sha1": "ddf723cbc5fb6b36d79b906193a7efbf58d76f02"
+      }
+    ]
+  },
+  "verified": {
+    "artifacts": [
+      {
+        "bytes": 58560,
+        "elf_class": 64,
+        "elf_crosscheck": true,
+        "elf_machine": 183,
+        "elf_type": 3,
+        "endianness": "little",
+        "git_blob_crosscheck": true,
+        "git_blob_sha1": "2bef07a3ab80a58b55156c9d6b419f62a92defc8",
+        "gnu_build_id": "b341dd20f19abef008e6a90d8ddec78b",
+        "gnu_build_id_crosscheck": true,
+        "id": "pm_service",
+        "local_path": "vendor/bin/pm-service",
+        "public_source_path": "proprietary/vendor/bin/pm-service",
+        "sha256": "6e86f84ff1089f9340548a45393df4ede3b3a4d7a0494799b92e61ad93fe6813",
+        "sha256_crosscheck": true
+      },
+      {
+        "bytes": 19456,
+        "elf_class": 64,
+        "elf_crosscheck": true,
+        "elf_machine": 183,
+        "elf_type": 3,
+        "endianness": "little",
+        "git_blob_crosscheck": true,
+        "git_blob_sha1": "177f26d5f27dfdc214056e9b26809657dbef7286",
+        "gnu_build_id": "d1544bf5996913a5653de950eef0ca9a",
+        "gnu_build_id_crosscheck": true,
+        "id": "mdmdetect",
+        "local_path": "vendor/lib64/libmdmdetect.so",
+        "public_source_path": "proprietary/vendor/lib64/libmdmdetect.so",
+        "sha256": "6272d77df86f2b0476c55c8d08ceb879d6cf0e94fdfc5f18cf4cc79f14fc841a",
+        "sha256_crosscheck": true
+      },
+      {
+        "bytes": 81320,
+        "elf_class": 64,
+        "elf_crosscheck": true,
+        "elf_machine": 183,
+        "elf_type": 3,
+        "endianness": "little",
+        "git_blob_crosscheck": true,
+        "git_blob_sha1": "f7f89cfca6fc660150ff403bde3531885635b2d4",
+        "gnu_build_id": "6e1d40aff8a2b039bd46314d04562a71",
+        "gnu_build_id_crosscheck": true,
+        "id": "peripheral_client",
+        "local_path": "vendor/lib64/libperipheral_client.so",
+        "public_source_path": "proprietary/vendor/lib64/libperipheral_client.so",
+        "sha256": "cc257de5f5be577dc8e78fb317e17b386adb0d6c658a44087a503ee787a42b5e",
+        "sha256_crosscheck": true
+      }
+    ],
+    "checkpoint_ci_status": "PASS",
+    "first_modem_start_proven": false,
+    "installed_vendor_equivalence_proven": false,
+    "offline_comparison_status": "ALL_PINNED_REFERENCE_VALUES_MATCH",
+    "phone_operations": 0,
+    "phone_ready": false,
+    "private_artifact_upload": false,
+    "private_artifacts_read": 0,
+    "public_downloads": 3,
+    "reference_artifacts_verified": 3,
+    "reference_comparison_checks": 15,
+    "reference_manifest_blob": "c6af0592de5c823d94664ed4af26951cac16d25a",
+    "schema_version": 1,
+    "source_repository": "TheMuppets/proprietary_vendor_google_barbet",
+    "source_revision": "908d0c8a70a2e882ad8d30156daf5a633f32ac60",
+    "status": "REVIEW_REQUIRED",
+    "step": 893,
+    "temporary_reference_bytes_removed": true,
+    "vendor_execution": false
+  },
+  "limitations": [
+    "The verified metadata applies only to the three exact public reference files at the pinned revision, not to the actual phone or an installed factory image.",
+    "The original Step 892 CLI still uses the unchanged Step 892 manifest with SHA-256 and build ID fields unpopulated. A separately tested integration checkpoint is required before using the Step 893 manifest as the CLI comparison baseline.",
+    "No runtime, modem, or phone readiness gates are promoted."
+  ],
+  "next_step": "Step 894: integrate the verified Step 893 reference metadata into a new offline CLI comparison path while preserving the Step 892 baseline; fail closed on missing or inconsistent reference pins, regression-test synthetic and pinned public-reference cases, and keep installed-vendor and runtime gates closed."
+}

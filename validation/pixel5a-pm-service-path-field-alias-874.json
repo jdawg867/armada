@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "step": 874,
+  "status": "REVIEW_REQUIRED",
+  "device": "Google Pixel 5a",
+  "codename": "barbet",
+  "scope": "source-only pinned public pm-service AArch64 unsigned-immediate 64-bit +16 field stores and x20 assignment candidates; incomplete alias analysis",
+  "source": {
+    "repository": "TheMuppets/proprietary_vendor_google_barbet",
+    "revision": "908d0c8a70a2e882ad8d30156daf5a633f32ac60",
+    "path": "proprietary/vendor/bin/pm-service",
+    "git_blob": "2bef07a3ab80a58b55156c9d6b419f62a92defc8",
+    "size_bytes": 58560
+  },
+  "ci": {
+    "run_id": 51905967362,
+    "job_id": 160480074217,
+    "conclusion": "success",
+    "workflow_commit": "66d9d58e5b0855304c323bb85ed54e63bd83431d",
+    "script": "tests/pixel5a-pm-service-path-field-alias-874.py",
+    "successful_steps": 93
+  },
+  "findings": {
+    "previously_observed_x20_plus16_reads": [
+      "0x7058",
+      "0xa7e8",
+      "0xaad0",
+      "0xab14"
+    ],
+    "open_pathname_load": "0xab14 ldr x0,[x20,#16]",
+    "open_call": "0xab1c bl __open_2",
+    "immediate_64bit_plus16_stores_count": 21,
+    "store_base_registers_observed": [
+      "sp (encoded base 31)",
+      "x22"
+    ],
+    "store_through_x20_plus16_found": false,
+    "store_through_x22_plus16_sites": [
+      "0x93ac",
+      "0x9494"
+    ],
+    "x20_register_setter_candidates_count": 49,
+    "illustrative_x20_setter_candidates": [
+      {
+        "site": "0xa42c",
+        "operation": "ldr x20,[x8,#16]"
+      },
+      {
+        "site": "0xa5f0",
+        "operation": "mov x20,x0"
+      },
+      {
+        "site": "0xae20",
+        "operation": "mov x20,x1"
+      }
+    ]
+  },
+  "limits": {
+    "only_unsigned_immediate_LDR_STR_decoded": true,
+    "all_memory_encoding_modes_covered": false,
+    "control_flow_and_alias_resolution_complete": false,
+    "any_x22_store_aliases_open_object_proven": false,
+    "x20_source_at_open_call_proven": false,
+    "pm_service_opens_dev_subsys_modem_proven": false,
+    "first_modem_start_proven": false,
+    "smem_item134_barrier_proven": false,
+    "matched_android12l_vendor_revision_proven": false,
+    "live_voice_sms_mobile_data_tested": false
+  },
+  "next_step": "Step 875 — bound x20 provenance to the pm-service function containing 0xab1c using prologue and register preservation; examine object field initialization through aliased pointers and whether get_system_info's output path appears. No hardware operations or vendor execution.",
+  "safety": {
+    "phone_operations": 0,
+    "adb": false,
+    "modem_activation": false,
+    "smem_read": false,
+    "smem_write": false,
+    "flash": false,
+    "pr_merges": false,
+    "upstream_submission": false
+  }
+}

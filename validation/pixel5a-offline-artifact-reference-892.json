@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "step": 892,
+  "scope": "pinned_public_research_artifact_reference_metadata",
+  "target": {
+    "codename": "barbet",
+    "soc": "SM7250",
+    "device": "Google Pixel 5a"
+  },
+  "source": {
+    "repository": "TheMuppets/proprietary_vendor_google_barbet",
+    "revision": "908d0c8a70a2e882ad8d30156daf5a633f32ac60",
+    "source_evidence": [
+      {
+        "path": "validation/pixel5a-peripheral-client-api-transaction-map-885.json",
+        "git_blob_sha1": "69be4c9215035c50dbda3d0e0e6594b1582a117a"
+      },
+      {
+        "path": "validation/pixel5a-discovery-record-layout-890.json",
+        "git_blob_sha1": "4b232a0ae87771c6f3a9dceb2dfa3abcb8d6f615"
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "id": "pm_service",
+      "local_path": "vendor/bin/pm-service",
+      "public_source_path": "proprietary/vendor/bin/pm-service",
+      "expected_bytes": 58560,
+      "expected_git_blob_sha1": "2bef07a3ab80a58b55156c9d6b419f62a92defc8",
+      "expected_sha256": null,
+      "expected_gnu_build_id": null,
+      "expected_elf": {
+        "class": 64,
+        "endianness": "little",
+        "machine": 183,
+        "types": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "mdmdetect",
+      "local_path": "vendor/lib64/libmdmdetect.so",
+      "public_source_path": "proprietary/vendor/lib64/libmdmdetect.so",
+      "expected_bytes": 19456,
+      "expected_git_blob_sha1": "177f26d5f27dfdc214056e9b26809657dbef7286",
+      "expected_sha256": null,
+      "expected_gnu_build_id": null,
+      "expected_elf": {
+        "class": 64,
+        "endianness": "little",
+        "machine": 183,
+        "types": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "peripheral_client",
+      "local_path": "vendor/lib64/libperipheral_client.so",
+      "public_source_path": "proprietary/vendor/lib64/libperipheral_client.so",
+      "expected_bytes": 81320,
+      "expected_git_blob_sha1": "f7f89cfca6fc660150ff403bde3531885635b2d4",
+      "expected_sha256": null,
+      "expected_gnu_build_id": null,
+      "expected_elf": {
+        "class": 64,
+        "endianness": "little",
+        "machine": 183,
+        "types": [
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "comparison_scope": "Local bytes versus pinned public research bytes; matching does not verify installed phone contents, firmware ABI, first modem start, or readiness.",
+  "reference_sha256_and_build_id": "Not yet populated by a separately verified public reference metadata checkpoint; local values must be labeled observed-only.",
+  "authorization": {
+    "device_access": false,
+    "adb": false,
+    "vendor_execution": false,
+    "smem_read": false,
+    "smem_write": false,
+    "modem_start": false,
+    "flash": false,
+    "upload_private_files": false
+  }
+}
