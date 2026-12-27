@@ -206,6 +206,10 @@ jobs:
         shell: bash
         run: python3 tests/pixel5a-offline-artifact-identity-892-test.py
 
+      - name: Step 893 cross-check pinned public ELF identities and offline comparison
+        shell: bash
+        run: python3 tests/pixel5a-public-reference-identity-893.py
+
       - name: Pixel 5a pinned modem memory transcription (static only)
         shell: bash
         run: python3 tests/pixel5a-modem-memory-test.py
